@@ -12,8 +12,8 @@
  "available": true,
  "lessonCount": 10,
  "questionCount": 15,
- "totalDuration": 7089,
- "audioBytes": 57426480,
+ "totalDuration": 7099,
+ "audioBytes": 57464352,
  "lessons": [
   {
    "id": "m01-01-panorama-e-modelos-fundacionais",
@@ -27,17 +27,17 @@
      "id": "m01-01-panorama-e-modelos-fundacionais-qe0247609",
      "q": "Qual é a diferença central entre um modelo generativo e um modelo discriminativo?",
      "options": [
-      "O generativo é sempre maior que o discriminativo",
       "O generativo cria conteúdo novo; o discriminativo classifica ou prevê um valor",
-      "O discriminativo só funciona com imagens",
-      "Não há diferença, são nomes diferentes para a mesma coisa"
+      "O generativo é sempre maior que o discriminativo",
+      "Não há diferença, são nomes diferentes para a mesma coisa",
+      "O discriminativo só funciona com imagens"
      ],
      "answer": [
-      1
+      0
      ],
      "explanation": "Modelos generativos aprendem a distribuição dos dados e geram exemplos novos. Os discriminativos, o machine learning tradicional, separam categorias ou preveem números.",
-     "audioQ": "audio/m01/01-aula-01-pergunta-b65db40572.mp3",
-     "audioE": "audio/m01/01-aula-01-explicacao-acdc0b3e75.mp3",
+     "audioQ": "audio/m01/01-aula-01-pergunta-b6e8d1099d.mp3",
+     "audioE": "audio/m01/01-aula-01-explicacao-5bd2ea0ccb.mp3",
      "durQ": 30,
      "durE": 20
     },
@@ -45,17 +45,17 @@
      "id": "m01-01-panorama-e-modelos-fundacionais-q3a1b4f72",
      "q": "Qual família de modelos é a mais associada à geração de imagens hoje?",
      "options": [
+      "Árvores de decisão",
       "Difusão",
-      "Encoder-only, como o BERT",
       "Regressão logística",
-      "Árvores de decisão"
+      "Encoder-only, como o BERT"
      ],
      "answer": [
-      0
+      1
      ],
      "explanation": "Os modelos de difusão geram imagens partindo do ruído e removendo-o passo a passo, guiados pelo texto do pedido.",
-     "audioQ": "audio/m01/01-aula-02-pergunta-d03d24a70c.mp3",
-     "audioE": "audio/m01/01-aula-02-explicacao-3d77ec892c.mp3",
+     "audioQ": "audio/m01/01-aula-02-pergunta-810d93a65e.mp3",
+     "audioE": "audio/m01/01-aula-02-explicacao-f492718163.mp3",
      "durQ": 21,
      "durE": 11
     },
@@ -63,8 +63,8 @@
      "id": "m01-01-panorama-e-modelos-fundacionais-q5f5f1426",
      "q": "O que define um modelo fundacional?",
      "options": [
-      "Ter o código-fonte aberto",
       "Ter sido criado por uma única empresa",
+      "Ter o código-fonte aberto",
       "Ser treinado com dados amplos e poder ser adaptado para muitas tarefas",
       "Funcionar só com texto em inglês"
      ],
@@ -72,7 +72,7 @@
       2
      ],
      "explanation": "Modelo fundacional é sobre a forma de treinar e usar: dados amplos e adaptação para muitas tarefas. Ele pode ser proprietário ou de pesos abertos.",
-     "audioQ": "audio/m01/01-aula-03-pergunta-1cb11f8331.mp3",
+     "audioQ": "audio/m01/01-aula-03-pergunta-b965979af3.mp3",
      "audioE": "audio/m01/01-aula-03-explicacao-2fe1b25457.mp3",
      "durQ": 24,
      "durE": 18
@@ -82,17 +82,17 @@
      "q": "Qual é uma vantagem típica de um modelo de pesos abertos em relação a um proprietário acessado por API?",
      "options": [
       "Nunca exige GPU",
-      "Sempre tem a melhor qualidade do mercado",
       "Não tem nenhuma licença",
+      "Sempre tem a melhor qualidade do mercado",
       "Permite rodar na própria infraestrutura, com mais controle sobre os dados"
      ],
      "answer": [
       3
      ],
      "explanation": "Com pesos abertos, o modelo roda no seu ambiente, o que dá controle e privacidade. Em troca, você precisa de infraestrutura e de atenção à licença.",
-     "audioQ": "audio/m01/01-aula-04-pergunta-6fc7c1f244.mp3",
+     "audioQ": "audio/m01/01-aula-04-pergunta-06ead8701d.mp3",
      "audioE": "audio/m01/01-aula-04-explicacao-1900c5ae55.mp3",
-     "durQ": 27,
+     "durQ": 26,
      "durE": 18
     }
    ],
@@ -863,16 +863,16 @@
      "id": "m01-02-tokens-e-parametros-de-inferencia-qc425c584",
      "q": "O que a janela de contexto de um modelo inclui?",
      "options": [
-      "Só o prompt do usuário",
+      "Só o system prompt",
       "A soma dos tokens de entrada e de saída",
-      "Só a resposta gerada",
-      "Só o system prompt"
+      "Só o prompt do usuário",
+      "Só a resposta gerada"
      ],
      "answer": [
       1
      ],
      "explanation": "A janela de contexto soma tudo: system prompt, histórico, documentos e a resposta. Um prompt enorme deixa pouco espaço para a saída.",
-     "audioQ": "audio/m01/02-aula-01-pergunta-e4ba09cbb7.mp3",
+     "audioQ": "audio/m01/02-aula-01-pergunta-32143c06e5.mp3",
      "audioE": "audio/m01/02-aula-01-explicacao-99345e3baa.mp3",
      "durQ": 21,
      "durE": 16
@@ -881,17 +881,17 @@
      "id": "m01-02-tokens-e-parametros-de-inferencia-qd822d9f9",
      "q": "Com temperatura zero, o comportamento do modelo se aproxima de qual estratégia?",
      "options": [
+      "Nucleus sampling com p igual a 1",
       "Decodificação gulosa: escolher sempre o token mais provável",
-      "Sorteio totalmente aleatório",
       "Top-k com k muito alto",
-      "Nucleus sampling com p igual a 1"
+      "Sorteio totalmente aleatório"
      ],
      "answer": [
-      0
+      1
      ],
      "explanation": "Temperatura zero concentra toda a chance no token mais provável, o que equivale na prática à decodificação gulosa.",
-     "audioQ": "audio/m01/02-aula-02-pergunta-7e4961cb86.mp3",
-     "audioE": "audio/m01/02-aula-02-explicacao-550cdc47ea.mp3",
+     "audioQ": "audio/m01/02-aula-02-pergunta-be31be3539.mp3",
+     "audioE": "audio/m01/02-aula-02-explicacao-c327ef127b.mp3",
      "durQ": 26,
      "durE": 14
     },
@@ -900,16 +900,16 @@
      "q": "Como funciona o top-p, também chamado de nucleus sampling?",
      "options": [
       "Sorteia sempre entre exatamente 10 tokens",
-      "Escolhe o token menos provável",
       "Sorteia só entre o menor grupo de tokens cuja probabilidade somada atinge p",
+      "Escolhe o token menos provável",
       "Desliga a temperatura"
      ],
      "answer": [
-      2
+      1
      ],
      "explanation": "O top-p forma um núcleo com os tokens mais prováveis até somar p. O tamanho do grupo se adapta à confiança do modelo, ao contrário do top-k, que é fixo.",
-     "audioQ": "audio/m01/02-aula-03-pergunta-0da4dc7e24.mp3",
-     "audioE": "audio/m01/02-aula-03-explicacao-9f2e213d8e.mp3",
+     "audioQ": "audio/m01/02-aula-03-pergunta-596cac5319.mp3",
+     "audioE": "audio/m01/02-aula-03-explicacao-e8293d4c81.mp3",
      "durQ": 26,
      "durE": 17
     },
@@ -917,17 +917,17 @@
      "id": "m01-02-tokens-e-parametros-de-inferencia-q3a19ebbe",
      "q": "Por que um mesmo texto pode custar mais tokens em português do que em inglês?",
      "options": [
+      "Porque os tokenizadores são otimizados principalmente para o inglês",
       "Porque o português tem mais letras no alfabeto",
       "Porque as APIs cobram mais caro de quem está no Brasil",
-      "Porque o português não usa subpalavras",
-      "Porque os tokenizadores são otimizados principalmente para o inglês"
+      "Porque o português não usa subpalavras"
      ],
      "answer": [
-      3
+      0
      ],
      "explanation": "Os tokenizadores foram treinados com muito texto em inglês, então palavras em português costumam ser quebradas em mais pedaços.",
-     "audioQ": "audio/m01/02-aula-04-pergunta-7ac599cada.mp3",
-     "audioE": "audio/m01/02-aula-04-explicacao-cfb07069c3.mp3",
+     "audioQ": "audio/m01/02-aula-04-pergunta-375d74f5e2.mp3",
+     "audioE": "audio/m01/02-aula-04-explicacao-25c5996032.mp3",
      "durQ": 27,
      "durE": 15
     }
@@ -1747,16 +1747,16 @@
      "id": "m01-03-arquiteturas-transformer-qebb633d7",
      "q": "Qual é o objetivo de pré-treinamento de um modelo encoder-only como o BERT?",
      "options": [
-      "Prever o próximo token olhando só para trás",
-      "Adivinhar tokens escondidos usando o contexto dos dois lados",
       "Remover ruído de imagens",
+      "Adivinhar tokens escondidos usando o contexto dos dois lados",
+      "Prever o próximo token olhando só para trás",
       "Traduzir frases"
      ],
      "answer": [
       1
      ],
      "explanation": "O BERT é treinado com masked language modeling: tokens são escondidos e ele os adivinha usando o contexto antes e depois, com atenção bidirecional.",
-     "audioQ": "audio/m01/03-aula-01-pergunta-b68726cc7f.mp3",
+     "audioQ": "audio/m01/03-aula-01-pergunta-955643aaae.mp3",
      "audioE": "audio/m01/03-aula-01-explicacao-0f7fe5f8ae.mp3",
      "durQ": 25,
      "durE": 16
@@ -1765,17 +1765,17 @@
      "id": "m01-03-arquiteturas-transformer-q8f86cf6d",
      "q": "O que significa dizer que a atenção de um decoder é causal?",
      "options": [
+      "O modelo só processa uma palavra por vez, sem paralelismo",
       "Cada token só pode olhar para os tokens anteriores",
-      "Cada token olha para todos os tokens",
       "O modelo explica a causa de cada resposta",
-      "O modelo só processa uma palavra por vez, sem paralelismo"
+      "Cada token olha para todos os tokens"
      ],
      "answer": [
-      0
+      1
      ],
      "explanation": "Na atenção causal, cada token só enxerga o passado, porque na geração o futuro ainda não existe.",
-     "audioQ": "audio/m01/03-aula-02-pergunta-895f74c53e.mp3",
-     "audioE": "audio/m01/03-aula-02-explicacao-43abe0dac4.mp3",
+     "audioQ": "audio/m01/03-aula-02-pergunta-6ec8ac76e2.mp3",
+     "audioE": "audio/m01/03-aula-02-explicacao-4312aa279b.mp3",
      "durQ": 26,
      "durE": 13
     },
@@ -1801,18 +1801,18 @@
      "id": "m01-03-arquiteturas-transformer-q4bfb5421",
      "q": "Qual problema das redes recorrentes o Transformer resolveu?",
      "options": [
-      "Elas eram rápidas demais",
       "Elas não aceitavam texto em português",
       "Elas não usavam GPUs",
-      "Elas processavam em sequência, eram lentas e esqueciam o início de textos longos"
+      "Elas processavam em sequência, eram lentas e esqueciam o início de textos longos",
+      "Elas eram rápidas demais"
      ],
      "answer": [
-      3
+      2
      ],
      "explanation": "As redes recorrentes processavam palavra por palavra. A autoatenção do Transformer processa tudo em paralelo e liga diretamente palavras distantes.",
-     "audioQ": "audio/m01/03-aula-04-pergunta-e0a6a98585.mp3",
-     "audioE": "audio/m01/03-aula-04-explicacao-a28a3418c1.mp3",
-     "durQ": 25,
+     "audioQ": "audio/m01/03-aula-04-pergunta-7595430c14.mp3",
+     "audioE": "audio/m01/03-aula-04-explicacao-58a657b5bf.mp3",
+     "durQ": 26,
      "durE": 18
     }
    ],
@@ -2547,23 +2547,23 @@
    "label": "Aula 4",
    "title": "Pré-treinamento, memória de GPU e leis de escala",
    "summary": "Como o pré-treinamento funciona, quanto de memória um modelo exige, precisão numérica, leis de escala, Chinchilla e quando pré-treinar um modelo próprio.",
-   "audio": "audio/m01/04-pre-treinamento-e-escala-30e012907d.mp3",
+   "audio": "audio/m01/04-pre-treinamento-e-escala-0a5e8b2621.mp3",
    "quiz": [
     {
      "id": "m01-04-pre-treinamento-e-escala-q82b73769",
      "q": "O que é o Adam no treinamento de redes neurais?",
      "options": [
-      "Um benchmark de avaliação",
-      "Um otimizador que adapta o tamanho do passo de cada parâmetro com base no histórico dos gradientes",
       "Um tipo de tokenizador",
-      "O nome do primeiro LLM"
+      "O nome do primeiro LLM",
+      "Um benchmark de avaliação",
+      "Um otimizador que adapta o tamanho do passo de cada parâmetro com base no histórico dos gradientes"
      ],
      "answer": [
-      1
+      3
      ],
      "explanation": "Adam é o otimizador mais usado em LLMs. Ele guarda um histórico dos gradientes de cada parâmetro e adapta o passo de cada um, o que custa dois valores extras de memória por parâmetro.",
-     "audioQ": "audio/m01/04-aula-01-pergunta-7d1c944b06.mp3",
-     "audioE": "audio/m01/04-aula-01-explicacao-68b2a19d80.mp3",
+     "audioQ": "audio/m01/04-aula-01-pergunta-21e13a3c7c.mp3",
+     "audioE": "audio/m01/04-aula-01-explicacao-313673b2ce.mp3",
      "durQ": 25,
      "durE": 21
     },
@@ -2571,44 +2571,44 @@
      "id": "m01-04-pre-treinamento-e-escala-qe28bc3a7",
      "q": "Quanto ocupa, aproximadamente, só para guardar os pesos, um modelo de 7 bilhões de parâmetros em BF16?",
      "options": [
-      "14 gigabytes",
-      "7 gigabytes",
       "28 gigabytes",
-      "3,5 gigabytes"
+      "7 gigabytes",
+      "3,5 gigabytes",
+      "14 gigabytes"
      ],
      "answer": [
-      0
+      3
      ],
      "explanation": "BF16 usa 2 bytes por parâmetro: 7 bilhões vezes 2 dá cerca de 14 gigabytes. Em FP32 seriam 28, em INT8 7, e em 4 bits cerca de 3,5.",
-     "audioQ": "audio/m01/04-aula-02-pergunta-bdd25e5afc.mp3",
-     "audioE": "audio/m01/04-aula-02-explicacao-ae413e32e7.mp3",
+     "audioQ": "audio/m01/04-aula-02-pergunta-6f3dc64b69.mp3",
+     "audioE": "audio/m01/04-aula-02-explicacao-f7abf10832.mp3",
      "durQ": 26,
-     "durE": 19
+     "durE": 20
     },
     {
      "id": "m01-04-pre-treinamento-e-escala-qa03c26ee",
      "q": "Por que o BF16 costuma ser preferido ao FP16 para treinar?",
      "options": [
-      "Porque ocupa menos memória que o FP16",
-      "Porque é um formato de 8 bits",
       "Porque mantém a mesma faixa de valores do FP32, o que deixa o treino mais estável",
-      "Porque não precisa de GPU"
+      "Porque não precisa de GPU",
+      "Porque ocupa menos memória que o FP16",
+      "Porque é um formato de 8 bits"
      ],
      "answer": [
-      2
+      0
      ],
      "explanation": "Os dois usam 16 bits, mas o BF16 preserva a faixa de valores do FP32, sacrificando casas decimais. Isso evita instabilidade no treino.",
-     "audioQ": "audio/m01/04-aula-03-pergunta-bd62ff0d52.mp3",
-     "audioE": "audio/m01/04-aula-03-explicacao-4dfc4c7d70.mp3",
-     "durQ": 28,
+     "audioQ": "audio/m01/04-aula-03-pergunta-07ae0a7453.mp3",
+     "audioE": "audio/m01/04-aula-03-explicacao-334eb1c1ce.mp3",
+     "durQ": 27,
      "durE": 21
     },
     {
      "id": "m01-04-pre-treinamento-e-escala-q5a73a9b8",
      "q": "Em que situação faz sentido pré-treinar um modelo do zero?",
      "options": [
-      "Sempre que a empresa tem documentos internos",
       "Quando se quer mudar o tom de voz das respostas",
+      "Sempre que a empresa tem documentos internos",
       "Quando a resposta precisa citar fontes",
       "Quase nunca: só em domínios com linguagem muito própria, muitos dados e orçamento enorme"
      ],
@@ -2616,14 +2616,14 @@
       3
      ],
      "explanation": "Pré-treinar do zero é caríssimo. Documentos internos são caso de RAG, e tom de voz é caso de fine-tuning. O exemplo clássico de pré-treino próprio é o BloombergGPT.",
-     "audioQ": "audio/m01/04-aula-04-pergunta-f1c53e827a.mp3",
+     "audioQ": "audio/m01/04-aula-04-pergunta-b88e0358d1.mp3",
      "audioE": "audio/m01/04-aula-04-explicacao-459706f644.mp3",
      "durQ": 28,
      "durE": 21
     }
    ],
-   "words": 1882,
-   "duration": 812,
+   "words": 1907,
+   "duration": 822,
    "segs": [
     {
      "k": "t",
@@ -3211,216 +3211,222 @@
      "k": "p",
      "b": 40,
      "t": 606.29,
-     "h": "Em INT8, cabe, com folga para o KV cache."
+     "h": "Em INT8, os pesos cabem, mas ficam apertados: sobram só uns 10 gigabytes para o KV cache e as ativações, o que limita o número de usuários simultâneos."
     },
     {
      "k": "p",
      "b": 40,
-     "t": 610.38,
+     "t": 617.18,
+     "h": "Em 4 bits, sobra bastante espaço."
+    },
+    {
+     "k": "p",
+     "b": 40,
+     "t": 620.7,
      "h": "A decisão é quantizar, e depois avaliar se a qualidade das respostas continua aceitável no conjunto de testes do consórcio."
     },
     {
      "k": "p",
      "b": 40,
-     "t": 618.38,
+     "t": 628.7,
      "h": "Lembre que esses valores são só os pesos; treinar exigiria muito mais."
     },
     {
      "k": "h",
      "b": 41,
-     "t": 623.53,
+     "t": 633.85,
      "h": "Pegadinhas de prova"
     },
     {
      "k": "p",
      "b": 42,
-     "t": 625.58,
+     "t": 635.9,
      "h": "Primeira: a alternativa que propõe pré-treinar um modelo do zero porque a empresa \"tem documentos internos\"."
     },
     {
      "k": "p",
      "b": 42,
-     "t": 632.31,
+     "t": 642.64,
      "h": "Documentos internos são caso de RAG, não de pré-treinamento."
     },
     {
      "k": "p",
      "b": 43,
-     "t": 636.79,
+     "t": 647.11,
      "h": "Segunda: achar que o modelo maior sempre vence."
     },
     {
      "k": "p",
      "b": 43,
-     "t": 640.65,
+     "t": 650.98,
      "h": "O Chinchilla mostrou o contrário com orçamento fixo."
     },
     {
      "k": "p",
      "b": 44,
-     "t": 644.36,
+     "t": 654.69,
      "h": "Terceira: confundir BF16 com FP16."
     },
     {
      "k": "p",
      "b": 44,
-     "t": 649.16,
+     "t": 659.49,
      "h": "Ambos têm 16 bits, mas o BF16 mantém a faixa do FP32, e por isso é mais estável para treinar."
     },
     {
      "k": "h",
      "b": 45,
-     "t": 657.61,
+     "t": 667.94,
      "h": "Cenário resolvido"
     },
     {
      "k": "p",
      "b": 46,
-     "t": 659.68,
+     "t": 670.0,
      "h": "Uma empresa quer executar um modelo aberto de 13 bilhões de parâmetros numa GPU com 24 gigabytes de memória, apenas para inferência."
     },
     {
      "k": "p",
      "b": 46,
-     "t": 668.71,
+     "t": 679.04,
      "h": "Em BF16, os pesos ocupariam cerca de 26 gigabytes, e não cabem."
     },
     {
      "k": "p",
      "b": 46,
-     "t": 675.05,
+     "t": 685.38,
      "h": "O que fazer, mantendo o mesmo modelo?"
     },
     {
      "k": "p",
      "b": 47,
-     "t": 678.4,
+     "t": 688.73,
      "h": "A resposta é quantizar."
     },
     {
      "k": "p",
      "b": 47,
-     "t": 680.63,
+     "t": 690.95,
      "h": "Em INT8, os pesos caem para cerca de 13 gigabytes, e em 4 bits para cerca de 6,5, deixando espaço para o KV cache e as ativações."
     },
     {
      "k": "p",
      "b": 47,
-     "t": 691.08,
+     "t": 701.4,
      "h": "Treinar um modelo novo ou trocar para FP32 é exatamente o contrário do necessário, porque FP32 dobraria a memória."
     },
     {
      "k": "h",
      "b": 48,
-     "t": 699.46,
+     "t": 709.79,
      "h": "Resumo em um minuto"
     },
     {
      "k": "p",
      "b": 49,
-     "t": 701.59,
+     "t": 711.91,
      "h": "O pré-treinamento é autossupervisionado, depende de curadoria pesada de dados e usa retropropagação com otimizadores como o Adam."
     },
     {
      "k": "p",
      "b": 49,
-     "t": 709.98,
+     "t": 720.3,
      "h": "Em FP32, cada parâmetro ocupa 4 bytes, e treinar exige cerca de seis vezes a memória dos pesos."
     },
     {
      "k": "p",
      "b": 49,
-     "t": 717.86,
+     "t": 728.19,
      "h": "BF16 e FP16 usam 2 bytes, com o BF16 mais estável."
     },
     {
      "k": "p",
      "b": 49,
-     "t": 724.35,
+     "t": 734.68,
      "h": "INT8 usa 1 byte, e 4 bits, meio byte."
     },
     {
      "k": "p",
      "b": 49,
-     "t": 728.78,
+     "t": 739.1,
      "h": "Quantizar reduz memória e custo de inferência."
     },
     {
      "k": "p",
      "b": 49,
-     "t": 732.31,
+     "t": 742.64,
      "h": "As leis de escala mostram que desempenho depende de parâmetros, dados e computação, e o Chinchilla indicou cerca de 20 tokens por parâmetro."
     },
     {
      "k": "p",
      "b": 49,
-     "t": 741.03,
+     "t": 751.35,
      "h": "Pré-treinar do zero raramente se justifica."
     },
     {
      "k": "h",
      "b": 50,
-     "t": 744.41,
+     "t": 754.74,
      "h": "Para memorizar"
     },
     {
      "k": "li",
      "b": 51,
-     "t": 746.16,
+     "t": 756.49,
      "h": "Perda mede o erro. Retropropagação descobre a causa. Gradiente aponta a correção. Adam aplica a correção no ritmo certo."
     },
     {
      "k": "li",
      "b": 51,
-     "t": 756.84,
+     "t": 767.16,
      "h": "Bytes por parâmetro: 4, 2, 1 e meio. Multiplique pelo número de parâmetros."
     },
     {
      "k": "li",
      "b": 51,
-     "t": 764.18,
+     "t": 774.5,
      "h": "Quantização reduz memória, mas pode reduzir a qualidade das respostas."
     },
     {
      "k": "h",
      "b": 52,
-     "t": 769.45,
+     "t": 779.78,
      "h": "Termos-chave desta aula"
     },
     {
      "k": "li",
      "b": 53,
-     "t": 771.7,
+     "t": 782.03,
      "h": "<strong>Função de perda</strong>: número que mede o erro do modelo. Treinar é fazê-lo cair."
     },
     {
      "k": "li",
      "b": 53,
-     "t": 777.81,
+     "t": 788.14,
      "h": "<strong>Retropropagação e gradiente</strong>: o cálculo de para que lado ajustar cada parâmetro."
     },
     {
      "k": "li",
      "b": 53,
-     "t": 783.31,
+     "t": 793.64,
      "h": "<strong>Adam</strong>: o otimizador mais usado. Adapta o passo de cada parâmetro e guarda dois valores extras por parâmetro."
     },
     {
      "k": "li",
      "b": 53,
-     "t": 791.38,
+     "t": 801.7,
      "h": "<strong>FP32, BF16 e INT8</strong>: 4, 2 e 1 byte por parâmetro. O BF16 é o preferido para treinar."
     },
     {
      "k": "li",
      "b": 53,
-     "t": 801.34,
+     "t": 811.66,
      "h": "<strong>Quantização</strong>: reduzir a precisão dos pesos para caber em menos memória."
     },
     {
      "k": "li",
      "b": 53,
-     "t": 806.44,
+     "t": 816.87,
      "h": "<strong>Chinchilla</strong>: estudo que indicou cerca de 20 tokens de treino por parâmetro."
     }
    ]
@@ -3437,17 +3443,17 @@
      "id": "m01-05-fine-tuning-e-peft-q29f5e483",
      "q": "Qual é a diferença entre aprendizado em contexto e fine-tuning?",
      "options": [
-      "São a mesma coisa",
-      "No aprendizado em contexto os parâmetros não mudam; no fine-tuning, mudam",
+      "O aprendizado em contexto exige GPU para treinar",
       "O fine-tuning não usa exemplos",
-      "O aprendizado em contexto exige GPU para treinar"
+      "São a mesma coisa",
+      "No aprendizado em contexto os parâmetros não mudam; no fine-tuning, mudam"
      ],
      "answer": [
-      1
+      3
      ],
      "explanation": "Exemplos no prompt ensinam o padrão naquela chamada, sem mexer nos pesos. O fine-tuning altera os parâmetros de forma permanente.",
-     "audioQ": "audio/m01/05-aula-01-pergunta-d43876eac5.mp3",
-     "audioE": "audio/m01/05-aula-01-explicacao-5edaac5e8b.mp3",
+     "audioQ": "audio/m01/05-aula-01-pergunta-88d2476872.mp3",
+     "audioE": "audio/m01/05-aula-01-explicacao-3cb7a8f7ff.mp3",
      "durQ": 26,
      "durE": 17
     },
@@ -3455,17 +3461,17 @@
      "id": "m01-05-fine-tuning-e-peft-qcf542327",
      "q": "O que é esquecimento catastrófico?",
      "options": [
-      "Quando o modelo piora em tarefas antigas depois de ser ajustado intensamente para uma única tarefa",
-      "Quando o modelo esquece o histórico da conversa",
       "Quando a janela de contexto estoura",
-      "Quando o modelo é apagado do servidor"
+      "Quando o modelo é apagado do servidor",
+      "Quando o modelo piora em tarefas antigas depois de ser ajustado intensamente para uma única tarefa",
+      "Quando o modelo esquece o histórico da conversa"
      ],
      "answer": [
-      0
+      2
      ],
      "explanation": "Ajustar demais para uma tarefa pode estragar outras. Fine-tuning multitarefa ou PEFT reduzem o problema.",
-     "audioQ": "audio/m01/05-aula-02-pergunta-d4994b4001.mp3",
-     "audioE": "audio/m01/05-aula-02-explicacao-5c8a04f021.mp3",
+     "audioQ": "audio/m01/05-aula-02-pergunta-1d349943cd.mp3",
+     "audioE": "audio/m01/05-aula-02-explicacao-14d2dae2de.mp3",
      "durQ": 25,
      "durE": 16
     },
@@ -3473,17 +3479,17 @@
      "id": "m01-05-fine-tuning-e-peft-q0716b5a5",
      "q": "Por que o LoRA é chamado de ajuste eficiente em parâmetros?",
      "options": [
-      "Porque treina todos os parâmetros, só que mais rápido",
-      "Porque não usa dados",
       "Porque congela o modelo e treina só matrizes pequenas, muitas vezes menos de um por cento dos parâmetros",
-      "Porque só funciona em modelos pequenos"
+      "Porque só funciona em modelos pequenos",
+      "Porque treina todos os parâmetros, só que mais rápido",
+      "Porque não usa dados"
      ],
      "answer": [
-      2
+      0
      ],
      "explanation": "O LoRA mantém os pesos originais congelados e treina duas matrizes de baixo posto por camada. É barato e pode ser mesclado sem latência extra.",
-     "audioQ": "audio/m01/05-aula-03-pergunta-863bda98e4.mp3",
-     "audioE": "audio/m01/05-aula-03-explicacao-aa17fc8bad.mp3",
+     "audioQ": "audio/m01/05-aula-03-pergunta-6fdd0efa14.mp3",
+     "audioE": "audio/m01/05-aula-03-explicacao-e3bc9bf835.mp3",
      "durQ": 28,
      "durE": 19
     },
@@ -3491,17 +3497,17 @@
      "id": "m01-05-fine-tuning-e-peft-qe36653c9",
      "q": "Fine-tuning é a melhor escolha para qual objetivo?",
      "options": [
-      "Manter informações da semana atualizadas",
       "Fazer o modelo citar a fonte das respostas",
+      "Fazer o modelo seguir um formato ou estilo de forma consistente",
       "Dar acesso a documentos que mudam todo dia",
-      "Fazer o modelo seguir um formato ou estilo de forma consistente"
+      "Manter informações da semana atualizadas"
      ],
      "answer": [
-      3
+      1
      ],
      "explanation": "Fine-tuning muda comportamento: formato, estilo, especialização. Conhecimento que muda e citação de fontes são casos de RAG.",
-     "audioQ": "audio/m01/05-aula-04-pergunta-5d1f367d30.mp3",
-     "audioE": "audio/m01/05-aula-04-explicacao-89a84c231b.mp3",
+     "audioQ": "audio/m01/05-aula-04-pergunta-49e612fb1f.mp3",
+     "audioE": "audio/m01/05-aula-04-explicacao-4b46ac81ca.mp3",
      "durQ": 26,
      "durE": 17
     }
@@ -4249,17 +4255,17 @@
      "id": "m01-06-alinhamento-rlhf-q263fddda",
      "q": "Na etapa do modelo de recompensa do RLHF, o que os avaliadores humanos fazem?",
      "options": [
-      "Escrevem do zero a resposta perfeita para cada pergunta",
-      "Comparam e ordenam respostas geradas pelo modelo",
+      "Escolhem a temperatura ideal",
       "Programam o algoritmo PPO",
-      "Escolhem a temperatura ideal"
+      "Comparam e ordenam respostas geradas pelo modelo",
+      "Escrevem do zero a resposta perfeita para cada pergunta"
      ],
      "answer": [
-      1
+      2
      ],
      "explanation": "Os humanos ordenam ou comparam respostas. Essas preferências treinam o modelo de recompensa, que depois avalia milhões de respostas sozinho.",
-     "audioQ": "audio/m01/06-aula-01-pergunta-1d9fdafd68.mp3",
-     "audioE": "audio/m01/06-aula-01-explicacao-234c9eb9ce.mp3",
+     "audioQ": "audio/m01/06-aula-01-pergunta-d8bcba25ee.mp3",
+     "audioE": "audio/m01/06-aula-01-explicacao-211f0516c4.mp3",
      "durQ": 27,
      "durE": 16
     },
@@ -4268,15 +4274,15 @@
      "q": "O que é reward hacking?",
      "options": [
       "Quando o modelo aprende a ganhar nota alta do avaliador sem melhorar de verdade",
+      "Quando o modelo de recompensa é apagado",
       "Um ataque de hackers ao servidor do modelo",
-      "Quando o modelo recusa responder",
-      "Quando o modelo de recompensa é apagado"
+      "Quando o modelo recusa responder"
      ],
      "answer": [
       0
      ],
      "explanation": "O modelo explora falhas do modelo de recompensa, por exemplo ficando prolixo ou bajulador. A penalidade KL ajuda a conter isso.",
-     "audioQ": "audio/m01/06-aula-02-pergunta-911b718bd9.mp3",
+     "audioQ": "audio/m01/06-aula-02-pergunta-4d3ca39b26.mp3",
      "audioE": "audio/m01/06-aula-02-explicacao-91936660d1.mp3",
      "durQ": 24,
      "durE": 17
@@ -4285,17 +4291,17 @@
      "id": "m01-06-alinhamento-rlhf-q17aae557",
      "q": "Para que serve a penalidade de divergência KL no RLHF?",
      "options": [
-      "Para aumentar a temperatura",
       "Para acelerar a tokenização",
       "Para impedir que o modelo se afaste demais do modelo de referência",
+      "Para aumentar a temperatura",
       "Para substituir os avaliadores humanos"
      ],
      "answer": [
-      2
+      1
      ],
      "explanation": "A penalidade KL mede o quanto o modelo em treino se afasta do original e desconta isso da recompensa, evitando que ele vire algo estranho só para agradar o avaliador.",
-     "audioQ": "audio/m01/06-aula-03-pergunta-3620727e59.mp3",
-     "audioE": "audio/m01/06-aula-03-explicacao-8c0f59143d.mp3",
+     "audioQ": "audio/m01/06-aula-03-pergunta-c55466cd90.mp3",
+     "audioE": "audio/m01/06-aula-03-explicacao-d3bd2b2a24.mp3",
      "durQ": 25,
      "durE": 17
     },
@@ -4303,18 +4309,18 @@
      "id": "m01-06-alinhamento-rlhf-qb96aaf0f",
      "q": "Qual é a ideia central da IA constitucional?",
      "options": [
-      "Proibir o uso de IA em governos",
       "Treinar só com textos de leis",
       "Usar apenas avaliadores humanos",
-      "Usar princípios escritos para o próprio modelo criticar e revisar respostas, gerando feedback de IA"
+      "Usar princípios escritos para o próprio modelo criticar e revisar respostas, gerando feedback de IA",
+      "Proibir o uso de IA em governos"
      ],
      "answer": [
-      3
+      2
      ],
      "explanation": "Na IA constitucional, uma constituição de princípios guia a crítica e a revisão das respostas e a geração de preferências por IA, o RLAIF.",
-     "audioQ": "audio/m01/06-aula-04-pergunta-acda01b8e2.mp3",
-     "audioE": "audio/m01/06-aula-04-explicacao-457da2eb52.mp3",
-     "durQ": 26,
+     "audioQ": "audio/m01/06-aula-04-pergunta-179c34deaf.mp3",
+     "audioE": "audio/m01/06-aula-04-explicacao-dab6b9f194.mp3",
+     "durQ": 25,
      "durE": 19
     }
    ],
@@ -5013,35 +5019,35 @@
      "id": "m01-07-avaliacao-de-llms-q15c4c3fc",
      "q": "O ROUGE é orientado a quê, e para que tipo de tarefa foi criado?",
      "options": [
+      "Custo, para APIs",
       "Precisão, para tradução",
-      "Revocação, para resumos",
       "Velocidade, para chatbots",
-      "Custo, para APIs"
+      "Revocação, para resumos"
      ],
      "answer": [
-      1
+      3
      ],
      "explanation": "O ROUGE mede quanto da referência aparece no texto gerado, ou seja, revocação. Foi criado para resumos. O BLEU é o de tradução, orientado à precisão.",
-     "audioQ": "audio/m01/07-aula-01-pergunta-298405f64a.mp3",
-     "audioE": "audio/m01/07-aula-01-explicacao-26f2c88a85.mp3",
+     "audioQ": "audio/m01/07-aula-01-pergunta-0a319237d9.mp3",
+     "audioE": "audio/m01/07-aula-01-explicacao-9165fa91df.mp3",
      "durQ": 23,
-     "durE": 18
+     "durE": 17
     },
     {
      "id": "m01-07-avaliacao-de-llms-q3f8d1c59",
      "q": "O que o ROUGE-L mede?",
      "options": [
-      "A maior subsequência comum entre o texto gerado e a referência",
-      "A quantidade de letras L no texto",
       "Só palavras isoladas",
-      "O tempo de resposta"
+      "O tempo de resposta",
+      "A quantidade de letras L no texto",
+      "A maior subsequência comum entre o texto gerado e a referência"
      ],
      "answer": [
-      0
+      3
      ],
      "explanation": "O ROUGE-L usa a maior sequência de palavras que aparece na mesma ordem nos dois textos, mesmo que não seja contígua.",
-     "audioQ": "audio/m01/07-aula-02-pergunta-e237c75add.mp3",
-     "audioE": "audio/m01/07-aula-02-explicacao-e077c224e1.mp3",
+     "audioQ": "audio/m01/07-aula-02-pergunta-1ebbbf3155.mp3",
+     "audioE": "audio/m01/07-aula-02-explicacao-eb61223f0b.mp3",
      "durQ": 22,
      "durE": 15
     },
@@ -5049,17 +5055,17 @@
      "id": "m01-07-avaliacao-de-llms-qc20b6ab8",
      "q": "O que é contaminação de dados em benchmarks?",
      "options": [
-      "Quando o benchmark tem erros de digitação",
       "Quando o modelo é treinado com dados tóxicos",
       "Quando as perguntas do benchmark vazaram para os dados de treino do modelo",
+      "Quando o benchmark tem erros de digitação",
       "Quando o benchmark é pago"
      ],
      "answer": [
-      2
+      1
      ],
      "explanation": "Se o modelo viu as perguntas no treino, ele vai bem porque decorou, e o resultado não mostra a capacidade real.",
-     "audioQ": "audio/m01/07-aula-03-pergunta-d3485a4893.mp3",
-     "audioE": "audio/m01/07-aula-03-explicacao-00ae180f8c.mp3",
+     "audioQ": "audio/m01/07-aula-03-pergunta-c686c3aaa7.mp3",
+     "audioE": "audio/m01/07-aula-03-explicacao-28558fae22.mp3",
      "durQ": 25,
      "durE": 14
     },
@@ -5067,17 +5073,17 @@
      "id": "m01-07-avaliacao-de-llms-qec3dacb3",
      "q": "Qual destes é um viés conhecido do LLM como juiz?",
      "options": [
+      "Tender a preferir respostas mais longas e a primeira opção apresentada",
       "Preferir sempre respostas em português",
       "Recusar avaliar textos curtos",
-      "Só funcionar com resumos",
-      "Tender a preferir respostas mais longas e a primeira opção apresentada"
+      "Só funcionar com resumos"
      ],
      "answer": [
-      3
+      0
      ],
      "explanation": "O LLM como juiz tem vieses de tamanho e de posição, e pode favorecer o próprio modelo. Por isso se alternam as ordens e se calibra com notas humanas.",
-     "audioQ": "audio/m01/07-aula-04-pergunta-487f68f2d7.mp3",
-     "audioE": "audio/m01/07-aula-04-explicacao-9db3c010ab.mp3",
+     "audioQ": "audio/m01/07-aula-04-pergunta-bc7bff6f74.mp3",
+     "audioE": "audio/m01/07-aula-04-explicacao-b88fdab2ff.mp3",
      "durQ": 25,
      "durE": 18
     }
@@ -5843,17 +5849,17 @@
      "id": "m01-08-limitacoes-e-otimizacao-q390b39dd",
      "q": "O que é o efeito lost in the middle?",
      "options": [
-      "O modelo perde a conexão com a internet",
-      "O modelo usa pior a informação que está no meio de contextos longos",
+      "O modelo responde só pela metade",
       "O modelo esquece o system prompt",
-      "O modelo responde só pela metade"
+      "O modelo perde a conexão com a internet",
+      "O modelo usa pior a informação que está no meio de contextos longos"
      ],
      "answer": [
-      1
+      3
      ],
      "explanation": "Estudos mostraram que os modelos aproveitam melhor o começo e o fim do contexto. Por isso RAG, que envia só o relevante, continua útil mesmo com janelas enormes.",
-     "audioQ": "audio/m01/08-aula-01-pergunta-31e4c720a0.mp3",
-     "audioE": "audio/m01/08-aula-01-explicacao-587621e3a5.mp3",
+     "audioQ": "audio/m01/08-aula-01-pergunta-fd567cafde.mp3",
+     "audioE": "audio/m01/08-aula-01-explicacao-f0c775c81c.mp3",
      "durQ": 24,
      "durE": 19
     },
@@ -5861,35 +5867,35 @@
      "id": "m01-08-limitacoes-e-otimizacao-qd7b27537",
      "q": "Como a técnica PAL resolve problemas de aritmética?",
      "options": [
+      "Usando um modelo de difusão",
       "O modelo escreve código e um interpretador executa a conta",
       "O modelo decora tabelas de multiplicação",
-      "Aumentando a temperatura",
-      "Usando um modelo de difusão"
+      "Aumentando a temperatura"
      ],
      "answer": [
-      0
+      1
      ],
      "explanation": "No PAL, o modelo gera um programa, por exemplo em Python, e o interpretador faz o cálculo. O computador não erra a conta.",
-     "audioQ": "audio/m01/08-aula-02-pergunta-64ed6e90bf.mp3",
-     "audioE": "audio/m01/08-aula-02-explicacao-ee1695b58e.mp3",
+     "audioQ": "audio/m01/08-aula-02-pergunta-1e7cb78605.mp3",
+     "audioE": "audio/m01/08-aula-02-explicacao-f78e262544.mp3",
      "durQ": 24,
-     "durE": 15
+     "durE": 16
     },
     {
      "id": "m01-08-limitacoes-e-otimizacao-qc5eb06f9",
      "q": "No function calling, quem executa a ferramenta?",
      "options": [
-      "O próprio LLM, dentro dos seus parâmetros",
       "O usuário, manualmente",
       "A aplicação, a partir do pedido estruturado que o modelo gerou",
+      "O próprio LLM, dentro dos seus parâmetros",
       "O tokenizador"
      ],
      "answer": [
-      2
+      1
      ],
      "explanation": "O modelo só gera o pedido, com nome da ferramenta e argumentos. A aplicação executa e devolve o resultado para o modelo continuar.",
-     "audioQ": "audio/m01/08-aula-03-pergunta-809bb25231.mp3",
-     "audioE": "audio/m01/08-aula-03-explicacao-53b509d558.mp3",
+     "audioQ": "audio/m01/08-aula-03-pergunta-9a325fa8bd.mp3",
+     "audioE": "audio/m01/08-aula-03-explicacao-4a7816b77d.mp3",
      "durQ": 24,
      "durE": 16
     },
@@ -5897,17 +5903,17 @@
      "id": "m01-08-limitacoes-e-otimizacao-q92b4a65d",
      "q": "O que caracteriza um prompt injection indireto?",
      "options": [
-      "O usuário digita a instrução maliciosa no chat",
-      "O modelo é treinado com dados errados",
       "O modelo recebe um prompt muito longo",
-      "As instruções maliciosas estão escondidas num documento, e-mail ou página que o modelo lê"
+      "As instruções maliciosas estão escondidas num documento, e-mail ou página que o modelo lê",
+      "O modelo é treinado com dados errados",
+      "O usuário digita a instrução maliciosa no chat"
      ],
      "answer": [
-      3
+      1
      ],
      "explanation": "No indireto, o ataque vem de um conteúdo externo processado pelo modelo. Por isso todo conteúdo externo deve ser tratado como não confiável.",
-     "audioQ": "audio/m01/08-aula-04-pergunta-9291c853d5.mp3",
-     "audioE": "audio/m01/08-aula-04-explicacao-bd0b15bc52.mp3",
+     "audioQ": "audio/m01/08-aula-04-pergunta-1d5a7fc56b.mp3",
+     "audioE": "audio/m01/08-aula-04-explicacao-46088984d4.mp3",
      "durQ": 28,
      "durE": 19
     }
@@ -6685,53 +6691,53 @@
      "id": "m01-09-ciclo-de-vida-e-escolha-de-modelo-q2cdaa69f",
      "q": "Qual é a ordem recomendada na escada de adaptação de um modelo?",
      "options": [
-      "Pré-treino, fine-tuning, RAG, prompt",
       "Prompt, depois RAG, depois fine-tuning, e pré-treino só em último caso",
+      "RAG e pré-treino ao mesmo tempo",
       "Fine-tuning primeiro, sempre",
-      "RAG e pré-treino ao mesmo tempo"
+      "Pré-treino, fine-tuning, RAG, prompt"
      ],
      "answer": [
-      1
+      0
      ],
      "explanation": "Comece pelo mais simples e barato. Suba um degrau só quando o anterior não bastar.",
-     "audioQ": "audio/m01/09-aula-01-pergunta-23d7eeb327.mp3",
-     "audioE": "audio/m01/09-aula-01-explicacao-2be1082569.mp3",
+     "audioQ": "audio/m01/09-aula-01-pergunta-0cf0526262.mp3",
+     "audioE": "audio/m01/09-aula-01-explicacao-c3c85cfc82.mp3",
      "durQ": 27,
-     "durE": 15
+     "durE": 14
     },
     {
      "id": "m01-09-ciclo-de-vida-e-escolha-de-modelo-qf886c4e2",
      "q": "O que é roteamento, ou cascata de modelos?",
      "options": [
-      "Usar modelos pequenos e baratos nos casos simples e modelos grandes só nos difíceis",
-      "Treinar vários modelos do zero",
       "Enviar a mesma pergunta para todos os modelos e escolher a mais longa",
-      "Trocar de fornecedor todo mês"
+      "Usar modelos pequenos e baratos nos casos simples e modelos grandes só nos difíceis",
+      "Trocar de fornecedor todo mês",
+      "Treinar vários modelos do zero"
      ],
      "answer": [
-      0
+      1
      ],
      "explanation": "O roteamento reduz custo e latência sem perder qualidade nos casos difíceis.",
-     "audioQ": "audio/m01/09-aula-02-pergunta-89fd68f7b6.mp3",
-     "audioE": "audio/m01/09-aula-02-explicacao-023a5d3379.mp3",
-     "durQ": 27,
+     "audioQ": "audio/m01/09-aula-02-pergunta-7521ee53c6.mp3",
+     "audioE": "audio/m01/09-aula-02-explicacao-ee6b539db5.mp3",
+     "durQ": 28,
      "durE": 14
     },
     {
      "id": "m01-09-ciclo-de-vida-e-escolha-de-modelo-qcff4b835",
      "q": "Qual destas é uma alavanca para reduzir o custo de uma aplicação com LLM?",
      "options": [
-      "Enviar sempre o histórico completo da conversa",
-      "Pedir respostas mais longas",
       "Usar cache de prompt e enviar só os trechos relevantes",
-      "Usar sempre o maior modelo"
+      "Pedir respostas mais longas",
+      "Usar sempre o maior modelo",
+      "Enviar sempre o histórico completo da conversa"
      ],
      "answer": [
-      2
+      0
      ],
      "explanation": "Menos tokens de entrada, respostas concisas, cache de prompt, roteamento e processamento em lote reduzem o custo.",
-     "audioQ": "audio/m01/09-aula-03-pergunta-51ca2f8cc4.mp3",
-     "audioE": "audio/m01/09-aula-03-explicacao-60c85eab67.mp3",
+     "audioQ": "audio/m01/09-aula-03-pergunta-74b3cf1596.mp3",
+     "audioE": "audio/m01/09-aula-03-explicacao-366ded5d2a.mp3",
      "durQ": 26,
      "durE": 15
     },
@@ -6739,8 +6745,8 @@
      "id": "m01-09-ciclo-de-vida-e-escolha-de-modelo-qc399d48c",
      "q": "Em que momento a IA responsável deve entrar no ciclo de vida?",
      "options": [
-      "Só depois do lançamento",
       "Só na escolha do modelo",
+      "Só depois do lançamento",
       "Só quando houver uma reclamação",
       "Em todas as fases, do escopo ao monitoramento"
      ],
@@ -6748,7 +6754,7 @@
       3
      ],
      "explanation": "IA responsável atravessa o ciclo: riscos no escopo, vieses na escolha, dados no treino, red teaming na avaliação e guardrails e auditoria em produção.",
-     "audioQ": "audio/m01/09-aula-04-pergunta-d08fb64112.mp3",
+     "audioQ": "audio/m01/09-aula-04-pergunta-8f34323b73.mp3",
      "audioE": "audio/m01/09-aula-04-explicacao-a09685014e.mp3",
      "durQ": 23,
      "durE": 16
@@ -8128,17 +8134,17 @@
    "id": "m01-qcfe2f81c",
    "q": "Um banco quer prever quais clientes vão atrasar a fatura do cartão no próximo mês, usando o histórico de transações e dados cadastrais em tabelas. O regulador exige que a decisão seja explicável. Qual é a abordagem mais adequada?",
    "options": [
-    "Um LLM de grande porte com um prompt few-shot descrevendo exemplos de clientes",
     "Um modelo de machine learning tradicional, como gradient boosting, treinado com o histórico rotulado",
     "Um modelo de difusão treinado com as tabelas de transações",
-    "Pré-treinar um LLM próprio com os dados de transações do banco"
+    "Pré-treinar um LLM próprio com os dados de transações do banco",
+    "Um LLM de grande porte com um prompt few-shot descrevendo exemplos de clientes"
    ],
    "answer": [
-    1
+    0
    ],
    "explanation": "Entrada estruturada, saída binária e exigência de explicabilidade apontam para machine learning tradicional. Ele é mais barato, mais preciso nesse tipo de dado e mais fácil de explicar. LLMs e difusão são para dados não estruturados.",
-   "audioQ": "audio/m01/quiz-01-pergunta-f7461e1b57.mp3",
-   "audioE": "audio/m01/quiz-01-explicacao-d6a9bb44fb.mp3",
+   "audioQ": "audio/m01/quiz-01-pergunta-a4c0465030.mp3",
+   "audioE": "audio/m01/quiz-01-explicacao-d50c056d3e.mp3",
    "durQ": 44,
    "durE": 25
   },
@@ -8147,36 +8153,36 @@
    "q": "Uma aplicação extrai valor, data e CNPJ de notas fiscais e devolve um JSON. Em produção, o mesmo documento às vezes gera valores diferentes, e respostas longas vêm cortadas no meio. Quais DUAS ações atacam diretamente esses sintomas?",
    "options": [
     "Reduzir a temperatura para perto de zero",
-    "Aumentar o top-p para 1",
     "Ajustar o limite máximo de tokens de saída para comportar a resposta completa",
-    "Fazer fine-tuning de um modelo maior",
-    "Aumentar a penalidade de presença"
+    "Aumentar o top-p para 1",
+    "Aumentar a penalidade de presença",
+    "Fazer fine-tuning de um modelo maior"
    ],
    "answer": [
     0,
-    2
+    1
    ],
    "explanation": "Variação para a mesma entrada vem da amostragem, e temperatura baixa a reduz. Resposta cortada no meio indica limite de tokens de saída baixo demais. Aumentar o top-p aumentaria a variação, e fine-tuning não ataca nenhuma das duas causas.",
-   "audioQ": "audio/m01/quiz-02-pergunta-d04ebcd5e7.mp3",
-   "audioE": "audio/m01/quiz-02-explicacao-983a559530.mp3",
+   "audioQ": "audio/m01/quiz-02-pergunta-2afe7a3f36.mp3",
+   "audioE": "audio/m01/quiz-02-explicacao-4b12db6174.mp3",
    "durQ": 45,
-   "durE": 21
+   "durE": 20
   },
   {
    "id": "m01-q37108ab0",
    "q": "Uma equipe precisa classificar milhões de mensagens curtas por dia em dez categorias, com o menor custo possível e baixa latência. Ela tem cinquenta mil mensagens já rotuladas. Qual arquitetura é a mais eficiente?",
    "options": [
+    "Um modelo de difusão de texto",
     "Um modelo encoder-only, como o BERT, ajustado para classificação",
     "Um LLM decoder-only de grande porte com prompt zero-shot",
-    "Um modelo encoder-decoder treinado para tradução",
-    "Um modelo de difusão de texto"
+    "Um modelo encoder-decoder treinado para tradução"
    ],
    "answer": [
-    0
+    1
    ],
    "explanation": "Modelos encoder-only são feitos para tarefas de entendimento, como classificação, e são pequenos e baratos de executar. Com dados rotulados disponíveis e volume enorme, um encoder ajustado é a opção mais eficiente. O LLM gigante funcionaria, mas com custo e latência muito maiores.",
-   "audioQ": "audio/m01/quiz-03-pergunta-11dbd5fd80.mp3",
-   "audioE": "audio/m01/quiz-03-explicacao-b56ee21b8e.mp3",
+   "audioQ": "audio/m01/quiz-03-pergunta-be3b6a7ded.mp3",
+   "audioE": "audio/m01/quiz-03-explicacao-1bfc866d30.mp3",
    "durQ": 39,
    "durE": 28
   },
@@ -8184,17 +8190,17 @@
    "id": "m01-q8e34d2fe",
    "q": "Qual afirmação sobre o modelo T5 está correta?",
    "options": [
-    "É um modelo decoder-only treinado para prever o próximo token",
+    "É um modelo de difusão usado para gerar imagens a partir de texto",
     "É um modelo encoder-only usado principalmente para gerar embeddings",
-    "É um modelo encoder-decoder, pré-treinado com corrupção de trechos, natural para tradução e sumarização",
-    "É um modelo de difusão usado para gerar imagens a partir de texto"
+    "É um modelo decoder-only treinado para prever o próximo token",
+    "É um modelo encoder-decoder, pré-treinado com corrupção de trechos, natural para tradução e sumarização"
    ],
    "answer": [
-    2
+    3
    ],
    "explanation": "O T5 mantém encoder e decoder, foi pré-treinado reconstruindo trechos escondidos do texto, o span corruption, e é naturalmente bom em tarefas que transformam uma sequência em outra, como tradução e sumarização.",
-   "audioQ": "audio/m01/quiz-04-pergunta-ec0cfc7993.mp3",
-   "audioE": "audio/m01/quiz-04-explicacao-800d2df549.mp3",
+   "audioQ": "audio/m01/quiz-04-pergunta-db3875b515.mp3",
+   "audioE": "audio/m01/quiz-04-explicacao-d78a8eed16.mp3",
    "durQ": 32,
    "durE": 23
   },
@@ -8202,17 +8208,17 @@
    "id": "m01-q7b956afb",
    "q": "Uma empresa quer executar um modelo aberto de 13 bilhões de parâmetros, só para inferência, numa GPU de 24 gigabytes. Em BF16, os pesos ocupam cerca de 26 gigabytes. O que permite rodar o mesmo modelo nessa GPU?",
    "options": [
-    "Converter o modelo para FP32",
-    "Quantizar o modelo para 8 ou 4 bits",
+    "Fazer fine-tuning completo antes de implantar",
     "Aumentar a janela de contexto",
-    "Fazer fine-tuning completo antes de implantar"
+    "Quantizar o modelo para 8 ou 4 bits",
+    "Converter o modelo para FP32"
    ],
    "answer": [
-    1
+    2
    ],
    "explanation": "Quantizar reduz o espaço de cada parâmetro: em INT8 os pesos caem para cerca de 13 gigabytes e em 4 bits para cerca de 6,5, sobrando memória para o KV cache. FP32 dobraria a memória, o oposto do necessário.",
-   "audioQ": "audio/m01/quiz-05-pergunta-06936fa74f.mp3",
-   "audioE": "audio/m01/quiz-05-explicacao-7a8d1b832c.mp3",
+   "audioQ": "audio/m01/quiz-05-pergunta-8ce93f95e4.mp3",
+   "audioE": "audio/m01/quiz-05-explicacao-2649057256.mp3",
    "durQ": 38,
    "durE": 22
   },
@@ -8221,16 +8227,16 @@
    "q": "Segundo o estudo Chinchilla, o que acontece quando se fixa o orçamento de computação de um treinamento?",
    "options": [
     "O melhor resultado vem sempre do maior modelo possível, mesmo com poucos dados",
-    "A quantidade de dados não influencia o desempenho, só o número de parâmetros",
+    "Muitos modelos eram grandes demais para os dados usados, e a proporção ótima é de cerca de 20 tokens por parâmetro",
     "Só a qualidade da GPU influencia o resultado",
-    "Muitos modelos eram grandes demais para os dados usados, e a proporção ótima é de cerca de 20 tokens por parâmetro"
+    "A quantidade de dados não influencia o desempenho, só o número de parâmetros"
    ],
    "answer": [
-    3
+    1
    ],
    "explanation": "O Chinchilla mostrou que, com computação fixa, é melhor equilibrar parâmetros e dados, em torno de 20 tokens por parâmetro. Um modelo de 70 bilhões bem treinado superou modelos quatro vezes maiores.",
-   "audioQ": "audio/m01/quiz-06-pergunta-b3ddd77389.mp3",
-   "audioE": "audio/m01/quiz-06-explicacao-0803dda1b4.mp3",
+   "audioQ": "audio/m01/quiz-06-pergunta-2510ae5a04.mp3",
+   "audioE": "audio/m01/quiz-06-explicacao-7e8f2e809c.mp3",
    "durQ": 36,
    "durE": 23
   },
@@ -8238,17 +8244,17 @@
    "id": "m01-q538b7d17",
    "q": "Um assistente precisa responder com base nas tabelas de tarifas e nos regulamentos internos de um banco, que são atualizados toda semana. As respostas devem citar a fonte. Qual é a abordagem mais adequada?",
    "options": [
-    "Fine-tuning semanal do modelo com os documentos atualizados",
     "Pré-treinar um modelo próprio com todos os documentos do banco",
-    "RAG, recuperando os trechos relevantes dos documentos e instruindo o modelo a responder só com base neles",
-    "Aumentar a temperatura para o modelo explorar mais possibilidades"
+    "Aumentar a temperatura para o modelo explorar mais possibilidades",
+    "Fine-tuning semanal do modelo com os documentos atualizados",
+    "RAG, recuperando os trechos relevantes dos documentos e instruindo o modelo a responder só com base neles"
    ],
    "answer": [
-    2
+    3
    ],
    "explanation": "Conhecimento privado que muda com frequência e exigência de citar fontes apontam para RAG. Basta atualizar a base de documentos. Fine-tuning grava padrões nos pesos, exigiria retreino a cada mudança e não cita fontes.",
-   "audioQ": "audio/m01/quiz-07-pergunta-45e1db0684.mp3",
-   "audioE": "audio/m01/quiz-07-explicacao-be942f7ae9.mp3",
+   "audioQ": "audio/m01/quiz-07-pergunta-5337b4d8ce.mp3",
+   "audioE": "audio/m01/quiz-07-explicacao-b6d73eddc3.mp3",
    "durQ": 42,
    "durE": 24
   },
@@ -8256,19 +8262,19 @@
    "id": "m01-qa5693c64",
    "q": "Uma empresa fez fine-tuning completo de um modelo só para classificar contratos. Ele ficou excelente nessa tarefa, mas passou a ir muito mal em resumos, que fazia bem antes. Quais DUAS abordagens reduzem esse problema?",
    "options": [
-    "Usar PEFT, como LoRA, que mantém os pesos originais congelados",
+    "Trocar o tokenizador do modelo",
     "Aumentar o número de épocas do fine-tuning de tarefa única",
     "Fazer fine-tuning multitarefa, incluindo exemplos de classificação e de resumo",
-    "Reduzir a temperatura na inferência",
-    "Trocar o tokenizador do modelo"
+    "Usar PEFT, como LoRA, que mantém os pesos originais congelados",
+    "Reduzir a temperatura na inferência"
    ],
    "answer": [
-    0,
-    2
+    2,
+    3
    ],
    "explanation": "O problema é o esquecimento catastrófico. Ele se reduz treinando com várias tarefas ao mesmo tempo, o fine-tuning multitarefa, ou com PEFT, que preserva os pesos originais e treina só poucos parâmetros. Mais épocas de tarefa única pioram o quadro.",
-   "audioQ": "audio/m01/quiz-08-pergunta-a70f22d5ea.mp3",
-   "audioE": "audio/m01/quiz-08-explicacao-90b71bd8ea.mp3",
+   "audioQ": "audio/m01/quiz-08-pergunta-01044f2d26.mp3",
+   "audioE": "audio/m01/quiz-08-explicacao-fc4e6db765.mp3",
    "durQ": 47,
    "durE": 21
   },
@@ -8276,17 +8282,17 @@
    "id": "m01-qbff03d31",
    "q": "Sobre o LoRA, qual afirmação está correta?",
    "options": [
-    "Atualiza todos os parâmetros do modelo, mas com uma taxa de aprendizado menor",
     "Congela os pesos originais e treina pares de matrizes de baixo posto, que podem ser mescladas aos pesos sem latência extra na inferência",
+    "Funciona apenas em modelos encoder-only",
     "Adiciona sempre uma camada extra que aumenta a latência na inferência",
-    "Funciona apenas em modelos encoder-only"
+    "Atualiza todos os parâmetros do modelo, mas com uma taxa de aprendizado menor"
    ],
    "answer": [
-    1
+    0
    ],
    "explanation": "O LoRA congela o modelo e treina matrizes pequenas de baixo posto, muitas vezes com menos de um por cento dos parâmetros. Na inferência, elas podem ser somadas aos pesos originais, sem latência adicional, ou mantidas como adaptadores trocáveis por tarefa.",
-   "audioQ": "audio/m01/quiz-09-pergunta-e3f965e89a.mp3",
-   "audioE": "audio/m01/quiz-09-explicacao-4e0c38d127.mp3",
+   "audioQ": "audio/m01/quiz-09-pergunta-6865e4c8a2.mp3",
+   "audioE": "audio/m01/quiz-09-explicacao-ef2e0597f7.mp3",
    "durQ": 33,
    "durE": 28
   },
@@ -8294,17 +8300,17 @@
    "id": "m01-q71e9f269",
    "q": "Durante o RLHF, a nota do modelo de recompensa sobe sem parar, mas as respostas ficaram longas, repetitivas e cheias de elogios, e os avaliadores humanos acham que a qualidade piorou. Qual é a causa e a correção mais adequada?",
    "options": [
-    "Reward hacking; reforçar a penalidade de divergência KL em relação ao modelo de referência e revisar o modelo de recompensa",
-    "Esquecimento catastrófico; aumentar o número de passos de treino",
     "Contaminação de dados; trocar o benchmark de avaliação",
+    "Esquecimento catastrófico; aumentar o número de passos de treino",
+    "Reward hacking; reforçar a penalidade de divergência KL em relação ao modelo de referência e revisar o modelo de recompensa",
     "Alucinação; aumentar a temperatura durante o treino"
    ],
    "answer": [
-    0
+    2
    ],
    "explanation": "O modelo está explorando falhas do modelo de recompensa, o que se chama reward hacking. A defesa clássica é a penalidade KL, que impede o modelo de se afastar demais do modelo de referência, junto com a melhoria do modelo de recompensa.",
-   "audioQ": "audio/m01/quiz-10-pergunta-5b4ec85dbd.mp3",
-   "audioE": "audio/m01/quiz-10-explicacao-8b85bab492.mp3",
+   "audioQ": "audio/m01/quiz-10-pergunta-02d10b2d32.mp3",
+   "audioE": "audio/m01/quiz-10-explicacao-1daf3ed2cb.mp3",
    "durQ": 44,
    "durE": 26
   },
@@ -8312,16 +8318,16 @@
    "id": "m01-q470abf22",
    "q": "Qual é a principal diferença do DPO em relação ao RLHF clássico com PPO?",
    "options": [
+    "O DPO só funciona em modelos de imagem",
     "O DPO não usa dados de preferência humana",
-    "O DPO treina o modelo de recompensa com mais dados",
     "O DPO otimiza o modelo diretamente sobre pares de resposta preferida e rejeitada, sem modelo de recompensa separado nem laço de reforço",
-    "O DPO só funciona em modelos de imagem"
+    "O DPO treina o modelo de recompensa com mais dados"
    ],
    "answer": [
     2
    ],
    "explanation": "O DPO usa os mesmos pares de preferência, mas dispensa o modelo de recompensa separado e o laço de aprendizado por reforço, o que o torna mais simples e mais estável que o PPO.",
-   "audioQ": "audio/m01/quiz-11-pergunta-a4e537b99f.mp3",
+   "audioQ": "audio/m01/quiz-11-pergunta-847ca78780.mp3",
    "audioE": "audio/m01/quiz-11-explicacao-93511c9b4f.mp3",
    "durQ": 33,
    "durE": 23
@@ -8330,17 +8336,17 @@
    "id": "m01-q31d945f9",
    "q": "Uma equipe vai avaliar automaticamente dois sistemas: um que gera resumos de reuniões e outro que traduz e-mails do inglês para o português. Qual combinação de métricas clássicas é a mais adequada?",
    "options": [
-    "BLEU para os resumos e ROUGE para as traduções",
-    "Perplexidade para os dois",
     "MMLU para os resumos e GLUE para as traduções",
-    "ROUGE para os resumos e BLEU para as traduções"
+    "BLEU para os resumos e ROUGE para as traduções",
+    "ROUGE para os resumos e BLEU para as traduções",
+    "Perplexidade para os dois"
    ],
    "answer": [
-    3
+    2
    ],
    "explanation": "ROUGE foi criado para resumos e é orientado à revocação. BLEU foi criado para tradução e é orientado à precisão. MMLU e GLUE são benchmarks de modelos, e não métricas para o seu sistema.",
-   "audioQ": "audio/m01/quiz-12-pergunta-81025799b9.mp3",
-   "audioE": "audio/m01/quiz-12-explicacao-95847cbe18.mp3",
+   "audioQ": "audio/m01/quiz-12-pergunta-dfa1dfa1f6.mp3",
+   "audioE": "audio/m01/quiz-12-explicacao-c42dd76457.mp3",
    "durQ": 33,
    "durE": 20
   },
@@ -8348,18 +8354,18 @@
    "id": "m01-qe924a95e",
    "q": "Uma equipe vai usar um LLM como juiz para comparar respostas de dois prompts. Quais DUAS práticas reduzem vieses conhecidos desse tipo de avaliação?",
    "options": [
-    "Alternar a ordem em que as duas respostas são apresentadas ao juiz",
-    "Instruir o juiz a preferir sempre a resposta mais longa",
     "Calibrar o juiz comparando suas notas com avaliações humanas numa amostra",
-    "Usar o mesmo modelo que gerou as respostas como juiz, sem critérios definidos",
-    "Aumentar a temperatura do juiz"
+    "Instruir o juiz a preferir sempre a resposta mais longa",
+    "Alternar a ordem em que as duas respostas são apresentadas ao juiz",
+    "Aumentar a temperatura do juiz",
+    "Usar o mesmo modelo que gerou as respostas como juiz, sem critérios definidos"
    ],
    "answer": [
     0,
     2
    ],
    "explanation": "LLMs como juiz têm viés de posição e de tamanho, e podem favorecer o próprio modelo. Alternar a ordem combate o viés de posição, e calibrar com notas humanas verifica se o juiz concorda com especialistas. Critérios claros também ajudam.",
-   "audioQ": "audio/m01/quiz-13-pergunta-c236940ca8.mp3",
+   "audioQ": "audio/m01/quiz-13-pergunta-9469447716.mp3",
    "audioE": "audio/m01/quiz-13-explicacao-21fc5c8349.mp3",
    "durQ": 44,
    "durE": 20
@@ -8368,16 +8374,16 @@
    "id": "m01-qf396d42e",
    "q": "Um assistente financeiro precisa calcular o rendimento de uma aplicação com a taxa vigente do dia. Hoje ele usa taxas desatualizadas e erra as contas. Qual combinação resolve os dois problemas?",
    "options": [
-    "Fine-tuning com as taxas históricas e temperatura mais alta",
-    "Uma ferramenta, via function calling, para consultar a taxa atual, e a geração do cálculo como código executado por um interpretador",
     "Aumentar a janela de contexto e colar todas as taxas dos últimos dez anos no prompt",
+    "Uma ferramenta, via function calling, para consultar a taxa atual, e a geração do cálculo como código executado por um interpretador",
+    "Fine-tuning com as taxas históricas e temperatura mais alta",
     "Trocar para um modelo encoder-only"
    ],
    "answer": [
     1
    ],
    "explanation": "Informação atual pede uma ferramenta de consulta, acionada por function calling. Aritmética pede que o modelo gere código e um interpretador execute, no estilo PAL. Fine-tuning não traz a taxa do dia e não torna o modelo bom em contas.",
-   "audioQ": "audio/m01/quiz-14-pergunta-b9adacb4de.mp3",
+   "audioQ": "audio/m01/quiz-14-pergunta-108df9466e.mp3",
    "audioE": "audio/m01/quiz-14-explicacao-0198de5dee.mp3",
    "durQ": 43,
    "durE": 27
@@ -8387,18 +8393,18 @@
    "q": "Um banco quer um assistente interno sobre normas de crédito que mudam todo mês. Os dados não podem sair do ambiente do banco, e a equipe tem pouca experiência com IA. Quais DUAS decisões são as mais adequadas para começar?",
    "options": [
     "Usar um modelo hospedado no ambiente do banco, aberto ou gerenciado com garantias de isolamento",
-    "Pré-treinar um modelo próprio com as normas de crédito",
     "Começar com prompt e RAG, com um conjunto de avaliação montado a partir de perguntas reais dos gerentes",
+    "Escolher o modelo líder do benchmark mais famoso, sem testes próprios",
     "Fazer fine-tuning mensal com as normas atualizadas",
-    "Escolher o modelo líder do benchmark mais famoso, sem testes próprios"
+    "Pré-treinar um modelo próprio com as normas de crédito"
    ],
    "answer": [
     0,
-    2
+    1
    ],
    "explanation": "A restrição de dados exige um modelo hospedado no ambiente controlado. Normas que mudam todo mês e uma equipe pouco experiente pedem começar pelo mais simples: prompt e RAG, com avaliação própria. Pré-treino e fine-tuning mensal são caros e não resolvem o problema de atualização.",
-   "audioQ": "audio/m01/quiz-15-pergunta-79e4b732b4.mp3",
-   "audioE": "audio/m01/quiz-15-explicacao-c003182d7b.mp3",
+   "audioQ": "audio/m01/quiz-15-pergunta-f964a1d225.mp3",
+   "audioE": "audio/m01/quiz-15-explicacao-c1bc2eacd0.mp3",
    "durQ": 52,
    "durE": 22
   }
@@ -8661,114 +8667,114 @@
   "audio/m01/01-panorama-e-modelos-fundacionais-f38808a082.mp3",
   "audio/m01/02-tokens-e-parametros-de-inferencia-7c8f5b8493.mp3",
   "audio/m01/03-arquiteturas-transformer-c38261fc03.mp3",
-  "audio/m01/04-pre-treinamento-e-escala-30e012907d.mp3",
+  "audio/m01/04-pre-treinamento-e-escala-0a5e8b2621.mp3",
   "audio/m01/05-fine-tuning-e-peft-23bcd02ffc.mp3",
   "audio/m01/06-alinhamento-rlhf-1de1c5f42f.mp3",
   "audio/m01/07-avaliacao-de-llms-cfe2aa1b28.mp3",
   "audio/m01/08-limitacoes-e-otimizacao-7f600ff026.mp3",
   "audio/m01/09-ciclo-de-vida-e-escolha-de-modelo-8edd794eb8.mp3",
   "audio/m01/10-revisao-b1269f422e.mp3",
-  "audio/m01/quiz-01-pergunta-f7461e1b57.mp3",
-  "audio/m01/quiz-01-explicacao-d6a9bb44fb.mp3",
-  "audio/m01/quiz-02-pergunta-d04ebcd5e7.mp3",
-  "audio/m01/quiz-02-explicacao-983a559530.mp3",
-  "audio/m01/quiz-03-pergunta-11dbd5fd80.mp3",
-  "audio/m01/quiz-03-explicacao-b56ee21b8e.mp3",
-  "audio/m01/quiz-04-pergunta-ec0cfc7993.mp3",
-  "audio/m01/quiz-04-explicacao-800d2df549.mp3",
-  "audio/m01/quiz-05-pergunta-06936fa74f.mp3",
-  "audio/m01/quiz-05-explicacao-7a8d1b832c.mp3",
-  "audio/m01/quiz-06-pergunta-b3ddd77389.mp3",
-  "audio/m01/quiz-06-explicacao-0803dda1b4.mp3",
-  "audio/m01/quiz-07-pergunta-45e1db0684.mp3",
-  "audio/m01/quiz-07-explicacao-be942f7ae9.mp3",
-  "audio/m01/quiz-08-pergunta-a70f22d5ea.mp3",
-  "audio/m01/quiz-08-explicacao-90b71bd8ea.mp3",
-  "audio/m01/quiz-09-pergunta-e3f965e89a.mp3",
-  "audio/m01/quiz-09-explicacao-4e0c38d127.mp3",
-  "audio/m01/quiz-10-pergunta-5b4ec85dbd.mp3",
-  "audio/m01/quiz-10-explicacao-8b85bab492.mp3",
-  "audio/m01/quiz-11-pergunta-a4e537b99f.mp3",
+  "audio/m01/quiz-01-pergunta-a4c0465030.mp3",
+  "audio/m01/quiz-01-explicacao-d50c056d3e.mp3",
+  "audio/m01/quiz-02-pergunta-2afe7a3f36.mp3",
+  "audio/m01/quiz-02-explicacao-4b12db6174.mp3",
+  "audio/m01/quiz-03-pergunta-be3b6a7ded.mp3",
+  "audio/m01/quiz-03-explicacao-1bfc866d30.mp3",
+  "audio/m01/quiz-04-pergunta-db3875b515.mp3",
+  "audio/m01/quiz-04-explicacao-d78a8eed16.mp3",
+  "audio/m01/quiz-05-pergunta-8ce93f95e4.mp3",
+  "audio/m01/quiz-05-explicacao-2649057256.mp3",
+  "audio/m01/quiz-06-pergunta-2510ae5a04.mp3",
+  "audio/m01/quiz-06-explicacao-7e8f2e809c.mp3",
+  "audio/m01/quiz-07-pergunta-5337b4d8ce.mp3",
+  "audio/m01/quiz-07-explicacao-b6d73eddc3.mp3",
+  "audio/m01/quiz-08-pergunta-01044f2d26.mp3",
+  "audio/m01/quiz-08-explicacao-fc4e6db765.mp3",
+  "audio/m01/quiz-09-pergunta-6865e4c8a2.mp3",
+  "audio/m01/quiz-09-explicacao-ef2e0597f7.mp3",
+  "audio/m01/quiz-10-pergunta-02d10b2d32.mp3",
+  "audio/m01/quiz-10-explicacao-1daf3ed2cb.mp3",
+  "audio/m01/quiz-11-pergunta-847ca78780.mp3",
   "audio/m01/quiz-11-explicacao-93511c9b4f.mp3",
-  "audio/m01/quiz-12-pergunta-81025799b9.mp3",
-  "audio/m01/quiz-12-explicacao-95847cbe18.mp3",
-  "audio/m01/quiz-13-pergunta-c236940ca8.mp3",
+  "audio/m01/quiz-12-pergunta-dfa1dfa1f6.mp3",
+  "audio/m01/quiz-12-explicacao-c42dd76457.mp3",
+  "audio/m01/quiz-13-pergunta-9469447716.mp3",
   "audio/m01/quiz-13-explicacao-21fc5c8349.mp3",
-  "audio/m01/quiz-14-pergunta-b9adacb4de.mp3",
+  "audio/m01/quiz-14-pergunta-108df9466e.mp3",
   "audio/m01/quiz-14-explicacao-0198de5dee.mp3",
-  "audio/m01/quiz-15-pergunta-79e4b732b4.mp3",
-  "audio/m01/quiz-15-explicacao-c003182d7b.mp3",
-  "audio/m01/01-aula-01-pergunta-b65db40572.mp3",
-  "audio/m01/01-aula-01-explicacao-acdc0b3e75.mp3",
-  "audio/m01/01-aula-02-pergunta-d03d24a70c.mp3",
-  "audio/m01/01-aula-02-explicacao-3d77ec892c.mp3",
-  "audio/m01/01-aula-03-pergunta-1cb11f8331.mp3",
+  "audio/m01/quiz-15-pergunta-f964a1d225.mp3",
+  "audio/m01/quiz-15-explicacao-c1bc2eacd0.mp3",
+  "audio/m01/01-aula-01-pergunta-b6e8d1099d.mp3",
+  "audio/m01/01-aula-01-explicacao-5bd2ea0ccb.mp3",
+  "audio/m01/01-aula-02-pergunta-810d93a65e.mp3",
+  "audio/m01/01-aula-02-explicacao-f492718163.mp3",
+  "audio/m01/01-aula-03-pergunta-b965979af3.mp3",
   "audio/m01/01-aula-03-explicacao-2fe1b25457.mp3",
-  "audio/m01/01-aula-04-pergunta-6fc7c1f244.mp3",
+  "audio/m01/01-aula-04-pergunta-06ead8701d.mp3",
   "audio/m01/01-aula-04-explicacao-1900c5ae55.mp3",
-  "audio/m01/02-aula-01-pergunta-e4ba09cbb7.mp3",
+  "audio/m01/02-aula-01-pergunta-32143c06e5.mp3",
   "audio/m01/02-aula-01-explicacao-99345e3baa.mp3",
-  "audio/m01/02-aula-02-pergunta-7e4961cb86.mp3",
-  "audio/m01/02-aula-02-explicacao-550cdc47ea.mp3",
-  "audio/m01/02-aula-03-pergunta-0da4dc7e24.mp3",
-  "audio/m01/02-aula-03-explicacao-9f2e213d8e.mp3",
-  "audio/m01/02-aula-04-pergunta-7ac599cada.mp3",
-  "audio/m01/02-aula-04-explicacao-cfb07069c3.mp3",
-  "audio/m01/03-aula-01-pergunta-b68726cc7f.mp3",
+  "audio/m01/02-aula-02-pergunta-be31be3539.mp3",
+  "audio/m01/02-aula-02-explicacao-c327ef127b.mp3",
+  "audio/m01/02-aula-03-pergunta-596cac5319.mp3",
+  "audio/m01/02-aula-03-explicacao-e8293d4c81.mp3",
+  "audio/m01/02-aula-04-pergunta-375d74f5e2.mp3",
+  "audio/m01/02-aula-04-explicacao-25c5996032.mp3",
+  "audio/m01/03-aula-01-pergunta-955643aaae.mp3",
   "audio/m01/03-aula-01-explicacao-0f7fe5f8ae.mp3",
-  "audio/m01/03-aula-02-pergunta-895f74c53e.mp3",
-  "audio/m01/03-aula-02-explicacao-43abe0dac4.mp3",
+  "audio/m01/03-aula-02-pergunta-6ec8ac76e2.mp3",
+  "audio/m01/03-aula-02-explicacao-4312aa279b.mp3",
   "audio/m01/03-aula-03-pergunta-9d1b9382e0.mp3",
   "audio/m01/03-aula-03-explicacao-fc24c8358e.mp3",
-  "audio/m01/03-aula-04-pergunta-e0a6a98585.mp3",
-  "audio/m01/03-aula-04-explicacao-a28a3418c1.mp3",
-  "audio/m01/04-aula-01-pergunta-7d1c944b06.mp3",
-  "audio/m01/04-aula-01-explicacao-68b2a19d80.mp3",
-  "audio/m01/04-aula-02-pergunta-bdd25e5afc.mp3",
-  "audio/m01/04-aula-02-explicacao-ae413e32e7.mp3",
-  "audio/m01/04-aula-03-pergunta-bd62ff0d52.mp3",
-  "audio/m01/04-aula-03-explicacao-4dfc4c7d70.mp3",
-  "audio/m01/04-aula-04-pergunta-f1c53e827a.mp3",
+  "audio/m01/03-aula-04-pergunta-7595430c14.mp3",
+  "audio/m01/03-aula-04-explicacao-58a657b5bf.mp3",
+  "audio/m01/04-aula-01-pergunta-21e13a3c7c.mp3",
+  "audio/m01/04-aula-01-explicacao-313673b2ce.mp3",
+  "audio/m01/04-aula-02-pergunta-6f3dc64b69.mp3",
+  "audio/m01/04-aula-02-explicacao-f7abf10832.mp3",
+  "audio/m01/04-aula-03-pergunta-07ae0a7453.mp3",
+  "audio/m01/04-aula-03-explicacao-334eb1c1ce.mp3",
+  "audio/m01/04-aula-04-pergunta-b88e0358d1.mp3",
   "audio/m01/04-aula-04-explicacao-459706f644.mp3",
-  "audio/m01/05-aula-01-pergunta-d43876eac5.mp3",
-  "audio/m01/05-aula-01-explicacao-5edaac5e8b.mp3",
-  "audio/m01/05-aula-02-pergunta-d4994b4001.mp3",
-  "audio/m01/05-aula-02-explicacao-5c8a04f021.mp3",
-  "audio/m01/05-aula-03-pergunta-863bda98e4.mp3",
-  "audio/m01/05-aula-03-explicacao-aa17fc8bad.mp3",
-  "audio/m01/05-aula-04-pergunta-5d1f367d30.mp3",
-  "audio/m01/05-aula-04-explicacao-89a84c231b.mp3",
-  "audio/m01/06-aula-01-pergunta-1d9fdafd68.mp3",
-  "audio/m01/06-aula-01-explicacao-234c9eb9ce.mp3",
-  "audio/m01/06-aula-02-pergunta-911b718bd9.mp3",
+  "audio/m01/05-aula-01-pergunta-88d2476872.mp3",
+  "audio/m01/05-aula-01-explicacao-3cb7a8f7ff.mp3",
+  "audio/m01/05-aula-02-pergunta-1d349943cd.mp3",
+  "audio/m01/05-aula-02-explicacao-14d2dae2de.mp3",
+  "audio/m01/05-aula-03-pergunta-6fdd0efa14.mp3",
+  "audio/m01/05-aula-03-explicacao-e3bc9bf835.mp3",
+  "audio/m01/05-aula-04-pergunta-49e612fb1f.mp3",
+  "audio/m01/05-aula-04-explicacao-4b46ac81ca.mp3",
+  "audio/m01/06-aula-01-pergunta-d8bcba25ee.mp3",
+  "audio/m01/06-aula-01-explicacao-211f0516c4.mp3",
+  "audio/m01/06-aula-02-pergunta-4d3ca39b26.mp3",
   "audio/m01/06-aula-02-explicacao-91936660d1.mp3",
-  "audio/m01/06-aula-03-pergunta-3620727e59.mp3",
-  "audio/m01/06-aula-03-explicacao-8c0f59143d.mp3",
-  "audio/m01/06-aula-04-pergunta-acda01b8e2.mp3",
-  "audio/m01/06-aula-04-explicacao-457da2eb52.mp3",
-  "audio/m01/07-aula-01-pergunta-298405f64a.mp3",
-  "audio/m01/07-aula-01-explicacao-26f2c88a85.mp3",
-  "audio/m01/07-aula-02-pergunta-e237c75add.mp3",
-  "audio/m01/07-aula-02-explicacao-e077c224e1.mp3",
-  "audio/m01/07-aula-03-pergunta-d3485a4893.mp3",
-  "audio/m01/07-aula-03-explicacao-00ae180f8c.mp3",
-  "audio/m01/07-aula-04-pergunta-487f68f2d7.mp3",
-  "audio/m01/07-aula-04-explicacao-9db3c010ab.mp3",
-  "audio/m01/08-aula-01-pergunta-31e4c720a0.mp3",
-  "audio/m01/08-aula-01-explicacao-587621e3a5.mp3",
-  "audio/m01/08-aula-02-pergunta-64ed6e90bf.mp3",
-  "audio/m01/08-aula-02-explicacao-ee1695b58e.mp3",
-  "audio/m01/08-aula-03-pergunta-809bb25231.mp3",
-  "audio/m01/08-aula-03-explicacao-53b509d558.mp3",
-  "audio/m01/08-aula-04-pergunta-9291c853d5.mp3",
-  "audio/m01/08-aula-04-explicacao-bd0b15bc52.mp3",
-  "audio/m01/09-aula-01-pergunta-23d7eeb327.mp3",
-  "audio/m01/09-aula-01-explicacao-2be1082569.mp3",
-  "audio/m01/09-aula-02-pergunta-89fd68f7b6.mp3",
-  "audio/m01/09-aula-02-explicacao-023a5d3379.mp3",
-  "audio/m01/09-aula-03-pergunta-51ca2f8cc4.mp3",
-  "audio/m01/09-aula-03-explicacao-60c85eab67.mp3",
-  "audio/m01/09-aula-04-pergunta-d08fb64112.mp3",
+  "audio/m01/06-aula-03-pergunta-c55466cd90.mp3",
+  "audio/m01/06-aula-03-explicacao-d3bd2b2a24.mp3",
+  "audio/m01/06-aula-04-pergunta-179c34deaf.mp3",
+  "audio/m01/06-aula-04-explicacao-dab6b9f194.mp3",
+  "audio/m01/07-aula-01-pergunta-0a319237d9.mp3",
+  "audio/m01/07-aula-01-explicacao-9165fa91df.mp3",
+  "audio/m01/07-aula-02-pergunta-1ebbbf3155.mp3",
+  "audio/m01/07-aula-02-explicacao-eb61223f0b.mp3",
+  "audio/m01/07-aula-03-pergunta-c686c3aaa7.mp3",
+  "audio/m01/07-aula-03-explicacao-28558fae22.mp3",
+  "audio/m01/07-aula-04-pergunta-bc7bff6f74.mp3",
+  "audio/m01/07-aula-04-explicacao-b88fdab2ff.mp3",
+  "audio/m01/08-aula-01-pergunta-fd567cafde.mp3",
+  "audio/m01/08-aula-01-explicacao-f0c775c81c.mp3",
+  "audio/m01/08-aula-02-pergunta-1e7cb78605.mp3",
+  "audio/m01/08-aula-02-explicacao-f78e262544.mp3",
+  "audio/m01/08-aula-03-pergunta-9a325fa8bd.mp3",
+  "audio/m01/08-aula-03-explicacao-4a7816b77d.mp3",
+  "audio/m01/08-aula-04-pergunta-1d5a7fc56b.mp3",
+  "audio/m01/08-aula-04-explicacao-46088984d4.mp3",
+  "audio/m01/09-aula-01-pergunta-0cf0526262.mp3",
+  "audio/m01/09-aula-01-explicacao-c3c85cfc82.mp3",
+  "audio/m01/09-aula-02-pergunta-7521ee53c6.mp3",
+  "audio/m01/09-aula-02-explicacao-ee6b539db5.mp3",
+  "audio/m01/09-aula-03-pergunta-74b3cf1596.mp3",
+  "audio/m01/09-aula-03-explicacao-366ded5d2a.mp3",
+  "audio/m01/09-aula-04-pergunta-8f34323b73.mp3",
   "audio/m01/09-aula-04-explicacao-a09685014e.mp3"
  ]
 }

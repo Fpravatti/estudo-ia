@@ -2,7 +2,7 @@
 titulo: Como se treina um modelo de embeddings
 resumo: Do word2vec ao BERT, embeddings de frases, aprendizado contrastivo, bi-encoder versus cross-encoder e quando usar um reranker.
 ---
-Nesta aula, baseada no curso "Embedding Models: from Architecture to Implementation", vamos ver de onde vêm os embeddings: como um modelo aprende a colocar textos parecidos perto uns dos outros. E vamos conhecer uma distinção que aparece muito em arquiteturas de RAG: **bi-encoder** versus **cross-encoder**.
+Nesta aula, sobre os temas do curso "Embedding Models: from Architecture to Implementation", vamos ver de onde vêm os embeddings: como um modelo aprende a colocar textos parecidos perto uns dos outros. E vamos conhecer uma distinção que aparece muito em arquiteturas de RAG: **bi-encoder** versus **cross-encoder**.
 
 ## O problema
 
@@ -28,7 +28,7 @@ O treino usa **pares positivos**: uma pergunta e a sua resposta, ou duas paráfr
 
 O objetivo, chamado de **perda contrastiva**, empurra os positivos para perto e os negativos para longe. Um mesmo princípio foi usado no **CLIP**, que aproxima imagens e suas legendas, e é peça-chave dos geradores de imagem da aula 7.
 
-Uma variação é o **dual encoder**, com **dois encoders**: um para as perguntas e outro para os documentos. Faz sentido porque perguntas são curtas e documentos são longos, e cada encoder se especializa no seu tipo de texto.
+Você vai ouvir os nomes **dual encoder** e **bi-encoder**. Eles descrevem a mesma ideia: pergunta e documento são codificados separadamente, cada um no seu vetor. Às vezes os dois lados usam o mesmo encoder; às vezes usam dois encoders diferentes, um para perguntas, que são curtas, e outro para documentos, que são longos, e cada um se especializa no seu tipo de texto.
 
 ## Bi-encoder versus cross-encoder
 

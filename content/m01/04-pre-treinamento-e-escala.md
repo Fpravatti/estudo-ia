@@ -85,7 +85,7 @@ O banco quer rodar um modelo aberto de 70 bilhões de parâmetros no próprio da
 | INT8 | 1 | cerca de 70 gigabytes |
 | 4 bits | meio byte | cerca de 35 gigabytes |
 
-Se a GPU disponível tem 80 gigabytes, a versão em BF16 não cabe. Em INT8, cabe, com folga para o KV cache. A decisão é quantizar, e depois avaliar se a qualidade das respostas continua aceitável no conjunto de testes do consórcio. Lembre que esses valores são só os pesos; treinar exigiria muito mais.
+Se a GPU disponível tem 80 gigabytes, a versão em BF16 não cabe. Em INT8, os pesos cabem, mas ficam apertados: sobram só uns 10 gigabytes para o KV cache e as ativações, o que limita o número de usuários simultâneos. Em 4 bits, sobra bastante espaço. A decisão é quantizar, e depois avaliar se a qualidade das respostas continua aceitável no conjunto de testes do consórcio. Lembre que esses valores são só os pesos; treinar exigiria muito mais.
 
 ## Pegadinhas de prova
 

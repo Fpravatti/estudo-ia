@@ -12,7 +12,7 @@ Quando o assistente de consórcio demora para responder uma pergunta com um regu
 
 Pense no LLM como uma **linha de montagem** numa fábrica.
 
-Na entrada, o texto é cortado em peças de Lego, os **tokens**. Cada peça recebe uma **ficha** com dezenas ou milhares de números que descrevem o que ela significa: é o **embedding**. Na ficha também é carimbada a **posição** da peça na fila, porque "o cliente pagou o banco" e "o banco pagou o cliente" têm as mesmas peças em ordem diferente.
+Na entrada, o texto é cortado em peças de Lego, os **tokens**. Cada peça recebe uma **ficha** com centenas ou milhares de números que descrevem o que ela significa: é o **embedding**. Na ficha também é carimbada a **posição** da peça na fila, porque "o cliente pagou o banco" e "o banco pagou o cliente" têm as mesmas peças em ordem diferente.
 
 Depois, as fichas passam por uma sequência de **estações de trabalho** iguais, uma depois da outra, que são os **blocos Transformer**. Em cada estação acontecem duas coisas: primeiro uma **reunião**, em que cada ficha conversa com as outras para entender o contexto, que é a **atenção**; depois cada ficha volta para a **sua mesa** e é processada sozinha, que é a **rede feed-forward**. A cada estação, a ficha sai um pouco mais rica em significado.
 

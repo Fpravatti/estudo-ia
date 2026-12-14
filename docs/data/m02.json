@@ -15,8 +15,8 @@
  "available": true,
  "lessonCount": 8,
  "questionCount": 15,
- "totalDuration": 3779,
- "audioBytes": 34099056,
+ "totalDuration": 3790,
+ "audioBytes": 34155936,
  "lessons": [
   {
    "id": "m02-01-o-caminho-de-um-token",
@@ -24,23 +24,23 @@
    "label": "Aula 1",
    "title": "O caminho de um token dentro do LLM",
    "summary": "Do texto à próxima palavra: tokenizador, embeddings, posição, blocos Transformer, cabeça de linguagem e por que contexto longo custa caro.",
-   "audio": "audio/m02/01-o-caminho-de-um-token-dc6e098e21.mp3",
+   "audio": "audio/m02/01-o-caminho-de-um-token-58cef47454.mp3",
    "quiz": [
     {
      "id": "m02-01-o-caminho-de-um-token-q1363e96e",
      "q": "Na analogia da linha de montagem, o que representa a atenção dentro de cada bloco Transformer?",
      "options": [
-      "O balcão de saída que escolhe o próximo token",
-      "A reunião em que os tokens trocam informação entre si",
+      "O tokenizador",
       "A tabela de embeddings",
-      "O tokenizador"
+      "A reunião em que os tokens trocam informação entre si",
+      "O balcão de saída que escolhe o próximo token"
      ],
      "answer": [
-      1
+      2
      ],
      "explanation": "A atenção é a reunião: cada token busca informação nos outros. A feed-forward é o trabalho de cada token na sua mesa, e a cabeça de linguagem é o balcão de saída.",
-     "audioQ": "audio/m02/01-aula-01-pergunta-750d05e115.mp3",
-     "audioE": "audio/m02/01-aula-01-explicacao-3255da51b3.mp3",
+     "audioQ": "audio/m02/01-aula-01-pergunta-781a146319.mp3",
+     "audioE": "audio/m02/01-aula-01-explicacao-7a50629e1d.mp3",
      "durQ": 25,
      "durE": 18
     },
@@ -67,15 +67,15 @@
      "q": "Como o custo da atenção padrão cresce com o tamanho do contexto?",
      "options": [
       "Não cresce",
-      "Em linha reta",
+      "Diminui com contextos maiores",
       "Com o quadrado do tamanho do contexto",
-      "Diminui com contextos maiores"
+      "Em linha reta"
      ],
      "answer": [
       2
      ],
      "explanation": "Cada token compara com todos os outros, então dobrar o contexto quadruplica as comparações. Por isso contexto longo é caro.",
-     "audioQ": "audio/m02/01-aula-03-pergunta-abd6edda7f.mp3",
+     "audioQ": "audio/m02/01-aula-03-pergunta-88a401f75a.mp3",
      "audioE": "audio/m02/01-aula-03-explicacao-1f854890d3.mp3",
      "durQ": 21,
      "durE": 14
@@ -84,18 +84,18 @@
      "id": "m02-01-o-caminho-de-um-token-q623d296a",
      "q": "O que faz a cabeça de linguagem no fim do modelo?",
      "options": [
-      "Divide o texto em tokens",
       "Guarda o KV cache",
-      "Adiciona a posição dos tokens",
-      "Transforma o vetor final em um logit para cada token do vocabulário"
+      "Transforma o vetor final em um logit para cada token do vocabulário",
+      "Divide o texto em tokens",
+      "Adiciona a posição dos tokens"
      ],
      "answer": [
-      3
+      1
      ],
      "explanation": "A cabeça de linguagem produz uma nota por token possível; o softmax transforma em probabilidades e os parâmetros de inferência escolhem o próximo token.",
-     "audioQ": "audio/m02/01-aula-04-pergunta-08d36cdec5.mp3",
-     "audioE": "audio/m02/01-aula-04-explicacao-599d54b32c.mp3",
-     "durQ": 23,
+     "audioQ": "audio/m02/01-aula-04-pergunta-715d4d11b0.mp3",
+     "audioE": "audio/m02/01-aula-04-explicacao-dcef23aece.mp3",
+     "durQ": 24,
      "durE": 17
     }
    ],
@@ -172,450 +172,450 @@
      "k": "p",
      "b": 6,
      "t": 61.85,
-     "h": "Cada peça recebe uma <strong>ficha</strong> com dezenas ou milhares de números que descrevem o que ela significa: é o <strong>embedding</strong>."
+     "h": "Cada peça recebe uma <strong>ficha</strong> com centenas ou milhares de números que descrevem o que ela significa: é o <strong>embedding</strong>."
     },
     {
      "k": "p",
      "b": 6,
-     "t": 68.8,
+     "t": 68.88,
      "h": "Na ficha também é carimbada a <strong>posição</strong> da peça na fila, porque \"o cliente pagou o banco\" e \"o banco pagou o cliente\" têm as mesmas peças em ordem diferente."
     },
     {
      "k": "p",
      "b": 7,
-     "t": 78.56,
+     "t": 78.64,
      "h": "Depois, as fichas passam por uma sequência de <strong>estações de trabalho</strong> iguais, uma depois da outra, que são os <strong>blocos Transformer</strong>."
     },
     {
      "k": "p",
      "b": 7,
-     "t": 86.67,
+     "t": 86.75,
      "h": "Em cada estação acontecem duas coisas: primeiro uma <strong>reunião</strong>, em que cada ficha conversa com as outras para entender o contexto, que é a <strong>atenção</strong>; depois cada ficha volta para a <strong>sua mesa</strong> e é processada sozinha, que é a <strong>rede feed-forward</strong>."
     },
     {
      "k": "p",
      "b": 7,
-     "t": 101.35,
+     "t": 101.42,
      "h": "A cada estação, a ficha sai um pouco mais rica em significado."
     },
     {
      "k": "p",
      "b": 8,
-     "t": 105.76,
+     "t": 105.84,
      "h": "No fim da linha, a última ficha vai para o <strong>balcão de saída</strong>, a <strong>cabeça de linguagem</strong>, que transforma a ficha em uma nota para cada token possível do vocabulário."
     },
     {
      "k": "p",
      "b": 8,
-     "t": 115.67,
+     "t": 115.75,
      "h": "Dali sai a próxima peça."
     },
     {
      "k": "h",
      "b": 9,
-     "t": 118.22,
+     "t": 118.3,
      "h": "Como funciona, etapa por etapa"
     },
     {
      "k": "p",
      "b": 10,
-     "t": 121.31,
+     "t": 121.39,
      "h": "<strong>Etapa um: tokenização.</strong> O texto vira uma lista de identificadores de tokens, como você viu no módulo 1."
     },
     {
      "k": "p",
      "b": 11,
-     "t": 129.61,
+     "t": 129.69,
      "h": "<strong>Etapa dois: embeddings de token.</strong> O modelo tem uma grande tabela, a <strong>matriz de embeddings</strong>, com uma linha para cada token do vocabulário."
     },
     {
      "k": "p",
      "b": 11,
-     "t": 139.69,
+     "t": 139.76,
      "h": "Cada token é trocado pelo seu vetor."
     },
     {
      "k": "p",
      "b": 11,
-     "t": 142.69,
+     "t": 142.76,
      "h": "Esses vetores são aprendidos no treino."
     },
     {
      "k": "p",
      "b": 12,
-     "t": 145.76,
+     "t": 145.84,
      "h": "<strong>Etapa três: informação de posição.</strong> A atenção, sozinha, não sabe a ordem das palavras."
     },
     {
      "k": "p",
      "b": 12,
-     "t": 153.59,
+     "t": 153.66,
      "h": "Então o modelo adiciona a posição."
     },
     {
      "k": "p",
      "b": 12,
-     "t": 156.57,
+     "t": 156.65,
      "h": "O Transformer original somava um padrão fixo de ondas, o <strong>encoding posicional senoidal</strong>."
     },
     {
      "k": "p",
      "b": 12,
-     "t": 162.53,
+     "t": 162.6,
      "h": "Os modelos atuais usam com frequência uma técnica chamada <strong>RoPE</strong>, embeddings de posição rotativos, que codificam a distância relativa entre tokens e funcionam melhor em contextos longos."
     },
     {
      "k": "p",
      "b": 13,
-     "t": 173.97,
+     "t": 174.05,
      "h": "<strong>Etapa quatro: a pilha de blocos.</strong> O mesmo tipo de bloco se repete dezenas de vezes."
     },
     {
      "k": "p",
      "b": 13,
-     "t": 180.96,
+     "t": 181.04,
      "h": "Cada bloco tem duas subcamadas."
     },
     {
      "k": "p",
      "b": 13,
-     "t": 183.94,
+     "t": 184.01,
      "h": "A <strong>atenção</strong>, que mistura informação entre os tokens."
     },
     {
      "k": "p",
      "b": 13,
-     "t": 187.93,
+     "t": 188.0,
      "h": "E a <strong>feed-forward</strong>, uma rede neural pequena aplicada a cada token separadamente."
     },
     {
      "k": "p",
      "b": 13,
-     "t": 193.44,
+     "t": 193.51,
      "h": "Em volta de cada subcamada há duas peças de engenharia que deixam o treino estável: a <strong>conexão residual</strong>, que soma a entrada à saída para a informação original não se perder, e a <strong>normalização de camada</strong>, que mantém os números numa escala saudável."
     },
     {
      "k": "p",
      "b": 14,
-     "t": 208.44,
+     "t": 208.51,
      "h": "<strong>Etapa cinco: a cabeça de linguagem.</strong> O vetor final do último token é multiplicado por uma matriz que produz um <strong>logit para cada token do vocabulário</strong>."
     },
     {
      "k": "p",
      "b": 14,
-     "t": 218.94,
+     "t": 219.01,
      "h": "O softmax transforma em probabilidades, e os parâmetros de inferência que você já conhece, temperatura, top-k e top-p, escolhem o próximo token."
     },
     {
      "k": "p",
      "b": 15,
-     "t": 228.96,
+     "t": 229.04,
      "h": "<strong>Etapa seis: repetir.</strong> O token escolhido entra no fim da sequência e tudo se repete."
     },
     {
      "k": "p",
      "b": 15,
-     "t": 235.86,
+     "t": 235.94,
      "h": "Para não recalcular o que já foi feito, o servidor guarda as chaves e os valores da atenção dos tokens anteriores, o <strong>KV cache</strong>."
     },
     {
      "k": "h",
      "b": 16,
-     "t": 244.14,
+     "t": 244.21,
      "h": "Por que contexto longo custa caro"
     },
     {
      "k": "p",
      "b": 17,
-     "t": 247.13,
+     "t": 247.2,
      "h": "Aqui está um ponto que cai em prova de arquitetura."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 250.63,
+     "t": 250.7,
      "h": "Na atenção, <strong>cada token olha para todos os outros</strong>."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 254.74,
+     "t": 254.82,
      "h": "Com mil tokens, são um milhão de comparações."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 258.53,
+     "t": 258.6,
      "h": "Com dez mil tokens, cem milhões."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 261.87,
+     "t": 261.94,
      "h": "O custo da atenção cresce com o <strong>quadrado</strong> do tamanho da sequência."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 266.31,
+     "t": 266.38,
      "h": "Além disso, o KV cache cresce na mesma proporção do contexto e ocupa memória da GPU."
     },
     {
      "k": "p",
      "b": 18,
-     "t": 272.79,
+     "t": 272.87,
      "h": "Por isso existem várias otimizações, que você vai ouvir citadas."
     },
     {
      "k": "p",
      "b": 18,
-     "t": 277.54,
+     "t": 277.62,
      "h": "A <strong>FlashAttention</strong> reorganiza o cálculo para usar melhor a memória da GPU, sem mudar o resultado."
     },
     {
      "k": "p",
      "b": 18,
-     "t": 284.02,
+     "t": 284.09,
      "h": "A <strong>atenção com consultas agrupadas</strong>, em inglês <strong>grouped-query attention</strong>, faz várias cabeças de atenção compartilharem as mesmas chaves e valores, o que reduz o KV cache."
     },
     {
      "k": "p",
      "b": 18,
-     "t": 294.71,
+     "t": 294.78,
      "h": "E a própria quantização do cache economiza memória."
     },
     {
      "k": "p",
      "b": 19,
-     "t": 298.38,
+     "t": 298.45,
      "h": "Na prática, para o engenheiro de IA, a lição é: <strong>contexto não é de graça</strong>."
     },
     {
      "k": "p",
      "b": 19,
-     "t": 304.09,
+     "t": 304.17,
      "h": "Mandar o regulamento inteiro em toda pergunta deixa a resposta mais lenta e mais cara, mesmo que caiba na janela."
     },
     {
      "k": "h",
      "b": 20,
-     "t": 311.04,
+     "t": 311.12,
      "h": "No banco: o caso do consórcio"
     },
     {
      "k": "th",
      "b": 21,
-     "t": 312.61,
+     "t": 312.68,
      "h": "<th>Sintoma no assistente de consórcio</th><th>O que está acontecendo por dentro</th><th>O que fazer</th>"
     },
     {
      "k": "tr",
      "b": 21,
-     "t": 314.17,
+     "t": 314.24,
      "h": "<td>Demora para começar a responder</td><td>O modelo precisa processar todo o prompt antes do primeiro token</td><td>Enviar só os trechos relevantes, com RAG</td>"
     },
     {
      "k": "tr",
      "b": 21,
-     "t": 327.94,
+     "t": 328.02,
      "h": "<td>Custo de GPU alto com conversas longas</td><td>Atenção cresce com o quadrado do contexto e o KV cache cresce junto</td><td>Resumir o histórico e limitar o contexto</td>"
     },
     {
      "k": "tr",
      "b": 21,
-     "t": 342.74,
+     "t": 342.82,
      "h": "<td>Confunde \"o cliente pagou o banco\" com o contrário</td><td>A posição dos tokens é o que diferencia</td><td>É papel do encoding posicional; o modelo já trata isso</td>"
     },
     {
      "k": "tr",
      "b": 21,
-     "t": 357.12,
+     "t": 357.19,
      "h": "<td>Resposta gerada devagar, token a token</td><td>Geração autorregressiva, um token por vez</td><td>Streaming para a experiência, respostas mais curtas</td>"
     },
     {
      "k": "h",
      "b": 22,
-     "t": 371.32,
+     "t": 371.39,
      "h": "Pegadinhas de prova"
     },
     {
      "k": "p",
      "b": 23,
-     "t": 373.37,
+     "t": 373.44,
      "h": "Primeira: achar que a atenção, sozinha, entende a ordem das palavras."
     },
     {
      "k": "p",
      "b": 23,
-     "t": 378.96,
+     "t": 379.03,
      "h": "Sem a informação de posição, a frase vira um saco de palavras."
     },
     {
      "k": "p",
      "b": 24,
-     "t": 383.77,
+     "t": 383.84,
      "h": "Segunda: achar que o custo do contexto cresce em linha reta."
     },
     {
      "k": "p",
      "b": 24,
-     "t": 388.42,
+     "t": 388.49,
      "h": "Na atenção padrão, ele cresce com o quadrado do comprimento."
     },
     {
      "k": "p",
      "b": 25,
-     "t": 392.77,
+     "t": 392.84,
      "h": "Terceira: confundir a matriz de embeddings da entrada com um modelo de embeddings para busca semântica."
     },
     {
      "k": "p",
      "b": 25,
-     "t": 399.31,
+     "t": 399.38,
      "h": "A primeira é uma peça interna do LLM; o segundo é um modelo especializado, assunto da aula 4."
     },
     {
      "k": "h",
      "b": 26,
-     "t": 406.52,
+     "t": 406.59,
      "h": "Cenário resolvido"
     },
     {
      "k": "p",
      "b": 27,
-     "t": 408.58,
+     "t": 408.65,
      "h": "Uma equipe aumentou o contexto enviado ao assistente de cinco mil para quarenta mil tokens, colocando regulamentos inteiros no prompt."
     },
     {
      "k": "p",
      "b": 27,
-     "t": 417.09,
+     "t": 417.17,
      "h": "A qualidade não melhorou, o tempo até o primeiro token piorou muito, e a GPU começou a ficar sem memória com poucos usuários simultâneos."
     },
     {
      "k": "p",
      "b": 27,
-     "t": 426.24,
+     "t": 426.32,
      "h": "Qual é a explicação e a melhor correção?"
     },
     {
      "k": "p",
      "b": 28,
-     "t": 429.51,
+     "t": 429.58,
      "h": "O tempo até o primeiro token cresce com o tamanho da entrada, a atenção cresce com o quadrado do contexto, e o KV cache de cada usuário ficou oito vezes maior."
     },
     {
      "k": "p",
      "b": 28,
-     "t": 439.48,
+     "t": 439.55,
      "h": "A correção é voltar a enviar só os trechos relevantes, com RAG, em vez de documentos inteiros."
     },
     {
      "k": "p",
      "b": 28,
-     "t": 446.38,
+     "t": 446.45,
      "h": "Trocar por uma GPU maior trata o sintoma, e não a causa."
     },
     {
      "k": "h",
      "b": 29,
-     "t": 450.81,
+     "t": 450.88,
      "h": "Resumo em um minuto"
     },
     {
      "k": "p",
      "b": 30,
-     "t": 452.93,
+     "t": 453.0,
      "h": "O texto vira tokens, cada token vira um vetor pela matriz de embeddings, e a posição é adicionada, hoje muitas vezes com RoPE."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 461.97,
+     "t": 462.04,
      "h": "Os vetores passam por uma pilha de blocos, cada um com atenção, que mistura informação entre tokens, e feed-forward, que processa cada token, com conexões residuais e normalização."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 474.01,
+     "t": 474.08,
      "h": "A cabeça de linguagem gera um logit por token do vocabulário, e a geração se repete token a token, com o KV cache evitando retrabalho."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 483.32,
+     "t": 483.39,
      "h": "A atenção custa o quadrado do contexto, e por isso contexto longo é caro."
     },
     {
      "k": "h",
      "b": 31,
-     "t": 488.73,
+     "t": 488.8,
      "h": "Para memorizar"
     },
     {
      "k": "li",
      "b": 32,
-     "t": 490.48,
+     "t": 490.55,
      "h": "Linha de montagem: peça, ficha, carimbo de posição, estações com reunião e mesa, balcão de saída."
     },
     {
      "k": "li",
      "b": 32,
-     "t": 498.39,
+     "t": 498.47,
      "h": "Atenção é a reunião entre tokens. Feed-forward é o trabalho de cada um na sua mesa."
     },
     {
      "k": "li",
      "b": 32,
-     "t": 505.09,
+     "t": 505.17,
      "h": "Contexto não é de graça: o custo da atenção cresce com o quadrado do tamanho."
     },
     {
      "k": "h",
      "b": 33,
-     "t": 510.54,
+     "t": 510.62,
      "h": "Termos-chave desta aula"
     },
     {
      "k": "li",
      "b": 34,
-     "t": 512.79,
+     "t": 512.87,
      "h": "<strong>Matriz de embeddings</strong>: tabela com um vetor aprendido para cada token do vocabulário."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 518.62,
+     "t": 518.69,
      "h": "<strong>Encoding posicional</strong>: informação de posição adicionada aos vetores; o RoPE é a forma moderna mais comum."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 526.04,
+     "t": 526.12,
      "h": "<strong>Bloco Transformer</strong>: atenção mais feed-forward, repetido dezenas de vezes."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 531.72,
+     "t": 531.79,
      "h": "<strong>Conexão residual</strong>: soma a entrada à saída de cada subcamada, para não perder informação."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 538.01,
+     "t": 538.08,
      "h": "<strong>Normalização de camada</strong>: mantém os valores numa escala estável."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 542.57,
+     "t": 542.64,
      "h": "<strong>Cabeça de linguagem</strong>: transforma o vetor final em um logit por token do vocabulário."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 548.5,
+     "t": 548.57,
      "h": "<strong>Grouped-query attention</strong>: cabeças de atenção compartilham chaves e valores para reduzir o KV cache."
     }
    ]
@@ -632,16 +632,16 @@
      "id": "m02-02-atencao-query-key-value-q98f6aba2",
      "q": "Na analogia da biblioteca, o que é a key?",
      "options": [
-      "A pergunta que o token leva",
+      "O número da página",
       "A etiqueta na lombada, o que cada token oferece para ser encontrado",
       "O conteúdo entregue",
-      "O número da página"
+      "A pergunta que o token leva"
      ],
      "answer": [
       1
      ],
      "explanation": "A query é a pergunta, a key é a etiqueta comparada com a pergunta, e o value é o conteúdo entregue.",
-     "audioQ": "audio/m02/02-aula-01-pergunta-19e79c95ed.mp3",
+     "audioQ": "audio/m02/02-aula-01-pergunta-fba71f83b2.mp3",
      "audioE": "audio/m02/02-aula-01-explicacao-e57923b18c.mp3",
      "durQ": 23,
      "durE": 14
@@ -650,17 +650,17 @@
      "id": "m02-02-atencao-query-key-value-q7574dd29",
      "q": "Por que as pontuações de atenção são divididas pela raiz quadrada da dimensão das keys?",
      "options": [
+      "Para economizar memória da GPU",
       "Para estabilizar o softmax e o treino, evitando pontuações enormes",
       "Para reduzir o vocabulário",
-      "Para aplicar a máscara causal",
-      "Para economizar memória da GPU"
+      "Para aplicar a máscara causal"
      ],
      "answer": [
-      0
+      1
      ],
      "explanation": "Com vetores grandes, os produtos escalares ficam enormes e o softmax fica extremo. Dividir pela raiz da dimensão mantém os valores numa faixa saudável.",
-     "audioQ": "audio/m02/02-aula-02-pergunta-535955258a.mp3",
-     "audioE": "audio/m02/02-aula-02-explicacao-de6f0c83c6.mp3",
+     "audioQ": "audio/m02/02-aula-02-pergunta-b7a6d2dfb2.mp3",
+     "audioE": "audio/m02/02-aula-02-explicacao-2a9ebf20d1.mp3",
      "durQ": 25,
      "durE": 18
     },
@@ -668,17 +668,17 @@
      "id": "m02-02-atencao-query-key-value-qec87228d",
      "q": "O que a máscara causal faz num modelo decoder?",
      "options": [
-      "Esconde tokens do usuário",
+      "Junta as cabeças de atenção",
       "Remove palavras ofensivas",
-      "Impede que cada token olhe para os tokens posteriores",
-      "Junta as cabeças de atenção"
+      "Esconde tokens do usuário",
+      "Impede que cada token olhe para os tokens posteriores"
      ],
      "answer": [
-      2
+      3
      ],
      "explanation": "Na geração, o futuro ainda não existe. A máscara anula a atenção para tokens posteriores, tornando a atenção causal.",
-     "audioQ": "audio/m02/02-aula-03-pergunta-b8c1b1a67e.mp3",
-     "audioE": "audio/m02/02-aula-03-explicacao-12fa69ac8b.mp3",
+     "audioQ": "audio/m02/02-aula-03-pergunta-e40bdd9e99.mp3",
+     "audioE": "audio/m02/02-aula-03-explicacao-f123b2cdab.mp3",
      "durQ": 23,
      "durE": 16
     },
@@ -686,16 +686,16 @@
      "id": "m02-02-atencao-query-key-value-q316ba57b",
      "q": "Na atenção cruzada de um modelo encoder-decoder, de onde vêm as queries e as keys e values?",
      "options": [
+      "Queries do encoder, keys e values do decoder",
       "Tudo vem do encoder",
       "Tudo vem do decoder",
-      "Queries do encoder, keys e values do decoder",
       "Queries do decoder, keys e values do encoder"
      ],
      "answer": [
       3
      ],
      "explanation": "O decoder, que está escrevendo, pergunta; o encoder, que leu o original, oferece as keys e values. É o tradutor consultando o texto original.",
-     "audioQ": "audio/m02/02-aula-04-pergunta-a0f1f3aea6.mp3",
+     "audioQ": "audio/m02/02-aula-04-pergunta-bfd25ae254.mp3",
      "audioE": "audio/m02/02-aula-04-explicacao-e09384aa8e.mp3",
      "durQ": 25,
      "durE": 17
@@ -1192,17 +1192,17 @@
      "id": "m02-03-feed-forward-e-mixture-of-experts-qcd375642",
      "q": "Num modelo denso, onde fica a maior parte dos parâmetros?",
      "options": [
+      "No KV cache",
       "Na atenção",
-      "Nas camadas feed-forward",
       "No tokenizador",
-      "No KV cache"
+      "Nas camadas feed-forward"
      ],
      "answer": [
-      1
+      3
      ],
      "explanation": "A feed-forward expande e comprime o vetor de cada token em todos os blocos, e concentra a maior parte dos parâmetros de um modelo denso.",
-     "audioQ": "audio/m02/03-aula-01-pergunta-675ba356be.mp3",
-     "audioE": "audio/m02/03-aula-01-explicacao-899291beca.mp3",
+     "audioQ": "audio/m02/03-aula-01-pergunta-a0a4166be7.mp3",
+     "audioE": "audio/m02/03-aula-01-explicacao-e9ee7aa14e.mp3",
      "durQ": 20,
      "durE": 13
     },
@@ -1210,17 +1210,17 @@
      "id": "m02-03-feed-forward-e-mixture-of-experts-qc90c90f9",
      "q": "Qual é o papel do roteador num modelo Mixture of Experts?",
      "options": [
+      "Comprimir o modelo",
       "Escolher para quais especialistas cada token vai",
       "Traduzir os tokens",
-      "Comprimir o modelo",
       "Gerar os embeddings de posição"
      ],
      "answer": [
-      0
+      1
      ],
      "explanation": "Como a recepcionista do hospital, o roteador encaminha cada token para poucos especialistas, frequentemente dois.",
-     "audioQ": "audio/m02/03-aula-02-pergunta-b8ab0cc723.mp3",
-     "audioE": "audio/m02/03-aula-02-explicacao-d76e204747.mp3",
+     "audioQ": "audio/m02/03-aula-02-pergunta-694bbbbbee.mp3",
+     "audioE": "audio/m02/03-aula-02-explicacao-ad2777fe41.mp3",
      "durQ": 22,
      "durE": 14
     },
@@ -1228,8 +1228,8 @@
      "id": "m02-03-feed-forward-e-mixture-of-experts-q21783a55",
      "q": "Um MoE com 47 bilhões de parâmetros totais e 13 bilhões ativos precisa de memória para quantos parâmetros?",
      "options": [
-      "Só os 13 bilhões ativos",
       "Nenhum, porque roda na nuvem",
+      "Só os 13 bilhões ativos",
       "Os 47 bilhões, porque todos os especialistas ficam carregados",
       "Metade, 23 bilhões"
      ],
@@ -1237,7 +1237,7 @@
       2
      ],
      "explanation": "Qualquer token pode precisar de qualquer especialista, então todos ficam na memória. MoE economiza computação, não memória.",
-     "audioQ": "audio/m02/03-aula-03-pergunta-b3fbb50538.mp3",
+     "audioQ": "audio/m02/03-aula-03-pergunta-a9c6941d53.mp3",
      "audioE": "audio/m02/03-aula-03-explicacao-d336d50eaa.mp3",
      "durQ": 29,
      "durE": 17
@@ -1246,17 +1246,17 @@
      "id": "m02-03-feed-forward-e-mixture-of-experts-q7f72425b",
      "q": "O que significam parâmetros ativos num MoE?",
      "options": [
-      "Os parâmetros que foram treinados por último",
+      "Os parâmetros realmente usados para processar cada token",
       "Os parâmetros do tokenizador",
       "Os parâmetros com valor diferente de zero",
-      "Os parâmetros realmente usados para processar cada token"
+      "Os parâmetros que foram treinados por último"
      ],
      "answer": [
-      3
+      0
      ],
      "explanation": "Parâmetros ativos são os dos especialistas escolhidos para cada token, e definem a computação por token.",
-     "audioQ": "audio/m02/03-aula-04-pergunta-0df3e14024.mp3",
-     "audioE": "audio/m02/03-aula-04-explicacao-4d44e97596.mp3",
+     "audioQ": "audio/m02/03-aula-04-pergunta-b74f7cc87e.mp3",
+     "audioE": "audio/m02/03-aula-04-explicacao-ed7fcc0ab4.mp3",
      "durQ": 24,
      "durE": 13
     }
@@ -1728,7 +1728,7 @@
    "label": "Aula 4",
    "title": "Embeddings de texto na prática",
    "summary": "Para que servem os embeddings além do RAG, medidas de similaridade, busca por palavra-chave versus semântica, busca híbrida e como escolher um modelo de embeddings.",
-   "audio": "audio/m02/04-embeddings-de-texto-na-pratica-a72a38f79b.mp3",
+   "audio": "audio/m02/04-embeddings-de-texto-na-pratica-e4444fc021.mp3",
    "quiz": [
     {
      "id": "m02-04-embeddings-de-texto-na-pratica-q966e6209",
@@ -1752,17 +1752,17 @@
      "id": "m02-04-embeddings-de-texto-na-pratica-q24ea3b09",
      "q": "Por que a busca por palavra-chave, como o BM25, ainda é útil ao lado da busca semântica?",
      "options": [
-      "Porque acerta termos exatos e raros, como códigos de produto",
       "Porque entende sinônimos melhor",
       "Porque gera texto",
+      "Porque acerta termos exatos e raros, como códigos de produto",
       "Porque substitui o banco vetorial"
      ],
      "answer": [
-      0
+      2
      ],
      "explanation": "A semântica entende paráfrases, mas pode falhar em códigos e siglas. A busca híbrida junta as duas.",
-     "audioQ": "audio/m02/04-aula-02-pergunta-149fdb4ef4.mp3",
-     "audioE": "audio/m02/04-aula-02-explicacao-c706648b77.mp3",
+     "audioQ": "audio/m02/04-aula-02-pergunta-000037a7d9.mp3",
+     "audioE": "audio/m02/04-aula-02-explicacao-87bc805ab3.mp3",
      "durQ": 27,
      "durE": 15
     },
@@ -1770,17 +1770,17 @@
      "id": "m02-04-embeddings-de-texto-na-pratica-qcbfee215",
      "q": "O que é preciso fazer ao trocar o modelo de embeddings de um sistema de busca?",
      "options": [
-      "Nada, os vetores são compatíveis",
-      "Só mudar a temperatura",
       "Gerar de novo os embeddings de todos os documentos",
-      "Apagar o LLM"
+      "Só mudar a temperatura",
+      "Apagar o LLM",
+      "Nada, os vetores são compatíveis"
      ],
      "answer": [
-      2
+      0
      ],
      "explanation": "Cada modelo cria o seu próprio mapa. Vetores de modelos diferentes não podem ser comparados, então é preciso reindexar.",
-     "audioQ": "audio/m02/04-aula-03-pergunta-c0af59f330.mp3",
-     "audioE": "audio/m02/04-aula-03-explicacao-f0aef2e2b7.mp3",
+     "audioQ": "audio/m02/04-aula-03-pergunta-b5abe029aa.mp3",
+     "audioE": "audio/m02/04-aula-03-explicacao-1a53a5e7d2.mp3",
      "durQ": 24,
      "durE": 15
     },
@@ -1788,22 +1788,22 @@
      "id": "m02-04-embeddings-de-texto-na-pratica-qf686460e",
      "q": "Qual destas tarefas pode ser feita com embeddings, sem usar um LLM gerativo?",
      "options": [
-      "Escrever a resposta personalizada a um cliente",
       "Traduzir um contrato",
-      "Gerar uma imagem de campanha",
-      "Agrupar milhares de reclamações por tema"
+      "Escrever a resposta personalizada a um cliente",
+      "Agrupar milhares de reclamações por tema",
+      "Gerar uma imagem de campanha"
      ],
      "answer": [
-      3
+      2
      ],
      "explanation": "Agrupamento, busca, classificação simples e detecção de anomalias funcionam só com embeddings, de forma barata e rápida.",
-     "audioQ": "audio/m02/04-aula-04-pergunta-9befe46386.mp3",
-     "audioE": "audio/m02/04-aula-04-explicacao-3d7571e586.mp3",
+     "audioQ": "audio/m02/04-aula-04-pergunta-cf2e3d4c4e.mp3",
+     "audioE": "audio/m02/04-aula-04-explicacao-82b3724c0b.mp3",
      "durQ": 25,
-     "durE": 14
+     "durE": 15
     }
    ],
-   "words": 1057,
+   "words": 1059,
    "duration": 486,
    "segs": [
     {
@@ -1822,498 +1822,498 @@
      "k": "p",
      "b": 1,
      "t": 10.68,
-     "h": "Nesta aula, baseada no curso \"Understanding and Applying Text Embeddings\", vamos ver como usar embeddings no dia a dia de um engenheiro de IA: buscar, agrupar, classificar, detectar o que foge do padrão, e como escolher o modelo certo de embeddings."
+     "h": "Nesta aula, sobre os temas do curso \"Understanding and Applying Text Embeddings\", vamos ver como usar embeddings no dia a dia de um engenheiro de IA: buscar, agrupar, classificar, detectar o que foge do padrão, e como escolher o modelo certo de embeddings."
     },
     {
      "k": "h",
      "b": 2,
-     "t": 26.99,
+     "t": 27.35,
      "h": "O problema"
     },
     {
      "k": "p",
      "b": 3,
-     "t": 28.55,
+     "t": 28.91,
      "h": "O banco recebe milhares de mensagens sobre consórcio por semana."
     },
     {
      "k": "p",
      "b": 3,
-     "t": 33.16,
+     "t": 33.52,
      "h": "Ninguém escreve igual: \"quero sair do consórcio\", \"como desisto da minha cota\", \"cancelamento do grupo\"."
     },
     {
      "k": "p",
      "b": 3,
-     "t": 40.2,
+     "t": 40.56,
      "h": "Uma busca por palavra-chave não percebe que essas três frases querem a mesma coisa."
     },
     {
      "k": "p",
      "b": 3,
-     "t": 45.59,
+     "t": 45.95,
      "h": "Precisamos comparar textos <strong>pelo significado</strong>."
     },
     {
      "k": "h",
      "b": 4,
-     "t": 49.15,
+     "t": 49.51,
      "h": "A analogia: o mapa de bairros"
     },
     {
      "k": "p",
      "b": 5,
-     "t": 52.2,
+     "t": 52.56,
      "h": "Imagine uma cidade onde cada texto tem um endereço."
     },
     {
      "k": "p",
      "b": 5,
-     "t": 55.94,
+     "t": 56.3,
      "h": "Textos com significado parecido moram <strong>no mesmo bairro</strong>."
     },
     {
      "k": "p",
      "b": 5,
-     "t": 59.84,
+     "t": 60.2,
      "h": "As três mensagens sobre desistência moram na mesma rua."
     },
     {
      "k": "p",
      "b": 5,
-     "t": 64.08,
+     "t": 64.44,
      "h": "\"Como dou um lance\" mora num bairro vizinho, porque também é sobre consórcio."
     },
     {
      "k": "p",
      "b": 5,
-     "t": 69.36,
+     "t": 69.72,
      "h": "\"Receita de bolo\" mora do outro lado da cidade."
     },
     {
      "k": "p",
      "b": 6,
-     "t": 73.05,
+     "t": 73.41,
      "h": "Com esse mapa, várias tarefas ficam fáceis."
     },
     {
      "k": "p",
      "b": 6,
-     "t": 76.78,
+     "t": 77.14,
      "h": "<strong>Buscar</strong> é achar os vizinhos mais próximos de um endereço."
     },
     {
      "k": "p",
      "b": 6,
-     "t": 80.65,
+     "t": 81.01,
      "h": "<strong>Agrupar</strong> é desenhar os bairros."
     },
     {
      "k": "p",
      "b": 6,
-     "t": 83.41,
+     "t": 83.78,
      "h": "<strong>Classificar</strong> é ver em qual bairro rotulado o texto caiu."
     },
     {
      "k": "p",
      "b": 6,
-     "t": 87.45,
+     "t": 87.81,
      "h": "E <strong>detectar anomalias</strong> é achar a casa isolada, longe de todos os bairros."
     },
     {
      "k": "h",
      "b": 7,
-     "t": 92.81,
+     "t": 93.17,
      "h": "Como funciona a similaridade"
     },
     {
      "k": "p",
      "b": 8,
-     "t": 95.58,
+     "t": 95.94,
      "h": "Cada embedding é um vetor com centenas ou milhares de números."
     },
     {
      "k": "p",
      "b": 8,
-     "t": 99.65,
+     "t": 100.01,
      "h": "Modelos comuns usam dimensões como 384, 768, 1024 ou mais de 3 mil."
     },
     {
      "k": "p",
      "b": 8,
-     "t": 108.28,
+     "t": 108.64,
      "h": "Para medir a proximidade entre dois vetores, há três medidas."
     },
     {
      "k": "p",
      "b": 9,
-     "t": 112.78,
+     "t": 113.14,
      "h": "A <strong>similaridade de cosseno</strong> mede o <strong>ângulo</strong> entre os vetores, ignorando o tamanho deles."
     },
     {
      "k": "p",
      "b": 9,
-     "t": 118.39,
+     "t": 118.75,
      "h": "É a mais usada para texto."
     },
     {
      "k": "p",
      "b": 10,
-     "t": 120.92,
+     "t": 121.29,
      "h": "O <strong>produto escalar</strong> combina ângulo e tamanho."
     },
     {
      "k": "p",
      "b": 10,
-     "t": 124.12,
+     "t": 124.49,
      "h": "Quando os vetores são <strong>normalizados</strong>, com tamanho um, o produto escalar dá o mesmo resultado que o cosseno, e é mais rápido de calcular."
     },
     {
      "k": "p",
      "b": 11,
-     "t": 132.64,
+     "t": 133.0,
      "h": "A <strong>distância euclidiana</strong> é a distância em linha reta entre os pontos."
     },
     {
      "k": "p",
      "b": 11,
-     "t": 137.06,
+     "t": 137.43,
      "h": "Quanto menor, mais parecidos."
     },
     {
      "k": "p",
      "b": 12,
-     "t": 139.9,
+     "t": 140.26,
      "h": "Regra importante: <strong>compare sempre embeddings gerados pelo mesmo modelo</strong>."
     },
     {
      "k": "p",
      "b": 12,
-     "t": 145.01,
+     "t": 145.38,
      "h": "Vetores de modelos diferentes vivem em mapas diferentes, e compará-los não faz sentido."
     },
     {
      "k": "h",
      "b": 13,
-     "t": 151.2,
+     "t": 151.56,
      "h": "Para que servem os embeddings"
     },
     {
      "k": "th",
      "b": 14,
-     "t": 152.52,
+     "t": 152.89,
      "h": "<th>Tarefa</th><th>Como o embedding ajuda</th><th>No banco</th>"
     },
     {
      "k": "tr",
      "b": 14,
-     "t": 153.85,
+     "t": 154.21,
      "h": "<td>Busca semântica</td><td>Acha os textos mais próximos da pergunta</td><td>Encontrar o trecho do regulamento que responde à dúvida</td>"
     },
     {
      "k": "tr",
      "b": 14,
-     "t": 165.06,
+     "t": 165.43,
      "h": "<td>Agrupamento</td><td>Textos próximos formam grupos</td><td>Descobrir os principais temas das reclamações de consórcio</td>"
     },
     {
      "k": "tr",
      "b": 14,
-     "t": 175.94,
+     "t": 176.3,
      "h": "<td>Classificação</td><td>Um classificador simples treinado sobre os vetores</td><td>Rotular mensagens por assunto, sem LLM em cada uma</td>"
     },
     {
      "k": "tr",
      "b": 14,
-     "t": 188.68,
+     "t": 189.04,
      "h": "<td>Detecção de anomalias</td><td>O que fica longe de todos os grupos é suspeito</td><td>Achar uma mensagem com padrão de golpe</td>"
     },
     {
      "k": "tr",
      "b": 14,
-     "t": 200.14,
+     "t": 200.5,
      "h": "<td>Recomendação</td><td>Itens próximos do que a pessoa já viu</td><td>Sugerir o artigo de ajuda certo</td>"
     },
     {
      "k": "tr",
      "b": 14,
-     "t": 210.36,
+     "t": 210.72,
      "h": "<td>Deduplicação</td><td>Textos quase idênticos ficam colados</td><td>Unir chamados duplicados</td>"
     },
     {
      "k": "h",
      "b": 15,
-     "t": 220.22,
+     "t": 220.59,
      "h": "Busca por palavra-chave, semântica e híbrida"
     },
     {
      "k": "p",
      "b": 16,
-     "t": 223.89,
+     "t": 224.25,
      "h": "A busca <strong>por palavra-chave</strong>, com algoritmos clássicos como o <strong>BM25</strong>, é ótima para termos exatos: números de contrato, siglas, nomes de produtos, códigos de erro."
     },
     {
      "k": "p",
      "b": 16,
-     "t": 235.8,
+     "t": 236.16,
      "h": "Mas falha com sinônimos."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 238.16,
+     "t": 238.53,
      "h": "A busca <strong>semântica</strong>, com embeddings, entende sinônimos e paráfrases."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 243.43,
+     "t": 243.79,
      "h": "Mas pode falhar em termos exatos e raros, como um código de produto que o modelo de embeddings nunca viu."
     },
     {
      "k": "p",
      "b": 18,
-     "t": 250.15,
+     "t": 250.51,
      "h": "Por isso, em produção, é muito comum a <strong>busca híbrida</strong>: roda as duas e combina os resultados."
     },
     {
      "k": "p",
      "b": 18,
-     "t": 256.66,
+     "t": 257.02,
      "h": "E depois um <strong>reranker</strong>, que você vai conhecer na próxima aula, reordena os melhores candidatos com mais precisão."
     },
     {
      "k": "h",
      "b": 19,
-     "t": 263.9,
+     "t": 264.26,
      "h": "Como escolher um modelo de embeddings"
     },
     {
      "k": "p",
      "b": 20,
-     "t": 266.98,
+     "t": 267.34,
      "h": "Os critérios são parecidos com os de escolher um LLM."
     },
     {
      "k": "p",
      "b": 20,
-     "t": 271.06,
+     "t": 271.42,
      "h": "<strong>Qualidade no seu tipo de texto</strong>, de preferência testada com os seus dados; um ranking público muito usado para começar é o <strong>MTEB</strong>, o Massive Text Embedding Benchmark."
     },
     {
      "k": "p",
      "b": 20,
-     "t": 282.13,
+     "t": 282.49,
      "h": "<strong>Suporte ao idioma</strong>, porque um modelo só em inglês vai mal em português."
     },
     {
      "k": "p",
      "b": 20,
-     "t": 287.22,
+     "t": 287.58,
      "h": "<strong>Dimensão do vetor</strong>, porque vetores maiores costumam representar melhor, mas ocupam mais espaço e deixam a busca mais lenta."
     },
     {
      "k": "p",
      "b": 20,
-     "t": 295.45,
+     "t": 295.81,
      "h": "<strong>Tamanho máximo de entrada</strong>, que limita o tamanho de cada pedaço de texto."
     },
     {
      "k": "p",
      "b": 20,
-     "t": 300.43,
+     "t": 300.79,
      "h": "E <strong>custo e hospedagem</strong>: API ou modelo aberto rodando no banco."
     },
     {
      "k": "p",
      "b": 21,
-     "t": 305.25,
+     "t": 305.62,
      "h": "E uma regra operacional que cai em prova: <strong>se você trocar o modelo de embeddings, precisa gerar de novo os embeddings de todos os documentos</strong>."
     },
     {
      "k": "p",
      "b": 21,
-     "t": 313.89,
+     "t": 314.25,
      "h": "Os vetores antigos não são compatíveis com o novo modelo."
     },
     {
      "k": "h",
      "b": 22,
-     "t": 318.18,
+     "t": 318.54,
      "h": "Pegadinhas de prova"
     },
     {
      "k": "p",
      "b": 23,
-     "t": 320.23,
+     "t": 320.59,
      "h": "Primeira: comparar embeddings de dois modelos diferentes."
     },
     {
      "k": "p",
      "b": 23,
-     "t": 324.57,
+     "t": 324.93,
      "h": "Não faz sentido."
     },
     {
      "k": "p",
      "b": 24,
-     "t": 326.54,
+     "t": 326.9,
      "h": "Segunda: achar que a busca semântica sempre vence a por palavra-chave."
     },
     {
      "k": "p",
      "b": 24,
-     "t": 331.78,
+     "t": 332.14,
      "h": "Para códigos e termos exatos, a palavra-chave é melhor, e por isso existe a busca híbrida."
     },
     {
      "k": "p",
      "b": 25,
-     "t": 338.02,
+     "t": 338.38,
      "h": "Terceira: usar um LLM gerativo para classificar milhões de mensagens quando um classificador simples sobre embeddings resolveria, mais barato e mais rápido."
     },
     {
      "k": "h",
      "b": 26,
-     "t": 348.2,
+     "t": 348.56,
      "h": "Cenário resolvido"
     },
     {
      "k": "p",
      "b": 27,
-     "t": 350.27,
+     "t": 350.63,
      "h": "A busca do assistente de consórcio acerta bem perguntas em linguagem natural, mas falha quando o gerente digita o código exato de um plano, como \"PLN-4521\"."
     },
     {
      "k": "p",
      "b": 27,
-     "t": 361.45,
+     "t": 361.81,
      "h": "O que fazer?"
     },
     {
      "k": "p",
      "b": 28,
-     "t": 363.06,
+     "t": 363.42,
      "h": "O código é um termo exato e raro, que o modelo de embeddings não representa bem."
     },
     {
      "k": "p",
      "b": 28,
-     "t": 368.31,
+     "t": 368.67,
      "h": "A solução é a busca híbrida: combinar a busca semântica com uma busca por palavra-chave, como BM25, que acerta o código exato."
     },
     {
      "k": "p",
      "b": 28,
-     "t": 377.77,
+     "t": 378.13,
      "h": "Trocar por um modelo de embeddings maior não garante resolver termos raros."
     },
     {
      "k": "h",
      "b": 29,
-     "t": 382.65,
+     "t": 383.01,
      "h": "Resumo em um minuto"
     },
     {
      "k": "p",
      "b": 30,
-     "t": 384.78,
+     "t": 385.14,
      "h": "Embeddings colocam textos parecidos perto uns dos outros, e servem para busca, agrupamento, classificação, detecção de anomalias, recomendação e deduplicação."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 396.25,
+     "t": 396.62,
      "h": "A similaridade de cosseno é a medida mais comum; com vetores normalizados, o produto escalar dá o mesmo resultado."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 403.93,
+     "t": 404.29,
      "h": "Só compare vetores do mesmo modelo."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 407.08,
+     "t": 407.44,
      "h": "Palavra-chave acerta termos exatos, semântica acerta sinônimos, e a busca híbrida junta as duas."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 414.23,
+     "t": 414.59,
      "h": "Escolha o modelo de embeddings pela qualidade nos seus dados, idioma, dimensão e custo, e lembre que trocar o modelo exige reindexar tudo."
     },
     {
      "k": "h",
      "b": 31,
-     "t": 423.5,
+     "t": 423.87,
      "h": "Para memorizar"
     },
     {
      "k": "li",
      "b": 32,
-     "t": 425.25,
+     "t": 425.62,
      "h": "Embedding é o endereço no mapa de bairros. Buscar é achar vizinhos. Agrupar é desenhar bairros."
     },
     {
      "k": "li",
      "b": 32,
-     "t": 433.57,
+     "t": 433.93,
      "h": "Termo exato: palavra-chave. Sinônimo: semântica. Os dois: busca híbrida."
     },
     {
      "k": "li",
      "b": 32,
-     "t": 441.54,
+     "t": 441.9,
      "h": "Trocou o modelo de embeddings, reindexe todos os documentos."
     },
     {
      "k": "h",
      "b": 33,
-     "t": 446.22,
+     "t": 446.58,
      "h": "Termos-chave desta aula"
     },
     {
      "k": "li",
      "b": 34,
-     "t": 448.47,
+     "t": 448.83,
      "h": "<strong>Similaridade de cosseno</strong>: mede o ângulo entre vetores; a mais usada para texto."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 454.28,
+     "t": 454.64,
      "h": "<strong>Vetor normalizado</strong>: vetor com tamanho um; com ele, produto escalar e cosseno coincidem."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 460.77,
+     "t": 461.13,
      "h": "<strong>Distância euclidiana</strong>: distância em linha reta entre dois pontos."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 465.52,
+     "t": 465.88,
      "h": "<strong>BM25</strong>: algoritmo clássico de busca por palavra-chave."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 470.42,
+     "t": 470.78,
      "h": "<strong>Busca híbrida</strong>: combina busca por palavra-chave com busca semântica."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 475.57,
+     "t": 475.93,
      "h": "<strong>MTEB</strong>: ranking público de modelos de embeddings."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 479.83,
+     "t": 480.19,
      "h": "<strong>Reindexar</strong>: gerar de novo os embeddings de todos os documentos após trocar o modelo."
     }
    ]
@@ -2324,22 +2324,22 @@
    "label": "Aula 5",
    "title": "Como se treina um modelo de embeddings",
    "summary": "Do word2vec ao BERT, embeddings de frases, aprendizado contrastivo, bi-encoder versus cross-encoder e quando usar um reranker.",
-   "audio": "audio/m02/05-como-se-treina-um-modelo-de-embeddings-e910cff7ac.mp3",
+   "audio": "audio/m02/05-como-se-treina-um-modelo-de-embeddings-992996fb76.mp3",
    "quiz": [
     {
      "id": "m02-05-como-se-treina-um-modelo-de-embeddings-q95215f62",
      "q": "Qual é a ideia do aprendizado contrastivo?",
      "options": [
-      "Gerar o próximo token",
-      "Aproximar pares que combinam e afastar os que não combinam",
       "Remover ruído de imagens",
+      "Aproximar pares que combinam e afastar os que não combinam",
+      "Gerar o próximo token",
       "Comprimir o modelo"
      ],
      "answer": [
       1
      ],
      "explanation": "O treinador de pares mostra positivos e negativos, e o modelo organiza o mapa de significados para que o que combina fique perto.",
-     "audioQ": "audio/m02/05-aula-01-pergunta-0a6639e23f.mp3",
+     "audioQ": "audio/m02/05-aula-01-pergunta-5c28ce754a.mp3",
      "audioE": "audio/m02/05-aula-01-explicacao-9d6f3eb5c4.mp3",
      "durQ": 22,
      "durE": 15
@@ -2348,17 +2348,17 @@
      "id": "m02-05-como-se-treina-um-modelo-de-embeddings-qe7baf2ce",
      "q": "Qual é a principal vantagem do bi-encoder?",
      "options": [
-      "Os vetores dos documentos podem ser calculados antes, tornando a busca rápida entre milhões",
-      "Ele lê pergunta e documento juntos com mais precisão",
       "Ele gera respostas",
-      "Ele não precisa de treino"
+      "Ele não precisa de treino",
+      "Os vetores dos documentos podem ser calculados antes, tornando a busca rápida entre milhões",
+      "Ele lê pergunta e documento juntos com mais precisão"
      ],
      "answer": [
-      0
+      2
      ],
      "explanation": "O bi-encoder codifica pergunta e documento separadamente. Os documentos são indexados uma vez, e a busca vira uma conta rápida.",
-     "audioQ": "audio/m02/05-aula-02-pergunta-8e942d6ab2.mp3",
-     "audioE": "audio/m02/05-aula-02-explicacao-3676477864.mp3",
+     "audioQ": "audio/m02/05-aula-02-pergunta-d28b5c4749.mp3",
+     "audioE": "audio/m02/05-aula-02-explicacao-c50e81bb48.mp3",
      "durQ": 26,
      "durE": 18
     },
@@ -2366,8 +2366,8 @@
      "id": "m02-05-como-se-treina-um-modelo-de-embeddings-q96007871",
      "q": "Por que o cross-encoder não é usado para buscar entre milhões de documentos?",
      "options": [
-      "Porque é impreciso",
       "Porque só funciona com imagens",
+      "Porque é impreciso",
       "Porque precisa processar cada par pergunta e documento, o que seria lento demais",
       "Porque não usa atenção"
      ],
@@ -2375,7 +2375,7 @@
       2
      ],
      "explanation": "Ele é preciso justamente por ler os dois juntos, mas nada pode ser pré-calculado. Por isso é usado para reordenar poucos candidatos.",
-     "audioQ": "audio/m02/05-aula-03-pergunta-567fe80935.mp3",
+     "audioQ": "audio/m02/05-aula-03-pergunta-8c05dbb8bb.mp3",
      "audioE": "audio/m02/05-aula-03-explicacao-f31ec5051d.mp3",
      "durQ": 25,
      "durE": 17
@@ -2399,8 +2399,8 @@
      "durE": 17
     }
    ],
-   "words": 1058,
-   "duration": 463,
+   "words": 1085,
+   "duration": 474,
    "segs": [
     {
      "k": "t",
@@ -2412,474 +2412,474 @@
      "k": "p",
      "b": 1,
      "t": 5.95,
-     "h": "Nesta aula, baseada no curso \"Embedding Models: from Architecture to Implementation\", vamos ver de onde vêm os embeddings: como um modelo aprende a colocar textos parecidos perto uns dos outros."
+     "h": "Nesta aula, sobre os temas do curso \"Embedding Models: from Architecture to Implementation\", vamos ver de onde vêm os embeddings: como um modelo aprende a colocar textos parecidos perto uns dos outros."
     },
     {
      "k": "p",
      "b": 1,
-     "t": 18.5,
+     "t": 18.7,
      "h": "E vamos conhecer uma distinção que aparece muito em arquiteturas de RAG: <strong>bi-encoder</strong> versus <strong>cross-encoder</strong>."
     },
     {
      "k": "h",
      "b": 2,
-     "t": 25.3,
+     "t": 25.5,
      "h": "O problema"
     },
     {
      "k": "p",
      "b": 3,
-     "t": 26.86,
+     "t": 27.06,
      "h": "Um LLM qualquer tem vetores internos, mas eles não foram treinados para que \"como desisto da cota\" fique perto de \"quero sair do consórcio\"."
     },
     {
      "k": "p",
      "b": 3,
-     "t": 35.92,
+     "t": 36.12,
      "h": "Para busca semântica de qualidade, precisamos de modelos <strong>treinados especificamente</strong> para isso."
     },
     {
      "k": "h",
      "b": 4,
-     "t": 42.26,
+     "t": 42.46,
      "h": "A analogia: o treinador de pares"
     },
     {
      "k": "p",
      "b": 5,
-     "t": 45.42,
+     "t": 45.62,
      "h": "Imagine um <strong>treinador</strong> com um monte de cartões."
     },
     {
      "k": "p",
      "b": 5,
-     "t": 48.81,
+     "t": 49.01,
      "h": "Ele mostra pares de cartões e diz: \"estes dois combinam, aproxime-os no mapa\"; e \"estes dois não combinam, afaste-os\"."
     },
     {
      "k": "p",
      "b": 5,
-     "t": 57.24,
+     "t": 57.44,
      "h": "Depois de milhões de pares, o mapa fica organizado: perguntas ficam perto das suas respostas, e assuntos diferentes ficam longe."
     },
     {
      "k": "p",
      "b": 6,
-     "t": 66.25,
+     "t": 66.45,
      "h": "Esse é o <strong>aprendizado contrastivo</strong>."
     },
     {
      "k": "p",
      "b": 6,
-     "t": 69.04,
+     "t": 69.24,
      "h": "O modelo não aprende a gerar texto."
     },
     {
      "k": "p",
      "b": 6,
-     "t": 71.86,
+     "t": 72.06,
      "h": "Aprende a <strong>comparar</strong>."
     },
     {
      "k": "h",
      "b": 7,
-     "t": 73.75,
+     "t": 73.95,
      "h": "Uma história curta dos embeddings"
     },
     {
      "k": "p",
      "b": 8,
-     "t": 76.54,
+     "t": 76.74,
      "h": "<strong>Word2vec</strong>, de 2013, aprendia um vetor por <strong>palavra</strong>, olhando as palavras vizinhas."
     },
     {
      "k": "p",
      "b": 8,
-     "t": 83.1,
+     "t": 83.3,
      "h": "Foi uma revolução, mas cada palavra tinha um vetor só: \"banco\" de sentar e \"banco\" financeiro ficavam com o mesmo vetor."
     },
     {
      "k": "p",
      "b": 9,
-     "t": 91.16,
+     "t": 91.36,
      "h": "Os <strong>embeddings contextuais</strong>, com modelos como o <strong>BERT</strong>, resolveram isso: o vetor de cada palavra depende da frase em que ela aparece."
     },
     {
      "k": "p",
      "b": 9,
-     "t": 99.81,
+     "t": 100.01,
      "h": "\"Banco\" ganha vetores diferentes em \"sentei no banco\" e \"abri conta no banco\"."
     },
     {
      "k": "p",
      "b": 10,
-     "t": 105.17,
+     "t": 105.38,
      "h": "Mas o BERT gera um vetor <strong>por token</strong>."
     },
     {
      "k": "p",
      "b": 10,
-     "t": 108.11,
+     "t": 108.31,
      "h": "Para buscar documentos, precisamos de <strong>um vetor por frase ou parágrafo</strong>."
     },
     {
      "k": "p",
      "b": 10,
-     "t": 113.16,
+     "t": 113.36,
      "h": "Aí entram os <strong>embeddings de sentença</strong>: pega-se a saída do encoder e faz-se um <strong>pooling</strong>, por exemplo a <strong>média</strong> dos vetores dos tokens, ou o vetor de um token especial de resumo."
     },
     {
      "k": "p",
      "b": 10,
-     "t": 124.26,
+     "t": 124.46,
      "h": "E o modelo é ajustado com aprendizado contrastivo para que esse vetor único represente bem o significado da frase inteira."
     },
     {
      "k": "h",
      "b": 11,
-     "t": 131.65,
+     "t": 131.85,
      "h": "Como funciona o aprendizado contrastivo"
     },
     {
      "k": "p",
      "b": 12,
-     "t": 134.9,
+     "t": 135.1,
      "h": "O treino usa <strong>pares positivos</strong>: uma pergunta e a sua resposta, ou duas paráfrases."
     },
     {
      "k": "p",
      "b": 12,
-     "t": 141.2,
+     "t": 141.4,
      "h": "E <strong>negativos</strong>: textos que não combinam."
     },
     {
      "k": "p",
      "b": 12,
-     "t": 144.57,
+     "t": 144.78,
      "h": "Uma técnica muito eficiente são os <strong>negativos do próprio lote</strong>, em inglês <strong>in-batch negatives</strong>: num lote com cem pares, a resposta certa de cada pergunta é o positivo, e as outras 99 respostas servem de negativos, de graça."
     },
     {
      "k": "p",
      "b": 13,
-     "t": 159.46,
+     "t": 159.66,
      "h": "O objetivo, chamado de <strong>perda contrastiva</strong>, empurra os positivos para perto e os negativos para longe."
     },
     {
      "k": "p",
      "b": 13,
-     "t": 166.46,
+     "t": 166.66,
      "h": "Um mesmo princípio foi usado no <strong>CLIP</strong>, que aproxima imagens e suas legendas, e é peça-chave dos geradores de imagem da aula 7."
     },
     {
      "k": "p",
      "b": 14,
-     "t": 175.1,
-     "h": "Uma variação é o <strong>dual encoder</strong>, com <strong>dois encoders</strong>: um para as perguntas e outro para os documentos."
+     "t": 175.3,
+     "h": "Você vai ouvir os nomes <strong>dual encoder</strong> e <strong>bi-encoder</strong>."
     },
     {
      "k": "p",
      "b": 14,
-     "t": 181.86,
-     "h": "Faz sentido porque perguntas são curtas e documentos são longos, e cada encoder se especializa no seu tipo de texto."
+     "t": 179.12,
+     "h": "Eles descrevem a mesma ideia: pergunta e documento são codificados separadamente, cada um no seu vetor. Às vezes os dois lados usam o mesmo encoder; às vezes usam dois encoders diferentes, um para perguntas, que são curtas, e outro para documentos, que são longos, e cada um se especializa no seu tipo de texto."
     },
     {
      "k": "h",
      "b": 15,
-     "t": 189.32,
+     "t": 200.16,
      "h": "Bi-encoder versus cross-encoder"
     },
     {
      "k": "p",
      "b": 16,
-     "t": 192.21,
+     "t": 203.05,
      "h": "Aqui está a distinção que mais cai."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 195.1,
+     "t": 205.94,
      "h": "O <strong>bi-encoder</strong> transforma a pergunta e cada documento em vetores <strong>separadamente</strong>."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 200.04,
+     "t": 210.88,
      "h": "Os vetores dos documentos podem ser calculados <strong>uma vez, antes</strong>, e guardados no banco vetorial."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 206.97,
+     "t": 217.81,
      "h": "Na hora da pergunta, só a pergunta é codificada, e a comparação é uma conta rápida."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 212.86,
+     "t": 223.7,
      "h": "É <strong>rápido e escalável</strong> para milhões de documentos."
     },
     {
      "k": "p",
      "b": 18,
-     "t": 216.41,
+     "t": 227.25,
      "h": "O <strong>cross-encoder</strong> lê a pergunta e o documento <strong>juntos</strong>, no mesmo encoder, e devolve uma nota de relevância."
     },
     {
      "k": "p",
      "b": 18,
-     "t": 223.51,
+     "t": 234.35,
      "h": "Como ele vê os dois textos lado a lado, com atenção entre eles, é <strong>mais preciso</strong>."
     },
     {
      "k": "p",
      "b": 18,
-     "t": 229.15,
+     "t": 239.99,
      "h": "Mas não dá para pré-calcular nada: cada par precisa passar pelo modelo."
     },
     {
      "k": "p",
      "b": 18,
-     "t": 234.12,
+     "t": 244.96,
      "h": "Para milhões de documentos, seria lento demais."
     },
     {
      "k": "p",
      "b": 19,
-     "t": 238.07,
+     "t": 248.91,
      "h": "Por isso a arquitetura clássica tem <strong>duas etapas</strong>:"
     },
     {
      "k": "th",
      "b": 20,
-     "t": 239.92,
+     "t": 250.76,
      "h": "<th>Etapa</th><th>Ferramenta</th><th>Papel</th>"
     },
     {
      "k": "tr",
      "b": 20,
-     "t": 241.76,
+     "t": 252.6,
      "h": "<td>Recuperação</td><td>Bi-encoder, mais palavra-chave na busca híbrida</td><td>Pegar rapidamente os cinquenta candidatos mais prováveis entre milhões</td>"
     },
     {
      "k": "tr",
      "b": 20,
-     "t": 253.97,
+     "t": 264.81,
      "h": "<td>Reordenação</td><td>Cross-encoder, chamado de reranker</td><td>Ler cada candidato junto com a pergunta e escolher os cinco melhores</td>"
     },
     {
      "k": "h",
      "b": 21,
-     "t": 265.14,
+     "t": 275.98,
      "h": "No banco: o caso do consórcio"
     },
     {
      "k": "p",
      "b": 22,
-     "t": 268.37,
+     "t": 279.22,
      "h": "O assistente de consórcio busca em milhares de trechos de regulamentos."
     },
     {
      "k": "p",
      "b": 22,
-     "t": 272.98,
+     "t": 283.83,
      "h": "O bi-encoder traz os cinquenta trechos mais parecidos com a pergunta em milissegundos."
     },
     {
      "k": "p",
      "b": 22,
-     "t": 278.43,
+     "t": 289.28,
      "h": "O <strong>reranker</strong> relê esses cinquenta com a pergunta e escolhe os cinco que vão para o LLM."
     },
     {
      "k": "p",
      "b": 22,
-     "t": 283.91,
+     "t": 294.76,
      "h": "O resultado: respostas mais precisas, com um custo extra pequeno, porque o reranker só olha cinquenta trechos, e não milhares."
     },
     {
      "k": "p",
      "b": 23,
-     "t": 292.63,
+     "t": 303.48,
      "h": "E se o banco usa muitos termos próprios, como nomes de planos e siglas internas, pode valer <strong>ajustar o modelo de embeddings</strong> com pares de pergunta e trecho correto tirados do histórico de atendimento, usando aprendizado contrastivo."
     },
     {
      "k": "h",
      "b": 24,
-     "t": 306.41,
+     "t": 317.26,
      "h": "Pegadinhas de prova"
     },
     {
      "k": "p",
      "b": 25,
-     "t": 308.46,
+     "t": 319.31,
      "h": "Primeira: usar um cross-encoder para buscar em milhões de documentos."
     },
     {
      "k": "p",
      "b": 25,
-     "t": 313.35,
+     "t": 324.19,
      "h": "Ele é preciso, mas não escala para a primeira etapa."
     },
     {
      "k": "p",
      "b": 26,
-     "t": 317.12,
+     "t": 327.97,
      "h": "Segunda: achar que word2vec diferencia os sentidos de \"banco\"."
     },
     {
      "k": "p",
      "b": 26,
-     "t": 321.97,
+     "t": 332.82,
      "h": "Ele tem um vetor por palavra; quem diferencia são os embeddings contextuais."
     },
     {
      "k": "p",
      "b": 27,
-     "t": 327.37,
+     "t": 338.22,
      "h": "Terceira: achar que o reranker substitui o banco vetorial."
     },
     {
      "k": "p",
      "b": 27,
-     "t": 331.87,
+     "t": 342.72,
      "h": "Ele complementa, reordenando poucos candidatos."
     },
     {
      "k": "h",
      "b": 28,
-     "t": 335.73,
+     "t": 346.58,
      "h": "Cenário resolvido"
     },
     {
      "k": "p",
      "b": 29,
-     "t": 337.8,
+     "t": 348.64,
      "h": "O RAG do assistente traz trechos relacionados ao assunto, mas o trecho que realmente responde aparece em sétimo ou oitavo lugar, e só os três primeiros vão para o LLM."
     },
     {
      "k": "p",
      "b": 29,
-     "t": 348.58,
+     "t": 359.43,
      "h": "Qual é a melhoria mais direta?"
     },
     {
      "k": "p",
      "b": 30,
-     "t": 351.12,
+     "t": 361.97,
      "h": "Adicionar um reranker, um cross-encoder, que reordena os candidatos recuperados lendo cada um junto com a pergunta, colocando o trecho certo no topo."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 360.73,
+     "t": 371.58,
      "h": "Aumentar a temperatura não tem relação, e trocar o LLM não resolve a ordem da recuperação."
     },
     {
      "k": "h",
      "b": 31,
-     "t": 367.45,
+     "t": 378.3,
      "h": "Resumo em um minuto"
     },
     {
      "k": "p",
      "b": 32,
-     "t": 369.57,
+     "t": 380.42,
      "h": "Word2vec dava um vetor por palavra, sem contexto."
     },
     {
      "k": "p",
      "b": 32,
-     "t": 373.86,
+     "t": 384.71,
      "h": "O BERT trouxe embeddings contextuais, e os embeddings de sentença juntam os tokens num vetor único com pooling, ajustados por aprendizado contrastivo, que aproxima pares que combinam e afasta os que não combinam, muitas vezes com negativos do próprio lote."
     },
     {
      "k": "p",
      "b": 32,
-     "t": 389.51,
+     "t": 400.36,
      "h": "O bi-encoder codifica separado, é rápido e serve para a recuperação."
     },
     {
      "k": "p",
      "b": 32,
-     "t": 394.77,
+     "t": 405.62,
      "h": "O cross-encoder lê junto, é preciso e serve para reordenar."
     },
     {
      "k": "p",
      "b": 32,
-     "t": 399.13,
+     "t": 409.98,
      "h": "A arquitetura clássica é recuperar com bi-encoder e reordenar com reranker."
     },
     {
      "k": "h",
      "b": 33,
-     "t": 404.03,
+     "t": 414.88,
      "h": "Para memorizar"
     },
     {
      "k": "li",
      "b": 34,
-     "t": 405.78,
+     "t": 416.63,
      "h": "Aprendizado contrastivo: aproximar o que combina e afastar o que não combina."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 411.17,
+     "t": 422.02,
      "h": "Bi-encoder é rápido e busca entre milhões. Cross-encoder é preciso e reordena poucos."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 418.07,
+     "t": 428.92,
      "h": "Recuperar com bi-encoder, reordenar com reranker."
     },
     {
      "k": "h",
      "b": 35,
-     "t": 422.07,
+     "t": 432.92,
      "h": "Termos-chave desta aula"
     },
     {
      "k": "li",
      "b": 36,
-     "t": 424.32,
+     "t": 435.17,
      "h": "<strong>Word2vec</strong>: embeddings de palavras sem contexto, aprendidos pelas palavras vizinhas."
     },
     {
      "k": "li",
      "b": 36,
-     "t": 430.58,
+     "t": 441.43,
      "h": "<strong>Embedding contextual</strong>: o vetor da palavra depende da frase."
     },
     {
      "k": "li",
      "b": 36,
-     "t": 435.07,
+     "t": 445.92,
      "h": "<strong>Pooling</strong>: juntar os vetores dos tokens num vetor único da frase, por exemplo pela média."
     },
     {
      "k": "li",
      "b": 36,
-     "t": 441.08,
+     "t": 451.93,
      "h": "<strong>Aprendizado contrastivo</strong>: treino com pares positivos e negativos."
     },
     {
      "k": "li",
      "b": 36,
-     "t": 445.95,
+     "t": 456.8,
      "h": "<strong>In-batch negatives</strong>: usar as respostas dos outros pares do lote como negativos."
     },
     {
      "k": "li",
      "b": 36,
-     "t": 451.61,
+     "t": 462.46,
      "h": "<strong>Bi-encoder</strong>: codifica pergunta e documento separadamente; rápido."
     },
     {
      "k": "li",
      "b": 36,
-     "t": 456.91,
+     "t": 467.76,
      "h": "<strong>Cross-encoder ou reranker</strong>: lê pergunta e documento juntos; preciso e mais lento."
     }
    ]
@@ -2890,23 +2890,23 @@
    "label": "Aula 6",
    "title": "Modelos de raciocínio",
    "summary": "O que muda nos modelos que pensam antes de responder, como são treinados, como escrever prompts para eles e quando valem o custo.",
-   "audio": "audio/m02/06-modelos-de-raciocinio-95961fd677.mp3",
+   "audio": "audio/m02/06-modelos-de-raciocinio-5c95285a07.mp3",
    "quiz": [
     {
      "id": "m02-06-modelos-de-raciocinio-q95fc0d06",
      "q": "O que é test-time compute?",
      "options": [
+      "A medida de latência da rede",
       "O tempo de treino do modelo",
       "Gastar mais computação na hora de responder para melhorar a qualidade",
-      "O teste automatizado de uma aplicação",
-      "A medida de latência da rede"
+      "O teste automatizado de uma aplicação"
      ],
      "answer": [
-      1
+      2
      ],
      "explanation": "Modelos de raciocínio pensam mais na inferência, gerando uma cadeia de pensamento antes da resposta final.",
-     "audioQ": "audio/m02/06-aula-01-pergunta-0d898fdff4.mp3",
-     "audioE": "audio/m02/06-aula-01-explicacao-842ea4c090.mp3",
+     "audioQ": "audio/m02/06-aula-01-pergunta-2e6f7acfda.mp3",
+     "audioE": "audio/m02/06-aula-01-explicacao-d6a1b0664a.mp3",
      "durQ": 23,
      "durE": 14
     },
@@ -2914,17 +2914,17 @@
      "id": "m02-06-modelos-de-raciocinio-q6159369b",
      "q": "Qual recomendação vale para prompts de modelos de raciocínio?",
      "options": [
-      "Ser simples e direto, sem pedir para pensar passo a passo",
-      "Pedir sempre para pensar passo a passo",
       "Mandar o máximo de contexto possível",
+      "Pedir sempre para pensar passo a passo",
+      "Ser simples e direto, sem pedir para pensar passo a passo",
       "Usar temperatura alta"
      ],
      "answer": [
-      0
+      2
      ],
      "explanation": "Eles já raciocinam internamente. Prompts simples, com objetivo, restrições, delimitadores e contexto essencial funcionam melhor.",
-     "audioQ": "audio/m02/06-aula-02-pergunta-a38cef5670.mp3",
-     "audioE": "audio/m02/06-aula-02-explicacao-e7dea0a825.mp3",
+     "audioQ": "audio/m02/06-aula-02-pergunta-ec36ad202e.mp3",
+     "audioE": "audio/m02/06-aula-02-explicacao-c6f6bd587c.mp3",
      "durQ": 25,
      "durE": 17
     },
@@ -2932,17 +2932,17 @@
      "id": "m02-06-modelos-de-raciocinio-q74ecec2f",
      "q": "O que são recompensas verificáveis no treino de modelos de raciocínio?",
      "options": [
-      "Notas dadas por avaliadores humanos",
-      "Pagamentos aos anotadores",
       "Recompensas calculadas por regra, como a resposta estar certa ou o código passar nos testes",
+      "Pagamentos aos anotadores",
+      "Notas dadas por avaliadores humanos",
       "Avaliações de clientes"
      ],
      "answer": [
-      2
+      0
      ],
      "explanation": "Foram usadas, por exemplo, no DeepSeek R1, com o algoritmo GRPO. Não precisam de humanos avaliando cada resposta.",
-     "audioQ": "audio/m02/06-aula-03-pergunta-a80bfd8630.mp3",
-     "audioE": "audio/m02/06-aula-03-explicacao-59581f1fe6.mp3",
+     "audioQ": "audio/m02/06-aula-03-pergunta-98ee714290.mp3",
+     "audioE": "audio/m02/06-aula-03-explicacao-8b9c856452.mp3",
      "durQ": 27,
      "durE": 19
     },
@@ -2950,22 +2950,22 @@
      "id": "m02-06-modelos-de-raciocinio-q498f0ddc",
      "q": "Por que um modelo de raciocínio pode deixar uma tarefa simples muito mais cara?",
      "options": [
-      "Porque usa modelos de difusão",
-      "Porque não aceita saída estruturada",
       "Porque exige fine-tuning",
-      "Porque gera muitos tokens de raciocínio, cobrados como saída"
+      "Porque usa modelos de difusão",
+      "Porque gera muitos tokens de raciocínio, cobrados como saída",
+      "Porque não aceita saída estruturada"
      ],
      "answer": [
-      3
+      2
      ],
      "explanation": "Os tokens de raciocínio custam como saída e ocupam contexto, mesmo sem aparecer. Em tarefas simples, isso é desperdício.",
-     "audioQ": "audio/m02/06-aula-04-pergunta-fde9918ad6.mp3",
-     "audioE": "audio/m02/06-aula-04-explicacao-49b6e6e8db.mp3",
+     "audioQ": "audio/m02/06-aula-04-pergunta-87d63ef2ca.mp3",
+     "audioE": "audio/m02/06-aula-04-explicacao-a9c2c51af1.mp3",
      "durQ": 25,
      "durE": 17
     }
    ],
-   "words": 1131,
+   "words": 1133,
    "duration": 503,
    "segs": [
     {
@@ -2978,444 +2978,444 @@
      "k": "p",
      "b": 1,
      "t": 5.4,
-     "h": "Nesta aula, baseada nos cursos \"Understanding Reasoning LLMs\" e \"Reasoning with o1\", vamos entender os <strong>modelos de raciocínio</strong>: modelos que, antes de responder, geram uma longa cadeia de pensamento."
+     "h": "Nesta aula, sobre os temas dos cursos \"Understanding Reasoning LLMs\" e \"Reasoning with o1\", vamos entender os <strong>modelos de raciocínio</strong>: modelos que, antes de responder, geram uma longa cadeia de pensamento."
     },
     {
      "k": "p",
      "b": 1,
-     "t": 19.02,
+     "t": 19.25,
      "h": "Exemplos são a série o da OpenAI, como o o1, o DeepSeek R1 e os modos de pensamento estendido de outros fornecedores."
     },
     {
      "k": "p",
      "b": 1,
-     "t": 27.61,
+     "t": 27.84,
      "h": "Eles mudam a forma de escrever prompts e a conta de custo."
     },
     {
      "k": "h",
      "b": 2,
-     "t": 31.82,
+     "t": 32.05,
      "h": "O problema"
     },
     {
      "k": "p",
      "b": 3,
-     "t": 33.39,
+     "t": 33.61,
      "h": "Modelos comuns respondem \"de bate-pronto\"."
     },
     {
      "k": "p",
      "b": 3,
-     "t": 36.75,
+     "t": 36.98,
      "h": "Em perguntas simples, ótimo."
     },
     {
      "k": "p",
      "b": 3,
-     "t": 39.6,
+     "t": 39.83,
      "h": "Mas em problemas com várias etapas, como cruzar regras, fazer contas encadeadas ou planejar, eles erram com frequência."
     },
     {
      "k": "p",
      "b": 3,
-     "t": 47.74,
+     "t": 47.96,
      "h": "A técnica de pedir \"pense passo a passo\", a cadeia de pensamento do módulo 3, ajuda, mas tem limite."
     },
     {
      "k": "h",
      "b": 4,
-     "t": 55.1,
+     "t": 55.33,
      "h": "A analogia: responder de cabeça ou pegar papel e caneta"
     },
     {
      "k": "p",
      "b": 5,
-     "t": 59.64,
+     "t": 59.86,
      "h": "Pense em duas formas de responder uma pergunta."
     },
     {
      "k": "p",
      "b": 5,
-     "t": 63.05,
+     "t": 63.27,
      "h": "Se alguém pergunta \"quanto é dois mais dois\", você responde <strong>de cabeça</strong>, na hora."
     },
     {
      "k": "p",
      "b": 5,
-     "t": 68.44,
+     "t": 68.66,
      "h": "Se pergunta \"quanto rende este consórcio com estas três regras de reajuste\", você <strong>pega papel e caneta</strong>, faz rascunho, confere, e só depois responde."
     },
     {
      "k": "p",
      "b": 6,
-     "t": 78.45,
+     "t": 78.67,
      "h": "Um modelo comum responde sempre de cabeça."
     },
     {
      "k": "p",
      "b": 6,
-     "t": 81.96,
+     "t": 82.19,
      "h": "Um modelo de raciocínio <strong>pega o papel</strong>: gera um rascunho interno longo, testa caminhos, percebe erros, volta atrás, e só então dá a resposta final."
     },
     {
      "k": "p",
      "b": 6,
-     "t": 92.17,
+     "t": 92.4,
      "h": "Gastar mais tempo pensando na hora de responder tem um nome técnico: <strong>computação no momento da inferência</strong>, em inglês <strong>test-time compute</strong> ou <strong>inference-time scaling</strong>."
     },
     {
      "k": "h",
      "b": 7,
-     "t": 101.89,
+     "t": 102.11,
      "h": "Como esses modelos são construídos"
     },
     {
      "k": "p",
      "b": 8,
-     "t": 104.8,
+     "t": 105.03,
      "h": "Existem quatro caminhos principais, e eles se combinam."
     },
     {
      "k": "p",
      "b": 9,
-     "t": 108.97,
+     "t": 109.2,
      "h": "<strong>Um: escalar a inferência.</strong> Fazer o modelo pensar mais na hora de responder, por exemplo gerando várias respostas e escolhendo a mais votada, ou deixando a cadeia de pensamento mais longa."
     },
     {
      "k": "p",
      "b": 10,
-     "t": 121.31,
+     "t": 121.54,
      "h": "<strong>Dois: aprendizado por reforço puro.</strong> O caso famoso é o <strong>DeepSeek R1 Zero</strong>: treinado só com reforço, com <strong>recompensas verificáveis</strong>, como a resposta de matemática estar certa ou o código passar nos testes, e uma recompensa pelo formato do raciocínio."
     },
     {
      "k": "p",
      "b": 10,
-     "t": 138.85,
+     "t": 139.07,
      "h": "O comportamento de \"pensar mais\" emergiu sozinho."
     },
     {
      "k": "p",
      "b": 10,
-     "t": 142.65,
+     "t": 142.88,
      "h": "O algoritmo usado foi o <strong>GRPO</strong>, que compara um grupo de respostas para o mesmo problema entre si, sem precisar de um modelo crítico separado."
     },
     {
      "k": "p",
      "b": 11,
-     "t": 151.9,
+     "t": 152.12,
      "h": "<strong>Três: ajuste supervisionado mais reforço.</strong> O <strong>DeepSeek R1</strong> final combinou exemplos de raciocínio de boa qualidade com aprendizado por reforço, o que deixou o raciocínio mais legível e estável."
     },
     {
      "k": "p",
      "b": 12,
-     "t": 164.89,
+     "t": 165.11,
      "h": "<strong>Quatro: destilação.</strong> Um modelo grande de raciocínio gera muitos exemplos de raciocínio, e modelos menores são ajustados com eles."
     },
     {
      "k": "p",
      "b": 12,
-     "t": 174.59,
+     "t": 174.81,
      "h": "Assim surgem modelos de raciocínio pequenos e baratos."
     },
     {
      "k": "h",
      "b": 13,
-     "t": 178.74,
+     "t": 178.96,
      "h": "Como escrever prompts para modelos de raciocínio"
     },
     {
      "k": "p",
      "b": 14,
-     "t": 182.43,
+     "t": 182.65,
      "h": "As recomendações mudam em relação aos modelos comuns, e isso cai em prova."
     },
     {
      "k": "li",
      "b": 15,
-     "t": 187.84,
+     "t": 188.06,
      "h": "<strong>Seja simples e direto.</strong> Diga o objetivo, as restrições e o formato da resposta."
     },
     {
      "k": "li",
      "b": 15,
-     "t": 194.51,
+     "t": 194.74,
      "h": "<strong>Não peça para pensar passo a passo.</strong> Eles já fazem isso internamente; a instrução pode até atrapalhar."
     },
     {
      "k": "li",
      "b": 15,
-     "t": 202.12,
+     "t": 202.35,
      "h": "<strong>Use delimitadores</strong>, como marcações de seção, para separar instruções, dados e exemplos."
     },
     {
      "k": "li",
      "b": 15,
-     "t": 208.99,
+     "t": 209.21,
      "h": "<strong>Dê o contexto essencial, sem exagero.</strong> Em RAG, mande só os trechos mais relevantes; contexto demais pode confundir o raciocínio."
     },
     {
      "k": "li",
      "b": 15,
-     "t": 218.93,
+     "t": 219.15,
      "h": "<strong>Diga como é uma boa resposta</strong>: critérios de sucesso claros ajudam o modelo a verificar o próprio trabalho."
     },
     {
      "k": "h",
      "b": 16,
-     "t": 225.69,
+     "t": 225.91,
      "h": "Custos e quando usar"
     },
     {
      "k": "p",
      "b": 17,
-     "t": 227.7,
+     "t": 227.93,
      "h": "Os tokens de raciocínio <strong>custam</strong>."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 230.51,
+     "t": 230.74,
      "h": "Eles normalmente são cobrados como <strong>tokens de saída</strong>, que são os mais caros, <strong>ocupam espaço na janela de contexto</strong>, e muitas vezes <strong>nem aparecem</strong> para o usuário."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 240.95,
+     "t": 241.18,
      "h": "A latência também é bem maior: a resposta pode levar de segundos a minutos."
     },
     {
      "k": "th",
      "b": 18,
-     "t": 243.68,
+     "t": 243.91,
      "h": "<th>Tarefa</th><th>Modelo indicado</th><th>Por quê</th>"
     },
     {
      "k": "tr",
      "b": 18,
-     "t": 246.41,
+     "t": 246.64,
      "h": "<td>Classificar o assunto de uma mensagem</td><td>Modelo comum, pequeno</td><td>Tarefa simples; raciocínio só aumentaria custo e latência</td>"
     },
     {
      "k": "tr",
      "b": 18,
-     "t": 258.74,
+     "t": 258.96,
      "h": "<td>Extrair campos de um contrato</td><td>Modelo comum com saída estruturada</td><td>Precisão de formato, não de raciocínio</td>"
     },
     {
      "k": "tr",
      "b": 18,
-     "t": 269.62,
+     "t": 269.85,
      "h": "<td>Analisar a variação da PDD cruzando várias regras e premissas</td><td>Modelo de raciocínio</td><td>Várias etapas, contas e verificações</td>"
     },
     {
      "k": "tr",
      "b": 18,
-     "t": 282.05,
+     "t": 282.27,
      "h": "<td>Planejar a sequência de ações de um agente</td><td>Modelo de raciocínio para planejar, modelos comuns para executar</td><td>Planejamento é difícil; execução é simples</td>"
     },
     {
      "k": "tr",
      "b": 18,
-     "t": 295.9,
+     "t": 296.12,
      "h": "<td>Revisar um código complexo</td><td>Modelo de raciocínio</td><td>Exige testar hipóteses</td>"
     },
     {
      "k": "p",
      "b": 19,
-     "t": 305.13,
+     "t": 305.34,
      "h": "Um padrão de arquitetura comum é exatamente esse da quarta linha: <strong>o modelo de raciocínio planeja, e modelos menores e mais rápidos executam</strong>."
     },
     {
      "k": "h",
      "b": 20,
-     "t": 314.36,
+     "t": 314.58,
      "h": "No banco: o caso do consórcio"
     },
     {
      "k": "p",
      "b": 21,
-     "t": 317.49,
+     "t": 317.71,
      "h": "O assistente de consórcio responde dúvidas simples com um modelo comum, barato e rápido."
     },
     {
      "k": "p",
      "b": 21,
-     "t": 323.59,
+     "t": 323.81,
      "h": "Mas quando um gerente pede \"simule o saldo devedor desta cota com o reajuste pelo índice, a taxa de administração e o lance embutido\", o sistema encaminha para um modelo de raciocínio, que faz as etapas, ou melhor ainda, planeja as etapas e chama uma ferramenta de cálculo."
     },
     {
      "k": "p",
      "b": 21,
-     "t": 340.26,
+     "t": 340.48,
      "h": "É o <strong>roteamento</strong> do módulo 1 aplicado ao raciocínio."
     },
     {
      "k": "h",
      "b": 22,
-     "t": 344.04,
+     "t": 344.26,
      "h": "Pegadinhas de prova"
     },
     {
      "k": "p",
      "b": 23,
-     "t": 346.09,
+     "t": 346.31,
      "h": "Primeira: usar um modelo de raciocínio para tudo."
     },
     {
      "k": "p",
      "b": 23,
-     "t": 349.93,
+     "t": 350.14,
      "h": "Em tarefas simples, ele só aumenta custo e latência."
     },
     {
      "k": "p",
      "b": 24,
-     "t": 354.04,
+     "t": 354.26,
      "h": "Segunda: incluir \"pense passo a passo\" no prompt de um modelo de raciocínio."
     },
     {
      "k": "p",
      "b": 24,
-     "t": 359.5,
+     "t": 359.72,
      "h": "Não ajuda e pode atrapalhar."
     },
     {
      "k": "p",
      "b": 25,
-     "t": 362.01,
+     "t": 362.23,
      "h": "Terceira: esquecer que os tokens de raciocínio são cobrados e ocupam o contexto, mesmo quando não aparecem na resposta."
     },
     {
      "k": "h",
      "b": 26,
-     "t": 369.81,
+     "t": 370.03,
      "h": "Cenário resolvido"
     },
     {
      "k": "p",
      "b": 27,
-     "t": 371.88,
+     "t": 372.09,
      "h": "Uma equipe trocou o modelo de um classificador de mensagens por um modelo de raciocínio, e o custo mensal multiplicou, com a latência subindo para vários segundos, sem ganho de acurácia."
     },
     {
      "k": "p",
      "b": 27,
-     "t": 383.15,
+     "t": 383.37,
      "h": "O que aconteceu e o que fazer?"
     },
     {
      "k": "p",
      "b": 28,
-     "t": 385.63,
+     "t": 385.84,
      "h": "A tarefa é simples e não se beneficia de raciocínio, mas cada chamada passou a gerar muitos tokens de raciocínio, cobrados como saída."
     },
     {
      "k": "p",
      "b": 28,
-     "t": 394.93,
+     "t": 395.14,
      "h": "O certo é voltar a um modelo comum, ou pequeno, para a classificação, e reservar o modelo de raciocínio para as tarefas de várias etapas."
     },
     {
      "k": "h",
      "b": 29,
-     "t": 403.88,
+     "t": 404.09,
      "h": "Resumo em um minuto"
     },
     {
      "k": "p",
      "b": 30,
-     "t": 406.0,
+     "t": 406.22,
      "h": "Modelos de raciocínio geram uma cadeia de pensamento longa antes de responder, gastando computação na inferência."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 413.28,
+     "t": 413.49,
      "h": "São construídos combinando escala na inferência, reforço com recompensas verificáveis, como no GRPO do DeepSeek R1, ajuste supervisionado e destilação para modelos menores."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 425.69,
+     "t": 425.91,
      "h": "Para eles, prompts devem ser simples e diretos, sem pedir passo a passo, com delimitadores e contexto essencial."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 433.49,
+     "t": 433.71,
      "h": "Os tokens de raciocínio custam como saída e ocupam o contexto."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 438.06,
+     "t": 438.28,
      "h": "Use-os para problemas de várias etapas, e não para tarefas simples."
     },
     {
      "k": "h",
      "b": 31,
-     "t": 442.88,
+     "t": 443.09,
      "h": "Para memorizar"
     },
     {
      "k": "li",
      "b": 32,
-     "t": 444.63,
+     "t": 444.84,
      "h": "Modelo comum responde de cabeça. Modelo de raciocínio pega papel e caneta."
     },
     {
      "k": "li",
      "b": 32,
-     "t": 451.08,
+     "t": 451.29,
      "h": "Não diga \"pense passo a passo\" a um modelo de raciocínio."
     },
     {
      "k": "li",
      "b": 32,
-     "t": 455.08,
+     "t": 455.29,
      "h": "Raciocínio custa: tokens de saída, contexto e latência. Use só onde há várias etapas."
     },
     {
      "k": "h",
      "b": 33,
-     "t": 462.63,
+     "t": 462.84,
      "h": "Termos-chave desta aula"
     },
     {
      "k": "li",
      "b": 34,
-     "t": 464.88,
+     "t": 465.09,
      "h": "<strong>Modelo de raciocínio</strong>: gera uma cadeia de pensamento interna antes da resposta final."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 470.65,
+     "t": 470.87,
      "h": "<strong>Test-time compute</strong>: gastar mais computação na hora de responder para melhorar a qualidade."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 476.44,
+     "t": 476.66,
      "h": "<strong>Recompensa verificável</strong>: recompensa calculada por regra, como resposta certa ou teste passando."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 483.5,
+     "t": 483.72,
      "h": "<strong>GRPO</strong>: reforço que compara um grupo de respostas entre si, sem modelo crítico."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 490.1,
+     "t": 490.32,
      "h": "<strong>Destilação de raciocínio</strong>: ajustar modelos menores com raciocínios gerados por um maior."
     },
     {
      "k": "li",
      "b": 34,
-     "t": 496.29,
+     "t": 496.51,
      "h": "<strong>Tokens de raciocínio</strong>: tokens internos, cobrados como saída e que ocupam o contexto."
     }
    ]
@@ -3426,41 +3426,41 @@
    "label": "Aula 7",
    "title": "Como os modelos de difusão geram imagens",
    "summary": "Ruído adicionado e removido, a rede que prevê o ruído, passos de amostragem, condicionamento por texto, guidance e difusão latente.",
-   "audio": "audio/m02/07-modelos-de-difusao-f6a98bd360.mp3",
+   "audio": "audio/m02/07-modelos-de-difusao-e3c7069279.mp3",
    "quiz": [
     {
      "id": "m02-07-modelos-de-difusao-qe85dd596",
      "q": "O que a rede neural de um modelo de difusão aprende durante o treino?",
      "options": [
-      "A adicionar ruído às imagens",
-      "A prever o ruído presente numa imagem, para depois removê-lo",
       "A classificar imagens",
-      "A traduzir legendas"
+      "A traduzir legendas",
+      "A prever o ruído presente numa imagem, para depois removê-lo",
+      "A adicionar ruído às imagens"
      ],
      "answer": [
-      1
+      2
      ],
      "explanation": "O processo de adicionar ruído é fixo. A rede aprende a prever o ruído, e na geração remove um pouco a cada passo.",
-     "audioQ": "audio/m02/07-aula-01-pergunta-da5df23e0e.mp3",
-     "audioE": "audio/m02/07-aula-01-explicacao-f9202e301a.mp3",
-     "durQ": 23,
+     "audioQ": "audio/m02/07-aula-01-pergunta-f4c540ccfe.mp3",
+     "audioE": "audio/m02/07-aula-01-explicacao-de9f0c64c6.mp3",
+     "durQ": 24,
      "durE": 15
     },
     {
      "id": "m02-07-modelos-de-difusao-q93eac322",
      "q": "O que controla a escala de guidance?",
      "options": [
-      "O quanto a imagem segue o texto do pedido",
       "O tamanho da imagem",
-      "O número de cores",
-      "O idioma do prompt"
+      "O quanto a imagem segue o texto do pedido",
+      "O idioma do prompt",
+      "O número de cores"
      ],
      "answer": [
-      0
+      1
      ],
      "explanation": "Guidance alto segue o pedido mais à risca, com menos variedade; baixo dá mais liberdade e pode fugir do pedido.",
-     "audioQ": "audio/m02/07-aula-02-pergunta-39e8147df7.mp3",
-     "audioE": "audio/m02/07-aula-02-explicacao-4f5bf999ed.mp3",
+     "audioQ": "audio/m02/07-aula-02-pergunta-1ebed7d804.mp3",
+     "audioE": "audio/m02/07-aula-02-explicacao-e357f6d2cb.mp3",
      "durQ": 20,
      "durE": 13
     },
@@ -3468,17 +3468,17 @@
      "id": "m02-07-modelos-de-difusao-qaf7e865a",
      "q": "Por que a difusão latente, como no Stable Diffusion, é mais eficiente?",
      "options": [
-      "Porque usa menos passos obrigatoriamente",
-      "Porque dispensa o texto",
       "Porque faz a difusão num espaço comprimido por um VAE, e não pixel por pixel",
+      "Porque dispensa o texto",
+      "Porque usa menos passos obrigatoriamente",
       "Porque usa GANs"
      ],
      "answer": [
-      2
+      0
      ],
      "explanation": "O VAE comprime a imagem num espaço latente menor; toda a difusão acontece ali, e no fim a imagem é descomprimida.",
-     "audioQ": "audio/m02/07-aula-03-pergunta-0dd38721b1.mp3",
-     "audioE": "audio/m02/07-aula-03-explicacao-f520b3e095.mp3",
+     "audioQ": "audio/m02/07-aula-03-pergunta-480198b1bd.mp3",
+     "audioE": "audio/m02/07-aula-03-explicacao-e6d33b1851.mp3",
      "durQ": 26,
      "durE": 16
     },
@@ -3486,22 +3486,22 @@
      "id": "m02-07-modelos-de-difusao-qbf28a466",
      "q": "Como o texto do pedido influencia a geração da imagem?",
      "options": [
+      "Pelo prompt negativo apenas",
       "Pelo número da semente",
       "Pelo tamanho do arquivo",
-      "Pelo prompt negativo apenas",
       "Por embeddings do texto, como os do CLIP, consultados por atenção cruzada"
      ],
      "answer": [
       3
      ],
      "explanation": "O texto vira embeddings, e a rede que remove o ruído os consulta por atenção cruzada, como o tradutor consultando o original.",
-     "audioQ": "audio/m02/07-aula-04-pergunta-ad2bf293e8.mp3",
+     "audioQ": "audio/m02/07-aula-04-pergunta-2a8a83aca9.mp3",
      "audioE": "audio/m02/07-aula-04-explicacao-e40d60086c.mp3",
      "durQ": 24,
      "durE": 16
     }
    ],
-   "words": 1135,
+   "words": 1137,
    "duration": 482,
    "segs": [
     {
@@ -3520,432 +3520,432 @@
      "k": "p",
      "b": 1,
      "t": 9.74,
-     "h": "Nesta aula, baseada no curso \"How Diffusion Models Work\", vamos ver a família de modelos que gera imagens a partir de um pedido em texto, como Stable Diffusion, DALL-E e Imagen."
+     "h": "Nesta aula, sobre os temas do curso \"How Diffusion Models Work\", vamos ver a família de modelos que gera imagens a partir de um pedido em texto, como Stable Diffusion, DALL-E e Imagen."
     },
     {
      "k": "p",
      "b": 1,
-     "t": 20.95,
+     "t": 21.21,
      "h": "São os <strong>modelos de difusão</strong>."
     },
     {
      "k": "p",
      "b": 1,
-     "t": 23.5,
+     "t": 23.76,
      "h": "Você não vai treinar um, mas precisa saber como funcionam, quais parâmetros controlam o resultado, e os riscos de usá-los numa empresa."
     },
     {
      "k": "h",
      "b": 2,
-     "t": 32.16,
+     "t": 32.42,
      "h": "O problema"
     },
     {
      "k": "p",
      "b": 3,
-     "t": 33.73,
+     "t": 33.99,
      "h": "Gerar uma imagem do zero, pixel por pixel, com coerência, é muito difícil."
     },
     {
      "k": "p",
      "b": 3,
-     "t": 39.84,
+     "t": 40.1,
      "h": "As GANs, do módulo 1, tentaram fazer isso de uma vez só e eram instáveis de treinar."
     },
     {
      "k": "p",
      "b": 3,
-     "t": 45.62,
+     "t": 45.89,
      "h": "A difusão tem uma ideia mais simples: <strong>não gerar de uma vez, mas limpar aos poucos</strong>."
     },
     {
      "k": "h",
      "b": 4,
-     "t": 51.42,
+     "t": 51.69,
      "h": "A analogia: o restaurador de fotos no nevoeiro"
     },
     {
      "k": "p",
      "b": 5,
-     "t": 55.36,
+     "t": 55.62,
      "h": "Imagine um <strong>restaurador de fotos</strong> que treinou de um jeito curioso."
     },
     {
      "k": "p",
      "b": 5,
-     "t": 59.71,
+     "t": 59.98,
      "h": "Pegaram milhões de fotos nítidas e, aos poucos, foram cobrindo cada uma com <strong>névoa</strong>, um pouco de cada vez, até virar só chuvisco, como uma TV fora do ar."
     },
     {
      "k": "p",
      "b": 5,
-     "t": 70.33,
+     "t": 70.59,
      "h": "Em cada etapa, o restaurador praticou <strong>adivinhar quanta névoa foi colocada</strong>."
     },
     {
      "k": "p",
      "b": 6,
-     "t": 75.58,
+     "t": 75.84,
      "h": "Depois de muito treino, ele consegue fazer o caminho inverso: recebe uma imagem que é <strong>puro chuvisco</strong> e, passo a passo, <strong>remove um pouco de névoa</strong> de cada vez, até surgir uma foto nítida."
     },
     {
      "k": "p",
      "b": 6,
-     "t": 87.28,
+     "t": 87.54,
      "h": "E se alguém sussurra \"um carro vermelho na praia\" enquanto ele trabalha, ele vai removendo a névoa <strong>na direção</strong> dessa descrição."
     },
     {
      "k": "h",
      "b": 7,
-     "t": 94.69,
+     "t": 94.95,
      "h": "Como funciona"
     },
     {
      "k": "p",
      "b": 8,
-     "t": 96.59,
+     "t": 96.85,
      "h": "<strong>Processo de ida, ou de difusão.</strong> No treino, a imagem recebe <strong>ruído gaussiano</strong> em muitos passos pequenos, centenas ou mil, até virar ruído puro."
     },
     {
      "k": "p",
      "b": 8,
-     "t": 107.59,
+     "t": 107.85,
      "h": "Esse processo é fixo, não é aprendido."
     },
     {
      "k": "p",
      "b": 9,
-     "t": 111.05,
+     "t": 111.31,
      "h": "<strong>A rede que prevê o ruído.</strong> Treina-se uma rede neural para, dada uma imagem com ruído e o número do passo, <strong>prever o ruído</strong> que foi adicionado."
     },
     {
      "k": "p",
      "b": 9,
-     "t": 120.49,
+     "t": 120.75,
      "h": "Por muito tempo, a arquitetura padrão foi a <strong>U-Net</strong>, uma rede que comprime e depois expande a imagem; modelos mais recentes também usam Transformers no lugar dela."
     },
     {
      "k": "p",
      "b": 10,
-     "t": 130.86,
+     "t": 131.12,
      "h": "<strong>Processo de volta, ou amostragem.</strong> Para gerar, começa-se de ruído puro e, a cada passo, a rede prevê o ruído e uma parte dele é subtraída."
     },
     {
      "k": "p",
      "b": 10,
-     "t": 141.5,
+     "t": 141.76,
      "h": "O método original, o <strong>DDPM</strong>, usava centenas de passos."
     },
     {
      "k": "p",
      "b": 10,
-     "t": 146.57,
+     "t": 146.84,
      "h": "Métodos posteriores, como o <strong>DDIM</strong>, geram boas imagens com bem menos passos."
     },
     {
      "k": "p",
      "b": 10,
-     "t": 153.01,
+     "t": 153.28,
      "h": "<strong>Mais passos tendem a dar mais qualidade, mas levam mais tempo</strong>."
     },
     {
      "k": "p",
      "b": 11,
-     "t": 157.68,
+     "t": 157.94,
      "h": "<strong>Condicionamento por texto.</strong> Para obedecer ao pedido, o texto é transformado em embeddings, por exemplo pelo encoder de texto do <strong>CLIP</strong>, aquele treinado com aprendizado contrastivo entre imagens e legendas, que você viu na aula 5."
     },
     {
      "k": "p",
      "b": 11,
-     "t": 172.76,
+     "t": 173.03,
      "h": "A rede que remove o ruído consulta esses embeddings por <strong>atenção cruzada</strong>, como o tradutor consultando o texto original."
     },
     {
      "k": "p",
      "b": 12,
-     "t": 180.26,
+     "t": 180.53,
      "h": "<strong>Guidance.</strong> A técnica de <strong>orientação sem classificador</strong>, em inglês <strong>classifier-free guidance</strong>, compara a previsão com o texto e sem o texto, e empurra o resultado na direção do texto."
     },
     {
      "k": "p",
      "b": 12,
-     "t": 192.41,
+     "t": 192.68,
      "h": "A <strong>escala de guidance</strong> controla essa força: <strong>alta</strong> segue o pedido mais à risca, com menos variedade e às vezes cores exageradas; <strong>baixa</strong> dá mais liberdade e variedade, mas pode fugir do pedido."
     },
     {
      "k": "p",
      "b": 13,
-     "t": 204.69,
+     "t": 204.95,
      "h": "<strong>Difusão latente.</strong> Trabalhar com imagens grandes, pixel por pixel, é caro."
     },
     {
      "k": "p",
      "b": 13,
-     "t": 211.49,
+     "t": 211.75,
      "h": "A <strong>difusão latente</strong>, base do Stable Diffusion, primeiro comprime a imagem num <strong>espaço latente</strong> menor com um <strong>VAE</strong>, aquele autoencoder do módulo 1, faz toda a difusão nesse espaço compacto, e no fim descomprime para a imagem final."
     },
     {
      "k": "p",
      "b": 13,
-     "t": 225.9,
+     "t": 226.16,
      "h": "É bem mais rápido e barato."
     },
     {
      "k": "h",
      "b": 14,
-     "t": 228.29,
+     "t": 228.55,
      "h": "Os controles que você vai ver numa API de imagem"
     },
     {
      "k": "th",
      "b": 15,
-     "t": 230.11,
+     "t": 230.38,
      "h": "<th>Parâmetro</th><th>O que faz</th><th>Analogia</th>"
     },
     {
      "k": "tr",
      "b": 15,
-     "t": 231.94,
+     "t": 232.2,
      "h": "<td>Prompt</td><td>Descreve a imagem desejada</td><td>O sussurro ao restaurador</td>"
     },
     {
      "k": "tr",
      "b": 15,
-     "t": 240.32,
+     "t": 240.59,
      "h": "<td>Prompt negativo</td><td>Diz o que evitar</td><td>\"Sem texto, sem pessoas\"</td>"
     },
     {
      "k": "tr",
      "b": 15,
-     "t": 248.85,
+     "t": 249.11,
      "h": "<td>Passos de amostragem</td><td>Quantas vezes remover ruído</td><td>Mais passadas de limpeza, mais tempo</td>"
     },
     {
      "k": "tr",
      "b": 15,
-     "t": 258.59,
+     "t": 258.85,
      "h": "<td>Escala de guidance</td><td>Quanto seguir o texto</td><td>Quão alto é o sussurro</td>"
     },
     {
      "k": "tr",
      "b": 15,
-     "t": 266.91,
+     "t": 267.18,
      "h": "<td>Semente</td><td>Fixa o ruído inicial</td><td>Começar do mesmo chuvisco gera a mesma imagem</td>"
     },
     {
      "k": "h",
      "b": 16,
-     "t": 276.41,
+     "t": 276.68,
      "h": "No banco: o caso do consórcio"
     },
     {
      "k": "p",
      "b": 17,
-     "t": 279.65,
+     "t": 279.92,
      "h": "O marketing quer gerar ilustrações para uma campanha de consórcio de imóveis."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 284.74,
+     "t": 285.0,
      "h": "Um modelo de difusão gera as opções em segundos."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 288.55,
+     "t": 288.82,
      "h": "Mas entram os cuidados de IA responsável: <strong>direitos autorais</strong> sobre o estilo e os dados de treino; <strong>nada de rostos de pessoas reais</strong> ou de marcas de terceiros; <strong>marcação de conteúdo gerado por IA</strong>, quando aplicável; e <strong>revisão humana</strong> antes de publicar."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 304.05,
+     "t": 304.32,
      "h": "E o banco precisa estar atento ao outro lado da moeda: golpistas usam essas mesmas técnicas para criar <strong>deepfakes</strong>, como documentos e fotos falsas em fraudes."
     },
     {
      "k": "h",
      "b": 18,
-     "t": 313.96,
+     "t": 314.23,
      "h": "Pegadinhas de prova"
     },
     {
      "k": "p",
      "b": 19,
-     "t": 316.01,
+     "t": 316.28,
      "h": "Primeira: dizer que a rede aprende o processo de adicionar ruído."
     },
     {
      "k": "p",
      "b": 19,
-     "t": 320.48,
+     "t": 320.74,
      "h": "Esse processo é fixo; a rede aprende a <strong>prever e remover</strong> o ruído."
     },
     {
      "k": "p",
      "b": 20,
-     "t": 325.21,
+     "t": 325.48,
      "h": "Segunda: achar que escala de guidance alta é sempre melhor."
     },
     {
      "k": "p",
      "b": 20,
-     "t": 329.59,
+     "t": 329.85,
      "h": "Ela aumenta a fidelidade ao texto, mas reduz a variedade e pode distorcer a imagem."
     },
     {
      "k": "p",
      "b": 21,
-     "t": 335.23,
+     "t": 335.49,
      "h": "Terceira: confundir difusão latente com difusão em pixels."
     },
     {
      "k": "p",
      "b": 21,
-     "t": 339.89,
+     "t": 340.15,
      "h": "A latente trabalha no espaço comprimido do VAE, e por isso é mais eficiente."
     },
     {
      "k": "h",
      "b": 22,
-     "t": 345.51,
+     "t": 345.78,
      "h": "Cenário resolvido"
     },
     {
      "k": "p",
      "b": 23,
-     "t": 347.58,
+     "t": 347.84,
      "h": "As imagens geradas para a campanha estão bonitas, mas frequentemente ignoram partes do pedido, como \"fundo azul\"."
     },
     {
      "k": "p",
      "b": 23,
-     "t": 355.01,
+     "t": 355.28,
      "h": "Qual ajuste ataca diretamente o problema?"
     },
     {
      "k": "p",
      "b": 24,
-     "t": 358.31,
+     "t": 358.58,
      "h": "Aumentar a escala de guidance, para que a geração siga o texto com mais força, e deixar o pedido mais claro, inclusive com um prompt negativo para o que não se quer."
     },
     {
      "k": "p",
      "b": 24,
-     "t": 368.43,
+     "t": 368.69,
      "h": "Aumentar a temperatura não se aplica, e apenas aumentar os passos melhora a nitidez, mas não necessariamente a obediência ao texto."
     },
     {
      "k": "h",
      "b": 25,
-     "t": 376.73,
+     "t": 376.99,
      "h": "Resumo em um minuto"
     },
     {
      "k": "p",
      "b": 26,
-     "t": 378.85,
+     "t": 379.12,
      "h": "Modelos de difusão aprendem a remover ruído."
     },
     {
      "k": "p",
      "b": 26,
-     "t": 382.39,
+     "t": 382.65,
      "h": "No treino, o ruído é adicionado aos poucos por um processo fixo, e uma rede, tradicionalmente uma U-Net, aprende a prever esse ruído."
     },
     {
      "k": "p",
      "b": 26,
-     "t": 391.68,
+     "t": 391.94,
      "h": "Na geração, parte-se do ruído puro e remove-se um pouco por passo, com amostradores como DDPM e DDIM."
     },
     {
      "k": "p",
      "b": 26,
-     "t": 399.69,
+     "t": 399.95,
      "h": "O texto entra por embeddings, como os do CLIP, via atenção cruzada, e o classifier-free guidance controla o quanto seguir o pedido."
     },
     {
      "k": "p",
      "b": 26,
-     "t": 408.26,
+     "t": 408.53,
      "h": "A difusão latente faz tudo num espaço comprimido pelo VAE, mais barato."
     },
     {
      "k": "p",
      "b": 26,
-     "t": 413.64,
+     "t": 413.9,
      "h": "Numa empresa, o uso exige cuidados com direitos, pessoas reais e deepfakes."
     },
     {
      "k": "h",
      "b": 27,
-     "t": 419.3,
+     "t": 419.57,
      "h": "Para memorizar"
     },
     {
      "k": "li",
      "b": 28,
-     "t": 421.05,
+     "t": 421.32,
      "h": "Difusão é o restaurador que remove a névoa aos poucos, guiado pelo pedido."
     },
     {
      "k": "li",
      "b": 28,
-     "t": 426.39,
+     "t": 426.65,
      "h": "Mais passos: mais qualidade e mais tempo. Guidance alto: mais fiel ao texto, menos variedade."
     },
     {
      "k": "li",
      "b": 28,
-     "t": 434.39,
+     "t": 434.65,
      "h": "Difusão latente trabalha na imagem comprimida pelo VAE: mais rápida e barata."
     },
     {
      "k": "h",
      "b": 29,
-     "t": 440.03,
+     "t": 440.29,
      "h": "Termos-chave desta aula"
     },
     {
      "k": "li",
      "b": 30,
-     "t": 442.28,
+     "t": 442.54,
      "h": "<strong>Processo de difusão</strong>: adicionar ruído aos poucos, de forma fixa, no treino."
     },
     {
      "k": "li",
      "b": 30,
-     "t": 448.2,
+     "t": 448.47,
      "h": "<strong>Previsão de ruído</strong>: a tarefa que a rede aprende, para depois remover o ruído."
     },
     {
      "k": "li",
      "b": 30,
-     "t": 453.59,
+     "t": 453.85,
      "h": "<strong>U-Net</strong>: arquitetura clássica da rede que remove o ruído."
     },
     {
      "k": "li",
      "b": 30,
-     "t": 457.91,
+     "t": 458.18,
      "h": "<strong>DDPM e DDIM</strong>: métodos de amostragem; o DDIM gera com menos passos."
     },
     {
      "k": "li",
      "b": 30,
-     "t": 464.56,
+     "t": 464.83,
      "h": "<strong>CLIP</strong>: modelo que aproxima imagens e textos; fornece os embeddings do pedido."
     },
     {
      "k": "li",
      "b": 30,
-     "t": 470.16,
+     "t": 470.43,
      "h": "<strong>Classifier-free guidance</strong>: técnica que controla quanto a imagem segue o texto."
     },
     {
      "k": "li",
      "b": 30,
-     "t": 475.45,
+     "t": 475.72,
      "h": "<strong>Difusão latente</strong>: difusão feita no espaço comprimido por um VAE, como no Stable Diffusion."
     }
    ]
@@ -4425,17 +4425,17 @@
    "id": "m02-q48e7e0d7",
    "q": "Uma equipe passou a enviar regulamentos inteiros no prompt, aumentando o contexto de cinco mil para quarenta mil tokens. O tempo até o primeiro token piorou muito e a GPU passou a ficar sem memória com poucos usuários. Qual é a melhor correção?",
    "options": [
-    "Aumentar a temperatura",
     "Voltar a enviar só os trechos relevantes, recuperados com RAG",
+    "Aumentar a temperatura",
     "Trocar por um modelo com mais parâmetros",
     "Desligar o streaming"
    ],
    "answer": [
-    1
+    0
    ],
    "explanation": "O processamento da entrada e a atenção crescem com o contexto, e o KV cache de cada usuário ficou muito maior. Enviar só o relevante ataca a causa.",
-   "audioQ": "audio/m02/quiz-01-pergunta-b3c28b5b30.mp3",
-   "audioE": "audio/m02/quiz-01-explicacao-7ceb5d1f7c.mp3",
+   "audioQ": "audio/m02/quiz-01-pergunta-1e8430475a.mp3",
+   "audioE": "audio/m02/quiz-01-explicacao-b6ef0ffea9.mp3",
    "durQ": 37,
    "durE": 18
   },
@@ -4443,34 +4443,34 @@
    "id": "m02-qb30cc9cc",
    "q": "Num mecanismo de atenção, qual afirmação descreve corretamente o papel de query, key e value?",
    "options": [
-    "A query é comparada com as keys para gerar pesos, e o resultado é uma soma ponderada dos values",
-    "A key é comparada com os values, e a query é descartada",
     "O value define a posição do token",
-    "Query, key e value são o mesmo vetor, sem matrizes aprendidas"
+    "A key é comparada com os values, e a query é descartada",
+    "Query, key e value são o mesmo vetor, sem matrizes aprendidas",
+    "A query é comparada com as keys para gerar pesos, e o resultado é uma soma ponderada dos values"
    ],
    "answer": [
-    0
+    3
    ],
    "explanation": "A pontuação é query com key, escalada e passada pelo softmax; os pesos combinam os values. As três vêm de matrizes aprendidas.",
-   "audioQ": "audio/m02/quiz-02-pergunta-b68ae6ee9d.mp3",
-   "audioE": "audio/m02/quiz-02-explicacao-1cd3a6d420.mp3",
+   "audioQ": "audio/m02/quiz-02-pergunta-fcabc61c4c.mp3",
+   "audioE": "audio/m02/quiz-02-explicacao-067064a00e.mp3",
    "durQ": 32,
-   "durE": 19
+   "durE": 18
   },
   {
    "id": "m02-qe4caf557",
    "q": "Um banco precisa de mais qualidade sem aumentar a latência por token e tem bastante memória de GPU sobrando. Qual escolha atende melhor?",
    "options": [
     "Um modelo denso muito maior",
-    "Um modelo de difusão",
+    "Um modelo encoder-only",
     "Um modelo Mixture of Experts, com muitos parâmetros totais e poucos ativos por token",
-    "Um modelo encoder-only"
+    "Um modelo de difusão"
    ],
    "answer": [
     2
    ],
    "explanation": "O MoE aumenta a capacidade total mantendo a computação por token parecida. A memória sobrando permite carregar todos os especialistas.",
-   "audioQ": "audio/m02/quiz-03-pergunta-6c1009f980.mp3",
+   "audioQ": "audio/m02/quiz-03-pergunta-47decf4ec9.mp3",
    "audioE": "audio/m02/quiz-03-explicacao-96f006c20a.mp3",
    "durQ": 30,
    "durE": 18
@@ -4479,19 +4479,19 @@
    "id": "m02-q25454e3c",
    "q": "Sobre modelos Mixture of Experts, quais DUAS afirmações estão corretas?",
    "options": [
-    "Cada token é processado só pelos especialistas escolhidos pelo roteador",
-    "Todos os especialistas precisam estar carregados na memória",
-    "Todos os especialistas processam todos os tokens",
     "MoE reduz a memória necessária para o tamanho dos parâmetros ativos",
-    "MoE elimina a necessidade de atenção"
+    "MoE elimina a necessidade de atenção",
+    "Todos os especialistas processam todos os tokens",
+    "Cada token é processado só pelos especialistas escolhidos pelo roteador",
+    "Todos os especialistas precisam estar carregados na memória"
    ],
    "answer": [
-    0,
-    1
+    3,
+    4
    ],
    "explanation": "O roteador escolhe poucos especialistas por token, o que economiza computação. Mas todos precisam estar na memória, porque qualquer token pode precisar de qualquer um.",
-   "audioQ": "audio/m02/quiz-04-pergunta-683fafbec0.mp3",
-   "audioE": "audio/m02/quiz-04-explicacao-b4bb004d6e.mp3",
+   "audioQ": "audio/m02/quiz-04-pergunta-c6d629d993.mp3",
+   "audioE": "audio/m02/quiz-04-explicacao-80eb1fba9b.mp3",
    "durQ": 39,
    "durE": 15
   },
@@ -4499,17 +4499,17 @@
    "id": "m02-q6aef0b02",
    "q": "A busca do assistente acerta perguntas em linguagem natural, mas falha quando o gerente digita o código exato de um plano, como PLN-4521. Qual solução é a mais adequada?",
    "options": [
-    "Trocar o LLM por um maior",
-    "Aumentar a dimensão dos embeddings",
     "Usar um modelo de raciocínio",
-    "Busca híbrida, combinando a busca semântica com uma busca por palavra-chave como BM25"
+    "Trocar o LLM por um maior",
+    "Busca híbrida, combinando a busca semântica com uma busca por palavra-chave como BM25",
+    "Aumentar a dimensão dos embeddings"
    ],
    "answer": [
-    3
+    2
    ],
    "explanation": "Códigos são termos exatos e raros, que a busca por palavra-chave acerta e a semântica pode errar. A busca híbrida combina o melhor das duas.",
-   "audioQ": "audio/m02/quiz-05-pergunta-63882b21d3.mp3",
-   "audioE": "audio/m02/quiz-05-explicacao-3e44941e2e.mp3",
+   "audioQ": "audio/m02/quiz-05-pergunta-6e08cfbdb1.mp3",
+   "audioE": "audio/m02/quiz-05-explicacao-502aae8581.mp3",
    "durQ": 36,
    "durE": 19
   },
@@ -4518,15 +4518,15 @@
    "q": "Uma equipe trocou o modelo de embeddings do sistema de busca por um novo, mais preciso, mas manteve os vetores dos documentos já indexados. As buscas pioraram muito. Qual é a causa?",
    "options": [
     "Os vetores dos documentos foram gerados pelo modelo antigo e não são comparáveis aos da pergunta, gerados pelo novo",
+    "O banco vetorial precisa de mais memória",
     "O novo modelo tem temperatura alta",
-    "Faltou um reranker",
-    "O banco vetorial precisa de mais memória"
+    "Faltou um reranker"
    ],
    "answer": [
     0
    ],
    "explanation": "Cada modelo de embeddings cria o seu próprio espaço. Ao trocar o modelo, é obrigatório reindexar todos os documentos.",
-   "audioQ": "audio/m02/quiz-06-pergunta-4aa4f191ba.mp3",
+   "audioQ": "audio/m02/quiz-06-pergunta-877a406d83.mp3",
    "audioE": "audio/m02/quiz-06-explicacao-cbc9947dc7.mp3",
    "durQ": 36,
    "durE": 18
@@ -4535,17 +4535,17 @@
    "id": "m02-qef8cbbf0",
    "q": "O RAG traz trechos do assunto certo, mas o trecho que realmente responde fica em sétimo lugar, e só os três primeiros vão para o LLM. Qual é a melhoria mais direta?",
    "options": [
-    "Aumentar a temperatura do LLM",
     "Adicionar um reranker do tipo cross-encoder para reordenar os candidatos",
+    "Fazer fine-tuning do LLM com os regulamentos",
     "Trocar o banco vetorial por busca por palavra-chave apenas",
-    "Fazer fine-tuning do LLM com os regulamentos"
+    "Aumentar a temperatura do LLM"
    ],
    "answer": [
-    1
+    0
    ],
    "explanation": "O cross-encoder lê cada candidato junto com a pergunta e reordena com precisão, colocando o trecho certo no topo. O custo é baixo porque ele só olha poucos candidatos.",
-   "audioQ": "audio/m02/quiz-07-pergunta-6d8ad4d42a.mp3",
-   "audioE": "audio/m02/quiz-07-explicacao-a633b2e83a.mp3",
+   "audioQ": "audio/m02/quiz-07-pergunta-2d9b4edcd4.mp3",
+   "audioE": "audio/m02/quiz-07-explicacao-0819e69480.mp3",
    "durQ": 36,
    "durE": 19
   },
@@ -4553,8 +4553,8 @@
    "id": "m02-q30bf71f1",
    "q": "Por que a arquitetura clássica de busca usa bi-encoder na primeira etapa e cross-encoder na segunda? Escolha DUAS razões.",
    "options": [
-    "O bi-encoder permite pré-calcular os vetores dos documentos, tornando a busca rápida entre milhões",
     "O cross-encoder lê pergunta e documento juntos e é mais preciso, mas lento para muitos documentos",
+    "O bi-encoder permite pré-calcular os vetores dos documentos, tornando a busca rápida entre milhões",
     "O cross-encoder gera respostas em linguagem natural",
     "O bi-encoder é mais preciso que o cross-encoder",
     "O cross-encoder dispensa o banco vetorial"
@@ -4564,7 +4564,7 @@
     1
    ],
    "explanation": "Velocidade na recuperação com o bi-encoder, precisão na reordenação com o cross-encoder. Por isso as duas etapas se complementam.",
-   "audioQ": "audio/m02/quiz-08-pergunta-479946174e.mp3",
+   "audioQ": "audio/m02/quiz-08-pergunta-df122c8873.mp3",
    "audioE": "audio/m02/quiz-08-explicacao-d7a1e4aaab.mp3",
    "durQ": 44,
    "durE": 12
@@ -4573,17 +4573,17 @@
    "id": "m02-qe5df38cc",
    "q": "Qual era a principal limitação do word2vec em relação aos embeddings contextuais?",
    "options": [
-    "Não suportava vetores",
-    "Só funcionava com imagens",
     "Atribuía um único vetor por palavra, sem distinguir sentidos diferentes conforme a frase",
-    "Exigia modelos de raciocínio"
+    "Não suportava vetores",
+    "Exigia modelos de raciocínio",
+    "Só funcionava com imagens"
    ],
    "answer": [
-    2
+    0
    ],
    "explanation": "No word2vec, a palavra banco tinha o mesmo vetor em qualquer frase. Embeddings contextuais, como os do BERT, dependem do contexto.",
-   "audioQ": "audio/m02/quiz-09-pergunta-7c14c28b1b.mp3",
-   "audioE": "audio/m02/quiz-09-explicacao-f48baea2c2.mp3",
+   "audioQ": "audio/m02/quiz-09-pergunta-37af2685c0.mp3",
+   "audioE": "audio/m02/quiz-09-explicacao-a80bac0332.mp3",
    "durQ": 27,
    "durE": 19
   },
@@ -4591,73 +4591,73 @@
    "id": "m02-q12ec2427",
    "q": "Uma equipe trocou um classificador de mensagens por um modelo de raciocínio. O custo multiplicou e a latência subiu para vários segundos, sem ganho de acurácia. O que fazer?",
    "options": [
+    "Voltar a um modelo comum ou pequeno para a classificação e reservar o modelo de raciocínio para tarefas de várias etapas",
     "Pedir para o modelo pensar passo a passo",
     "Aumentar o contexto enviado",
-    "Manter o modelo de raciocínio e aumentar a temperatura",
-    "Voltar a um modelo comum ou pequeno para a classificação e reservar o modelo de raciocínio para tarefas de várias etapas"
+    "Manter o modelo de raciocínio e aumentar a temperatura"
    ],
    "answer": [
-    3
+    0
    ],
    "explanation": "Tarefas simples não se beneficiam de raciocínio, e os tokens de raciocínio são cobrados como saída. O roteamento por tipo de tarefa é a solução.",
-   "audioQ": "audio/m02/quiz-10-pergunta-c6758ae6cb.mp3",
-   "audioE": "audio/m02/quiz-10-explicacao-11a2b8eb44.mp3",
-   "durQ": 36,
+   "audioQ": "audio/m02/quiz-10-pergunta-fecad70045.mp3",
+   "audioE": "audio/m02/quiz-10-explicacao-cd22e4b5fc.mp3",
+   "durQ": 37,
    "durE": 20
   },
   {
    "id": "m02-q789192bb",
    "q": "Ao escrever prompts para um modelo de raciocínio, quais DUAS práticas são recomendadas?",
    "options": [
+    "Usar delimitadores para separar instruções, dados e exemplos",
     "Ser simples e direto, com objetivo, restrições e formato claros",
     "Incluir sempre a instrução pense passo a passo",
-    "Usar delimitadores para separar instruções, dados e exemplos",
     "Enviar o máximo de documentos possível no contexto",
     "Usar temperatura alta para estimular o raciocínio"
    ],
    "answer": [
     0,
-    2
+    1
    ],
    "explanation": "Modelos de raciocínio já pensam internamente. Prompts simples, com delimitadores e só o contexto essencial, funcionam melhor.",
-   "audioQ": "audio/m02/quiz-11-pergunta-5ae1dec7f7.mp3",
-   "audioE": "audio/m02/quiz-11-explicacao-1d3e19ff88.mp3",
+   "audioQ": "audio/m02/quiz-11-pergunta-7ab4998bf8.mp3",
+   "audioE": "audio/m02/quiz-11-explicacao-7903089999.mp3",
    "durQ": 38,
-   "durE": 13
+   "durE": 12
   },
   {
    "id": "m02-q46734d65",
    "q": "Como o DeepSeek R1 Zero desenvolveu comportamento de raciocínio?",
    "options": [
+    "Com fine-tuning em textos jurídicos",
     "Com aprendizado por reforço usando recompensas verificáveis, como a resposta correta, sem precisar de um modelo crítico separado no GRPO",
-    "Apenas com mais dados de pré-treinamento",
     "Com um modelo de difusão",
-    "Com fine-tuning em textos jurídicos"
+    "Apenas com mais dados de pré-treinamento"
    ],
    "answer": [
-    0
+    1
    ],
    "explanation": "O R1 Zero foi treinado com reforço puro e recompensas por regra, usando o GRPO, e o comportamento de pensar mais emergiu. O R1 final combinou isso com ajuste supervisionado.",
-   "audioQ": "audio/m02/quiz-12-pergunta-f3e8863b06.mp3",
-   "audioE": "audio/m02/quiz-12-explicacao-631d1ee519.mp3",
-   "durQ": 30,
+   "audioQ": "audio/m02/quiz-12-pergunta-a9562db27f.mp3",
+   "audioE": "audio/m02/quiz-12-explicacao-1489460cbb.mp3",
+   "durQ": 29,
    "durE": 25
   },
   {
    "id": "m02-qf2fcfc8c",
    "q": "As imagens de uma campanha estão bonitas, mas frequentemente ignoram partes do pedido, como o fundo azul. Qual ajuste ataca diretamente o problema?",
    "options": [
-    "Reduzir o número de passos de amostragem",
-    "Mudar a semente a cada geração",
+    "Trocar a difusão latente por difusão em pixels",
     "Aumentar a escala de guidance e deixar o pedido mais claro, inclusive com prompt negativo",
-    "Trocar a difusão latente por difusão em pixels"
+    "Reduzir o número de passos de amostragem",
+    "Mudar a semente a cada geração"
    ],
    "answer": [
-    2
+    1
    ],
    "explanation": "A escala de guidance controla o quanto a geração segue o texto. Mais passos melhoram nitidez, mas não garantem obediência ao pedido.",
-   "audioQ": "audio/m02/quiz-13-pergunta-fe1e367bcb.mp3",
-   "audioE": "audio/m02/quiz-13-explicacao-da1c059b66.mp3",
+   "audioQ": "audio/m02/quiz-13-pergunta-46b7f137ad.mp3",
+   "audioE": "audio/m02/quiz-13-explicacao-127c4d1f77.mp3",
    "durQ": 33,
    "durE": 18
   },
@@ -4665,17 +4665,17 @@
    "id": "m02-qefdda1a4",
    "q": "Sobre modelos de difusão, qual afirmação está correta?",
    "options": [
-    "A rede aprende o processo de adicionar ruído",
     "A difusão latente trabalha diretamente nos pixels em alta resolução",
-    "O texto do pedido entra pelo número da semente",
-    "Na geração, parte-se de ruído puro e a rede remove um pouco de ruído a cada passo"
+    "Na geração, parte-se de ruído puro e a rede remove um pouco de ruído a cada passo",
+    "A rede aprende o processo de adicionar ruído",
+    "O texto do pedido entra pelo número da semente"
    ],
    "answer": [
-    3
+    1
    ],
    "explanation": "O processo de adicionar ruído é fixo; a rede aprende a prever o ruído. Na geração, o ruído é removido passo a passo, guiado pelos embeddings do texto.",
-   "audioQ": "audio/m02/quiz-14-pergunta-46bfbd916e.mp3",
-   "audioE": "audio/m02/quiz-14-explicacao-4443de5c72.mp3",
+   "audioQ": "audio/m02/quiz-14-pergunta-6fabd0f2b0.mp3",
+   "audioE": "audio/m02/quiz-14-explicacao-a2092ba501.mp3",
    "durQ": 29,
    "durE": 20
   },
@@ -4683,21 +4683,21 @@
    "id": "m02-qcf53fd41",
    "q": "O banco quer usar um modelo de difusão para gerar imagens de campanha de consórcio. Quais DUAS medidas são cuidados de IA responsável adequados?",
    "options": [
-    "Revisão humana antes de publicar",
     "Gerar rostos de pessoas reais conhecidas para chamar atenção",
+    "Usar guidance máximo para evitar qualquer risco",
     "Evitar marcas e rostos de terceiros e respeitar direitos autorais",
     "Publicar automaticamente sem revisão para ganhar tempo",
-    "Usar guidance máximo para evitar qualquer risco"
+    "Revisão humana antes de publicar"
    ],
    "answer": [
-    0,
-    2
+    2,
+    4
    ],
    "explanation": "Revisão humana e respeito a direitos, marcas e pessoas reais são cuidados básicos. Guidance é um parâmetro de qualidade, não de responsabilidade.",
-   "audioQ": "audio/m02/quiz-15-pergunta-7fdbf6a9f0.mp3",
-   "audioE": "audio/m02/quiz-15-explicacao-8afa18e156.mp3",
+   "audioQ": "audio/m02/quiz-15-pergunta-5a09bb8402.mp3",
+   "audioE": "audio/m02/quiz-15-explicacao-b09a079726.mp3",
    "durQ": 41,
-   "durE": 14
+   "durE": 13
   }
  ],
  "glossary": [
@@ -4863,99 +4863,99 @@
   ]
  ],
  "audioFiles": [
-  "audio/m02/01-o-caminho-de-um-token-dc6e098e21.mp3",
+  "audio/m02/01-o-caminho-de-um-token-58cef47454.mp3",
   "audio/m02/02-atencao-query-key-value-6728caebde.mp3",
   "audio/m02/03-feed-forward-e-mixture-of-experts-ba62775a14.mp3",
-  "audio/m02/04-embeddings-de-texto-na-pratica-a72a38f79b.mp3",
-  "audio/m02/05-como-se-treina-um-modelo-de-embeddings-e910cff7ac.mp3",
-  "audio/m02/06-modelos-de-raciocinio-95961fd677.mp3",
-  "audio/m02/07-modelos-de-difusao-f6a98bd360.mp3",
+  "audio/m02/04-embeddings-de-texto-na-pratica-e4444fc021.mp3",
+  "audio/m02/05-como-se-treina-um-modelo-de-embeddings-992996fb76.mp3",
+  "audio/m02/06-modelos-de-raciocinio-5c95285a07.mp3",
+  "audio/m02/07-modelos-de-difusao-e3c7069279.mp3",
   "audio/m02/08-revisao-f1ecb60277.mp3",
-  "audio/m02/quiz-01-pergunta-b3c28b5b30.mp3",
-  "audio/m02/quiz-01-explicacao-7ceb5d1f7c.mp3",
-  "audio/m02/quiz-02-pergunta-b68ae6ee9d.mp3",
-  "audio/m02/quiz-02-explicacao-1cd3a6d420.mp3",
-  "audio/m02/quiz-03-pergunta-6c1009f980.mp3",
+  "audio/m02/quiz-01-pergunta-1e8430475a.mp3",
+  "audio/m02/quiz-01-explicacao-b6ef0ffea9.mp3",
+  "audio/m02/quiz-02-pergunta-fcabc61c4c.mp3",
+  "audio/m02/quiz-02-explicacao-067064a00e.mp3",
+  "audio/m02/quiz-03-pergunta-47decf4ec9.mp3",
   "audio/m02/quiz-03-explicacao-96f006c20a.mp3",
-  "audio/m02/quiz-04-pergunta-683fafbec0.mp3",
-  "audio/m02/quiz-04-explicacao-b4bb004d6e.mp3",
-  "audio/m02/quiz-05-pergunta-63882b21d3.mp3",
-  "audio/m02/quiz-05-explicacao-3e44941e2e.mp3",
-  "audio/m02/quiz-06-pergunta-4aa4f191ba.mp3",
+  "audio/m02/quiz-04-pergunta-c6d629d993.mp3",
+  "audio/m02/quiz-04-explicacao-80eb1fba9b.mp3",
+  "audio/m02/quiz-05-pergunta-6e08cfbdb1.mp3",
+  "audio/m02/quiz-05-explicacao-502aae8581.mp3",
+  "audio/m02/quiz-06-pergunta-877a406d83.mp3",
   "audio/m02/quiz-06-explicacao-cbc9947dc7.mp3",
-  "audio/m02/quiz-07-pergunta-6d8ad4d42a.mp3",
-  "audio/m02/quiz-07-explicacao-a633b2e83a.mp3",
-  "audio/m02/quiz-08-pergunta-479946174e.mp3",
+  "audio/m02/quiz-07-pergunta-2d9b4edcd4.mp3",
+  "audio/m02/quiz-07-explicacao-0819e69480.mp3",
+  "audio/m02/quiz-08-pergunta-df122c8873.mp3",
   "audio/m02/quiz-08-explicacao-d7a1e4aaab.mp3",
-  "audio/m02/quiz-09-pergunta-7c14c28b1b.mp3",
-  "audio/m02/quiz-09-explicacao-f48baea2c2.mp3",
-  "audio/m02/quiz-10-pergunta-c6758ae6cb.mp3",
-  "audio/m02/quiz-10-explicacao-11a2b8eb44.mp3",
-  "audio/m02/quiz-11-pergunta-5ae1dec7f7.mp3",
-  "audio/m02/quiz-11-explicacao-1d3e19ff88.mp3",
-  "audio/m02/quiz-12-pergunta-f3e8863b06.mp3",
-  "audio/m02/quiz-12-explicacao-631d1ee519.mp3",
-  "audio/m02/quiz-13-pergunta-fe1e367bcb.mp3",
-  "audio/m02/quiz-13-explicacao-da1c059b66.mp3",
-  "audio/m02/quiz-14-pergunta-46bfbd916e.mp3",
-  "audio/m02/quiz-14-explicacao-4443de5c72.mp3",
-  "audio/m02/quiz-15-pergunta-7fdbf6a9f0.mp3",
-  "audio/m02/quiz-15-explicacao-8afa18e156.mp3",
-  "audio/m02/01-aula-01-pergunta-750d05e115.mp3",
-  "audio/m02/01-aula-01-explicacao-3255da51b3.mp3",
+  "audio/m02/quiz-09-pergunta-37af2685c0.mp3",
+  "audio/m02/quiz-09-explicacao-a80bac0332.mp3",
+  "audio/m02/quiz-10-pergunta-fecad70045.mp3",
+  "audio/m02/quiz-10-explicacao-cd22e4b5fc.mp3",
+  "audio/m02/quiz-11-pergunta-7ab4998bf8.mp3",
+  "audio/m02/quiz-11-explicacao-7903089999.mp3",
+  "audio/m02/quiz-12-pergunta-a9562db27f.mp3",
+  "audio/m02/quiz-12-explicacao-1489460cbb.mp3",
+  "audio/m02/quiz-13-pergunta-46b7f137ad.mp3",
+  "audio/m02/quiz-13-explicacao-127c4d1f77.mp3",
+  "audio/m02/quiz-14-pergunta-6fabd0f2b0.mp3",
+  "audio/m02/quiz-14-explicacao-a2092ba501.mp3",
+  "audio/m02/quiz-15-pergunta-5a09bb8402.mp3",
+  "audio/m02/quiz-15-explicacao-b09a079726.mp3",
+  "audio/m02/01-aula-01-pergunta-781a146319.mp3",
+  "audio/m02/01-aula-01-explicacao-7a50629e1d.mp3",
   "audio/m02/01-aula-02-pergunta-fe37446c3f.mp3",
   "audio/m02/01-aula-02-explicacao-dff068ffae.mp3",
-  "audio/m02/01-aula-03-pergunta-abd6edda7f.mp3",
+  "audio/m02/01-aula-03-pergunta-88a401f75a.mp3",
   "audio/m02/01-aula-03-explicacao-1f854890d3.mp3",
-  "audio/m02/01-aula-04-pergunta-08d36cdec5.mp3",
-  "audio/m02/01-aula-04-explicacao-599d54b32c.mp3",
-  "audio/m02/02-aula-01-pergunta-19e79c95ed.mp3",
+  "audio/m02/01-aula-04-pergunta-715d4d11b0.mp3",
+  "audio/m02/01-aula-04-explicacao-dcef23aece.mp3",
+  "audio/m02/02-aula-01-pergunta-fba71f83b2.mp3",
   "audio/m02/02-aula-01-explicacao-e57923b18c.mp3",
-  "audio/m02/02-aula-02-pergunta-535955258a.mp3",
-  "audio/m02/02-aula-02-explicacao-de6f0c83c6.mp3",
-  "audio/m02/02-aula-03-pergunta-b8c1b1a67e.mp3",
-  "audio/m02/02-aula-03-explicacao-12fa69ac8b.mp3",
-  "audio/m02/02-aula-04-pergunta-a0f1f3aea6.mp3",
+  "audio/m02/02-aula-02-pergunta-b7a6d2dfb2.mp3",
+  "audio/m02/02-aula-02-explicacao-2a9ebf20d1.mp3",
+  "audio/m02/02-aula-03-pergunta-e40bdd9e99.mp3",
+  "audio/m02/02-aula-03-explicacao-f123b2cdab.mp3",
+  "audio/m02/02-aula-04-pergunta-bfd25ae254.mp3",
   "audio/m02/02-aula-04-explicacao-e09384aa8e.mp3",
-  "audio/m02/03-aula-01-pergunta-675ba356be.mp3",
-  "audio/m02/03-aula-01-explicacao-899291beca.mp3",
-  "audio/m02/03-aula-02-pergunta-b8ab0cc723.mp3",
-  "audio/m02/03-aula-02-explicacao-d76e204747.mp3",
-  "audio/m02/03-aula-03-pergunta-b3fbb50538.mp3",
+  "audio/m02/03-aula-01-pergunta-a0a4166be7.mp3",
+  "audio/m02/03-aula-01-explicacao-e9ee7aa14e.mp3",
+  "audio/m02/03-aula-02-pergunta-694bbbbbee.mp3",
+  "audio/m02/03-aula-02-explicacao-ad2777fe41.mp3",
+  "audio/m02/03-aula-03-pergunta-a9c6941d53.mp3",
   "audio/m02/03-aula-03-explicacao-d336d50eaa.mp3",
-  "audio/m02/03-aula-04-pergunta-0df3e14024.mp3",
-  "audio/m02/03-aula-04-explicacao-4d44e97596.mp3",
+  "audio/m02/03-aula-04-pergunta-b74f7cc87e.mp3",
+  "audio/m02/03-aula-04-explicacao-ed7fcc0ab4.mp3",
   "audio/m02/04-aula-01-pergunta-70f93da5a4.mp3",
   "audio/m02/04-aula-01-explicacao-c6562b17da.mp3",
-  "audio/m02/04-aula-02-pergunta-149fdb4ef4.mp3",
-  "audio/m02/04-aula-02-explicacao-c706648b77.mp3",
-  "audio/m02/04-aula-03-pergunta-c0af59f330.mp3",
-  "audio/m02/04-aula-03-explicacao-f0aef2e2b7.mp3",
-  "audio/m02/04-aula-04-pergunta-9befe46386.mp3",
-  "audio/m02/04-aula-04-explicacao-3d7571e586.mp3",
-  "audio/m02/05-aula-01-pergunta-0a6639e23f.mp3",
+  "audio/m02/04-aula-02-pergunta-000037a7d9.mp3",
+  "audio/m02/04-aula-02-explicacao-87bc805ab3.mp3",
+  "audio/m02/04-aula-03-pergunta-b5abe029aa.mp3",
+  "audio/m02/04-aula-03-explicacao-1a53a5e7d2.mp3",
+  "audio/m02/04-aula-04-pergunta-cf2e3d4c4e.mp3",
+  "audio/m02/04-aula-04-explicacao-82b3724c0b.mp3",
+  "audio/m02/05-aula-01-pergunta-5c28ce754a.mp3",
   "audio/m02/05-aula-01-explicacao-9d6f3eb5c4.mp3",
-  "audio/m02/05-aula-02-pergunta-8e942d6ab2.mp3",
-  "audio/m02/05-aula-02-explicacao-3676477864.mp3",
-  "audio/m02/05-aula-03-pergunta-567fe80935.mp3",
+  "audio/m02/05-aula-02-pergunta-d28b5c4749.mp3",
+  "audio/m02/05-aula-02-explicacao-c50e81bb48.mp3",
+  "audio/m02/05-aula-03-pergunta-8c05dbb8bb.mp3",
   "audio/m02/05-aula-03-explicacao-f31ec5051d.mp3",
   "audio/m02/05-aula-04-pergunta-54101b8a15.mp3",
   "audio/m02/05-aula-04-explicacao-b4c794cb0e.mp3",
-  "audio/m02/06-aula-01-pergunta-0d898fdff4.mp3",
-  "audio/m02/06-aula-01-explicacao-842ea4c090.mp3",
-  "audio/m02/06-aula-02-pergunta-a38cef5670.mp3",
-  "audio/m02/06-aula-02-explicacao-e7dea0a825.mp3",
-  "audio/m02/06-aula-03-pergunta-a80bfd8630.mp3",
-  "audio/m02/06-aula-03-explicacao-59581f1fe6.mp3",
-  "audio/m02/06-aula-04-pergunta-fde9918ad6.mp3",
-  "audio/m02/06-aula-04-explicacao-49b6e6e8db.mp3",
-  "audio/m02/07-aula-01-pergunta-da5df23e0e.mp3",
-  "audio/m02/07-aula-01-explicacao-f9202e301a.mp3",
-  "audio/m02/07-aula-02-pergunta-39e8147df7.mp3",
-  "audio/m02/07-aula-02-explicacao-4f5bf999ed.mp3",
-  "audio/m02/07-aula-03-pergunta-0dd38721b1.mp3",
-  "audio/m02/07-aula-03-explicacao-f520b3e095.mp3",
-  "audio/m02/07-aula-04-pergunta-ad2bf293e8.mp3",
+  "audio/m02/06-aula-01-pergunta-2e6f7acfda.mp3",
+  "audio/m02/06-aula-01-explicacao-d6a1b0664a.mp3",
+  "audio/m02/06-aula-02-pergunta-ec36ad202e.mp3",
+  "audio/m02/06-aula-02-explicacao-c6f6bd587c.mp3",
+  "audio/m02/06-aula-03-pergunta-98ee714290.mp3",
+  "audio/m02/06-aula-03-explicacao-8b9c856452.mp3",
+  "audio/m02/06-aula-04-pergunta-87d63ef2ca.mp3",
+  "audio/m02/06-aula-04-explicacao-a9c2c51af1.mp3",
+  "audio/m02/07-aula-01-pergunta-f4c540ccfe.mp3",
+  "audio/m02/07-aula-01-explicacao-de9f0c64c6.mp3",
+  "audio/m02/07-aula-02-pergunta-1ebed7d804.mp3",
+  "audio/m02/07-aula-02-explicacao-e357f6d2cb.mp3",
+  "audio/m02/07-aula-03-pergunta-480198b1bd.mp3",
+  "audio/m02/07-aula-03-explicacao-e6d33b1851.mp3",
+  "audio/m02/07-aula-04-pergunta-2a8a83aca9.mp3",
   "audio/m02/07-aula-04-explicacao-e40d60086c.mp3"
  ]
 }

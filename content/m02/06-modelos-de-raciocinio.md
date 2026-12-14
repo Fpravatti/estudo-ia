@@ -2,7 +2,7 @@
 titulo: Modelos de raciocínio
 resumo: O que muda nos modelos que pensam antes de responder, como são treinados, como escrever prompts para eles e quando valem o custo.
 ---
-Nesta aula, baseada nos cursos "Understanding Reasoning LLMs" e "Reasoning with o1", vamos entender os **modelos de raciocínio**: modelos que, antes de responder, geram uma longa cadeia de pensamento. Exemplos são a série o da OpenAI, como o o1, o DeepSeek R1 e os modos de pensamento estendido de outros fornecedores. Eles mudam a forma de escrever prompts e a conta de custo.
+Nesta aula, sobre os temas dos cursos "Understanding Reasoning LLMs" e "Reasoning with o1", vamos entender os **modelos de raciocínio**: modelos que, antes de responder, geram uma longa cadeia de pensamento. Exemplos são a série o da OpenAI, como o o1, o DeepSeek R1 e os modos de pensamento estendido de outros fornecedores. Eles mudam a forma de escrever prompts e a conta de custo.
 
 ## O problema
 

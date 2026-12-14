@@ -2,7 +2,7 @@
 titulo: Como os modelos de difusão geram imagens
 resumo: Ruído adicionado e removido, a rede que prevê o ruído, passos de amostragem, condicionamento por texto, guidance e difusão latente.
 ---
-Até aqui, o módulo falou de texto. Nesta aula, baseada no curso "How Diffusion Models Work", vamos ver a família de modelos que gera imagens a partir de um pedido em texto, como Stable Diffusion, DALL-E e Imagen. São os **modelos de difusão**. Você não vai treinar um, mas precisa saber como funcionam, quais parâmetros controlam o resultado, e os riscos de usá-los numa empresa.
+Até aqui, o módulo falou de texto. Nesta aula, sobre os temas do curso "How Diffusion Models Work", vamos ver a família de modelos que gera imagens a partir de um pedido em texto, como Stable Diffusion, DALL-E e Imagen. São os **modelos de difusão**. Você não vai treinar um, mas precisa saber como funcionam, quais parâmetros controlam o resultado, e os riscos de usá-los numa empresa.
 
 ## O problema
 

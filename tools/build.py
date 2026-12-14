@@ -17,6 +17,7 @@ import difflib
 import hashlib
 import html
 import json
+import random
 import re
 import sys
 import unicodedata
@@ -297,6 +298,13 @@ def build_questions(qs, jobs, folder, prefix, audio_prefix, where):
         n_opts = len(q["opcoes"])
         assert 4 <= n_opts <= 5, f"{where} questão {i}: precisa de 4 ou 5 opções"
         assert all(0 <= c < n_opts for c in certas), f"{where} questão {i}: 'certa' inválida"
+        # Embaralha as alternativas de forma fixa (semente = texto da pergunta), para a
+        # resposta certa não cair sempre na mesma letra. O áudio usa a ordem embaralhada.
+        qid = hashlib.sha1(q["pergunta"].encode()).hexdigest()[:8]
+        perm = list(range(n_opts))
+        random.Random(int(qid, 16)).shuffle(perm)
+        q = {**q, "opcoes": [q["opcoes"][p] for p in perm]}
+        certas = sorted(perm.index(c) for c in certas)
         opts = " ".join(f"Alternativa {LETRAS[k]}: {end_sentence(o)}" for k, o in enumerate(q["opcoes"]))
         pede = f" Escolha {NUMEROS[len(certas)]} alternativas." if len(certas) > 1 else ""
         q_speech = fix_speech(f"Pergunta {i} de {total}. {q['pergunta']}{pede}\n\n{opts}")
@@ -306,7 +314,6 @@ def build_questions(qs, jobs, folder, prefix, audio_prefix, where):
             letras = ", ".join(LETRAS[c] for c in certas[:-1]) + f" e {LETRAS[certas[-1]]}"
             certo_txt = f"As respostas certas são as alternativas {letras}."
         e_speech = fix_speech(f"{certo_txt} {q['explicacao']}")
-        qid = hashlib.sha1(q["pergunta"].encode()).hexdigest()[:8]
         out.append({
             "id": f"{prefix}-q{qid}",
             "q": q["pergunta"],

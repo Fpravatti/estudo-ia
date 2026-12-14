@@ -2,7 +2,7 @@
 titulo: Embeddings de texto na prática
 resumo: Para que servem os embeddings além do RAG, medidas de similaridade, busca por palavra-chave versus semântica, busca híbrida e como escolher um modelo de embeddings.
 ---
-Você já sabe que um embedding é o endereço de um texto no mapa de significados. Nesta aula, baseada no curso "Understanding and Applying Text Embeddings", vamos ver como usar embeddings no dia a dia de um engenheiro de IA: buscar, agrupar, classificar, detectar o que foge do padrão, e como escolher o modelo certo de embeddings.
+Você já sabe que um embedding é o endereço de um texto no mapa de significados. Nesta aula, sobre os temas do curso "Understanding and Applying Text Embeddings", vamos ver como usar embeddings no dia a dia de um engenheiro de IA: buscar, agrupar, classificar, detectar o que foge do padrão, e como escolher o modelo certo de embeddings.
 
 ## O problema
 
