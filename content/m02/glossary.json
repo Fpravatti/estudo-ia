@@ -1,0 +1,162 @@
+[
+ [
+  "Matriz de embeddings",
+  "Tabela com um vetor aprendido para cada token do vocabulário."
+ ],
+ [
+  "Encoding posicional / RoPE",
+  "Informação de posição adicionada aos vetores; RoPE é a forma moderna."
+ ],
+ [
+  "Bloco Transformer",
+  "Atenção mais feed-forward, com conexões residuais e normalização, repetido muitas vezes."
+ ],
+ [
+  "Conexão residual",
+  "Soma a entrada à saída de cada subcamada para não perder informação."
+ ],
+ [
+  "Cabeça de linguagem",
+  "Transforma o vetor final em um logit por token do vocabulário."
+ ],
+ [
+  "Custo quadrático da atenção",
+  "Cada token compara com todos: dobrar o contexto quadruplica o custo."
+ ],
+ [
+  "FlashAttention",
+  "Reorganiza o cálculo da atenção para usar melhor a memória da GPU."
+ ],
+ [
+  "Grouped-query attention",
+  "Cabeças compartilham keys e values para reduzir o KV cache."
+ ],
+ [
+  "Query, key, value",
+  "A pergunta, a etiqueta comparada e o conteúdo entregue na atenção."
+ ],
+ [
+  "Produto escalar escalado",
+  "Pontuação dividida pela raiz da dimensão para estabilizar o softmax."
+ ],
+ [
+  "Máscara causal",
+  "Impede um token de olhar para os posteriores no decoder."
+ ],
+ [
+  "Multi-head attention",
+  "Várias atenções em paralelo, cada uma com relações diferentes."
+ ],
+ [
+  "Atenção cruzada",
+  "Queries de uma sequência, keys e values de outra."
+ ],
+ [
+  "Feed-forward",
+  "Rede aplicada a cada token; concentra a maior parte dos parâmetros densos."
+ ],
+ [
+  "Mixture of Experts (MoE)",
+  "Vários especialistas por bloco e um roteador que escolhe poucos por token."
+ ],
+ [
+  "Parâmetros totais vs ativos",
+  "Totais definem memória; ativos definem computação por token."
+ ],
+ [
+  "Mixtral 8x7B",
+  "MoE com ~47 bilhões totais e ~13 bilhões ativos por token."
+ ],
+ [
+  "Similaridade de cosseno",
+  "Mede o ângulo entre vetores; a medida mais comum para texto."
+ ],
+ [
+  "BM25",
+  "Algoritmo clássico de busca por palavra-chave."
+ ],
+ [
+  "Busca híbrida",
+  "Palavra-chave mais semântica, combinadas."
+ ],
+ [
+  "MTEB",
+  "Ranking público de modelos de embeddings."
+ ],
+ [
+  "Reindexar",
+  "Gerar de novo os embeddings de todos os documentos após trocar o modelo."
+ ],
+ [
+  "Word2vec",
+  "Um vetor por palavra, sem contexto."
+ ],
+ [
+  "Embedding contextual",
+  "O vetor da palavra depende da frase."
+ ],
+ [
+  "Pooling",
+  "Juntar os vetores dos tokens num vetor da frase."
+ ],
+ [
+  "Aprendizado contrastivo",
+  "Aproxima pares que combinam e afasta os que não combinam."
+ ],
+ [
+  "In-batch negatives",
+  "Usar as respostas dos outros pares do lote como negativos."
+ ],
+ [
+  "Bi-encoder",
+  "Codifica pergunta e documento separadamente; rápido para recuperar."
+ ],
+ [
+  "Cross-encoder / reranker",
+  "Lê pergunta e documento juntos; preciso para reordenar."
+ ],
+ [
+  "Test-time compute",
+  "Mais computação na hora de responder, como nos modelos de raciocínio."
+ ],
+ [
+  "Recompensa verificável",
+  "Recompensa por regra: resposta certa, teste passando."
+ ],
+ [
+  "GRPO",
+  "Reforço que compara um grupo de respostas, sem modelo crítico."
+ ],
+ [
+  "Destilação de raciocínio",
+  "Ajustar modelos menores com raciocínios de um maior."
+ ],
+ [
+  "Tokens de raciocínio",
+  "Tokens internos, cobrados como saída e que ocupam contexto."
+ ],
+ [
+  "Difusão",
+  "Gerar removendo ruído passo a passo."
+ ],
+ [
+  "U-Net",
+  "Rede clássica que prevê o ruído na difusão."
+ ],
+ [
+  "DDPM / DDIM",
+  "Métodos de amostragem; o DDIM usa menos passos."
+ ],
+ [
+  "CLIP",
+  "Aproxima imagens e textos; fornece embeddings do pedido."
+ ],
+ [
+  "Classifier-free guidance",
+  "Controla o quanto a imagem segue o texto."
+ ],
+ [
+  "Difusão latente",
+  "Difusão no espaço comprimido por um VAE, como no Stable Diffusion."
+ ]
+]

@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "Qual medida de similaridade é a mais usada para comparar embeddings de texto?",
+  "opcoes": [
+   "Distância de Manhattan",
+   "Similaridade de cosseno",
+   "Contagem de palavras iguais",
+   "Perplexidade"
+  ],
+  "certa": 1,
+  "explicacao": "O cosseno mede o ângulo entre os vetores. Com vetores normalizados, o produto escalar dá o mesmo resultado."
+ },
+ {
+  "pergunta": "Por que a busca por palavra-chave, como o BM25, ainda é útil ao lado da busca semântica?",
+  "opcoes": [
+   "Porque acerta termos exatos e raros, como códigos de produto",
+   "Porque entende sinônimos melhor",
+   "Porque gera texto",
+   "Porque substitui o banco vetorial"
+  ],
+  "certa": 0,
+  "explicacao": "A semântica entende paráfrases, mas pode falhar em códigos e siglas. A busca híbrida junta as duas."
+ },
+ {
+  "pergunta": "O que é preciso fazer ao trocar o modelo de embeddings de um sistema de busca?",
+  "opcoes": [
+   "Nada, os vetores são compatíveis",
+   "Só mudar a temperatura",
+   "Gerar de novo os embeddings de todos os documentos",
+   "Apagar o LLM"
+  ],
+  "certa": 2,
+  "explicacao": "Cada modelo cria o seu próprio mapa. Vetores de modelos diferentes não podem ser comparados, então é preciso reindexar."
+ },
+ {
+  "pergunta": "Qual destas tarefas pode ser feita com embeddings, sem usar um LLM gerativo?",
+  "opcoes": [
+   "Escrever a resposta personalizada a um cliente",
+   "Traduzir um contrato",
+   "Gerar uma imagem de campanha",
+   "Agrupar milhares de reclamações por tema"
+  ],
+  "certa": 3,
+  "explicacao": "Agrupamento, busca, classificação simples e detecção de anomalias funcionam só com embeddings, de forma barata e rápida."
+ }
+]

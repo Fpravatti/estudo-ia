@@ -18,6 +18,18 @@ O ciclo tem quatro grandes fases, que se repetem continuamente.
 
 Uma diferença marcante em relação ao machine learning tradicional: com um modelo fundacional, um **protótipo funcional sai em dias**, sem coletar e rotular dados por meses. Por isso a recomendação é começar simples, medir e evoluir.
 
+## O ciclo na prática: o assistente de consórcio
+
+Imagine que você recebeu a demanda: **criar um chatbot para responder dúvidas sobre consórcio**. Veja as quatro etapas com perguntas concretas.
+
+**Etapa um, entender o problema.** Quem vai usar: clientes ou gerentes? Quais perguntas ele precisa responder? Qual precisão é necessária? E o que ele não pode fazer, como prometer contemplação?
+
+**Etapa dois, escolher a tecnologia.** GPT, Claude ou Llama? Precisa de RAG? Quase certamente sim, por causa dos regulamentos. Precisa de fine-tuning? Provavelmente não no começo.
+
+**Etapa três, desenvolver e testar.** Criar os prompts, integrar os documentos, testar as respostas com o golden dataset e validar com os especialistas de consórcio.
+
+**Etapa quatro, colocar em produção.** Monitorar erros, controlar custos, acompanhar o desempenho, garantir a segurança e melhorar continuamente.
+
 ## A escada de adaptação
 
 Na fase três, a ordem recomendada é uma escada, e a regra é só subir um degrau quando o anterior não bastar.
@@ -66,6 +78,16 @@ IA responsável não é uma etapa no final. Ela atravessa o ciclo. No **escopo**
 
 Os princípios mais citados são: **justiça**, **transparência e explicabilidade**, **privacidade e segurança**, **robustez**, **responsabilização** e **supervisão humana**.
 
+## No banco: as decisões do consórcio
+
+| Decisão | Escolha mais provável | Por quê |
+|---|---|---|
+| Conhecimento | RAG com os regulamentos | As regras mudam e a resposta precisa citar a fonte |
+| Modelo | Começar com um modelo de mercado e testar alternativas | Prototipar em dias e comparar com o golden dataset |
+| Dados dos cotistas | Ambiente isolado ou modelo aberto interno | Proteção de dados e LGPD |
+| Custo | Roteamento: modelo pequeno para dúvidas simples | Não pagar caro por perguntas fáceis |
+| Segurança | Guardrails e revisão humana nos casos sensíveis | Defesa em profundidade |
+
 ## Pegadinhas de prova
 
 Primeira: pular direto para fine-tuning ou pré-treinamento sem tentar prompt e RAG. A prova quase sempre premia o caminho mais simples que resolve.
@@ -83,6 +105,12 @@ A restrição de dados aponta para um modelo hospedado no ambiente do banco, sej
 ## Resumo em um minuto
 
 O ciclo de vida tem quatro fases que se repetem: escopo, escolha do modelo, adaptação com avaliação contínua, e integração com monitoramento. A escada de adaptação é prompt, depois RAG para conhecimento, depois fine-tuning para comportamento, e pré-treino como último recurso. Os critérios de escolha do modelo são qualidade nos seus dados, custo, latência, contexto, modalidade, privacidade e conformidade, licença e customização. Custos caem com menos tokens, cache de prompt, roteamento e lotes. E IA responsável atravessa todas as fases.
+
+## Para memorizar
+
+- Engenharia de IA é escolher e combinar tecnologias para resolver um problema real, e não usar o maior modelo disponível.
+- Escada: prompt, RAG, fine-tuning, e pré-treino só em último caso.
+- Na prova, a palavra "melhor" inclui custo, latência e segurança.
 
 ## Termos-chave desta aula
 

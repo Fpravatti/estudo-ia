@@ -544,6 +544,16 @@ function transcriptHtml(L) {
     const s = segs[i];
     if (s.k === 't') { out.push(`<p class="seg-title">${span(s, i)}</p>`); i += 1; continue; }
     if (s.k === 'h') { out.push(`<h3>${span(s, i)}</h3>`); i += 1; continue; }
+    if (s.k === 'th' || s.k === 'tr') {
+      const b = s.b; const rows = [];
+      while (i < segs.length && segs[i].b === b && (segs[i].k === 'th' || segs[i].k === 'tr')) {
+        const r = segs[i];
+        rows.push(`<tr class="seg" data-i="${i}" data-act="seekSeg" data-arg="${L.id}|${r.t}">${r.h}</tr>`);
+        i += 1;
+      }
+      out.push(`<div class="tbl-wrap"><table class="tbl">${rows.join('')}</table></div>`);
+      continue;
+    }
     const b = s.b; const k = s.k; const parts = [];
     while (i < segs.length && segs[i].b === b && segs[i].k === k) { parts.push(k === 'li' ? `<li>${span(segs[i], i)}</li>` : span(segs[i], i)); i += 1; }
     out.push(k === 'li' ? `<ul>${parts.join('')}</ul>` : `<p>${parts.join(' ')}</p>`);

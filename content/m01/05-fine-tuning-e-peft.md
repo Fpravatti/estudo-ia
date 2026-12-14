@@ -10,6 +10,18 @@ Prompts resolvem muita coisa, mas têm limites. Exemplos dentro do prompt ocupam
 
 O fine-tuning resolve isso ensinando o comportamento diretamente nos pesos do modelo.
 
+## A analogia: o carro, o kit e o GPS
+
+Pense no modelo como um carro.
+
+O **fine-tuning completo** é **mexer no motor**: você altera as peças originais para o carro andar do jeito que você quer. Funciona, mas é caro, e se você preparar o carro só para corrida, ele pode passar a andar mal na cidade. Esse é o **esquecimento catastrófico**.
+
+O **LoRA** é instalar um **kit de personalização** por cima: o motor original fica intacto, congelado, e você só adiciona peças pequenas, que podem ser trocadas ou removidas. Dá para ter um kit para cada tarefa.
+
+O **RAG** não mexe no carro. É instalar um **GPS com mapas sempre atualizados**: o carro continua o mesmo, mas agora sabe por onde ir.
+
+E o **prompt** é simplesmente dar boas instruções ao motorista antes de sair.
+
 ## Aprendizado em contexto versus fine-tuning
 
 Primeiro, uma distinção essencial. Quando colocamos exemplos no prompt, o modelo aprende o padrão naquela chamada, sem mudar nenhum parâmetro. Isso é **aprendizado em contexto**, com as variações **zero-shot**, sem exemplos, **one-shot**, com um, e **few-shot**, com alguns. Quando fazemos **fine-tuning**, os parâmetros mudam de forma permanente.
@@ -56,6 +68,18 @@ Faça fine-tuning quando o objetivo é **mudar comportamento**: seguir um format
 
 Não faça fine-tuning para **ensinar conhecimento que muda**, como preços, tarifas e regulamentos. Para isso, a resposta é **RAG**. O fine-tuning grava padrões nos pesos, e atualizar esse conhecimento exigiria treinar de novo a cada mudança. Além disso, o modelo ajustado não cita fontes, e pode continuar alucinando.
 
+## No banco: o caso do consórcio
+
+| Necessidade do assistente de consórcio | Solução |
+|---|---|
+| Responder com as regras de lance, que mudam todo trimestre | RAG |
+| Citar o artigo do regulamento usado na resposta | RAG |
+| Responder sempre no formato padronizado do banco | Começar com prompt; se não bastar, fine-tuning com LoRA |
+| Falar no tom de voz da marca de forma consistente | Fine-tuning com LoRA, se o prompt não bastar |
+| Baixar o custo trocando um modelo grande por um menor | Fine-tuning do modelo menor com exemplos revisados |
+
+Repare no padrão: tudo que é **conhecimento que muda** vai para o RAG. Tudo que é **comportamento** pode ir para o fine-tuning, mas só depois de tentar o prompt.
+
 ## Pegadinhas de prova
 
 Primeira: usar fine-tuning para manter o modelo atualizado com documentos que mudam toda semana. A resposta é RAG.
@@ -73,6 +97,12 @@ Há dados rotulados de qualidade, a tarefa é estável e específica, e o proble
 ## Resumo em um minuto
 
 Aprendizado em contexto não muda parâmetros, e fine-tuning muda. O fine-tuning com instruções usa pares de instrução e resposta, e para uma tarefa única algumas centenas a mil exemplos já ajudam muito. Ajustar só uma tarefa pode causar esquecimento catastrófico, que se evita com fine-tuning multitarefa ou com PEFT. O LoRA congela o modelo e treina matrizes de baixo posto, com menos de um por cento dos parâmetros, e pode ser mesclado sem latência. O QLoRA soma quantização em 4 bits. Soft prompts treinam vetores virtuais. Fine-tuning muda comportamento, RAG traz conhecimento.
+
+## Para memorizar
+
+- RAG fornece conhecimento externo. Fine-tuning adapta os parâmetros. LoRA faz essa adaptação treinando poucos parâmetros.
+- Fine-tuning é mexer no motor. LoRA é o kit. RAG é o GPS. Prompt é a instrução ao motorista.
+- Exemplo no prompt não muda o modelo. Fine-tuning muda.
 
 ## Termos-chave desta aula
 

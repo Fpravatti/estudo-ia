@@ -1,5 +1,5 @@
 /* Service worker: deixa o app e os áudios disponíveis offline. */
-const VERSION = 'bc7bd23a6d';
+const VERSION = '08f78e7809';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';
 const AUDIO = 'audio-v1'; // não muda entre versões: os nomes dos mp3 já têm hash

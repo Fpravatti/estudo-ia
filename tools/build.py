@@ -102,7 +102,15 @@ def blocks(body: str):
             lines = lines[1:]
             if not lines:
                 continue
-        if all(l.lstrip().startswith("- ") for l in lines):
+        if all(l.lstrip().startswith("|") for l in lines):
+            rows = []
+            for l in lines:
+                cells = [c.strip() for c in l.strip().strip("|").split("|")]
+                if all(re.fullmatch(r":?-{2,}:?", c) for c in cells):
+                    continue  # linha separadora |---|---|
+                rows.append(cells)
+            out.append(("table", rows))
+        elif all(l.lstrip().startswith("- ") for l in lines):
             out.append(("ul", [l.lstrip()[2:].strip() for l in lines]))
         else:
             out.append(("p", " ".join(l.strip() for l in lines)))
@@ -122,10 +130,30 @@ def segments(intro: str, body: str):
             for s in SENT_SPLIT.split(val):
                 if s.strip():
                     segs.append({"k": "p", "b": bi, "md": s.strip()})
+        elif kind == "table":
+            head, rows = val[0], val[1:]
+            segs.append({"k": "th", "b": bi, "cells": head})
+            for r in rows:
+                segs.append({"k": "tr", "b": bi, "cells": r, "head": head})
         else:
             for item in val:
                 segs.append({"k": "li", "b": bi, "md": item})
     for s in segs:
+        if s["k"] in ("th", "tr"):
+            tag = "th" if s["k"] == "th" else "td"
+            s["html"] = "".join(f"<{tag}>{inline_html(c)}</{tag}>" for c in s["cells"])
+            if s["k"] == "th":
+                s["speech"] = ""  # o cabeçalho não é lido
+            else:
+                c = [strip_inline(x) for x in s["cells"]]
+                h = [strip_inline(x) for x in s["head"]]
+                if len(c) == 2:
+                    spoken = f"{end_sentence(c[0])[:-1]}: {end_sentence(c[1])}"
+                else:
+                    spoken = end_sentence(c[0]) + " " + " ".join(
+                        f"{h[i]}: {end_sentence(c[i])}" for i in range(1, len(c)))
+                s["speech"] = fix_speech(spoken)
+            continue
         plain = strip_inline(s["md"])
         s["speech"] = fix_speech(end_sentence(plain) if s["k"] in ("t", "h", "li") else plain)
         s["html"] = inline_html(s["md"])

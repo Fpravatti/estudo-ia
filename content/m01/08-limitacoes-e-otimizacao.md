@@ -4,6 +4,14 @@ resumo: Alucinação, data de corte, contexto longo, aritmética, vieses e promp
 ---
 Os LLMs têm limitações estruturais, que vêm da forma como são construídos. Numa prova de nível profissional, quase toda questão de arquitetura é, no fundo, sobre contornar uma dessas limitações com a técnica certa. Nesta aula, vamos fazer esse mapa: limitação, causa e técnica correspondente. E no final, as técnicas para tornar um modelo mais barato e rápido em produção.
 
+## A analogia: o botão e quem decide qual botão apertar
+
+O **function calling** é como um **botão**. O modelo não tem acesso ao sistema. Ele só pede, de forma estruturada: "aperte o botão consultar saldo da cota, com este número de cota". Quem aperta o botão é a **aplicação**.
+
+O **ReAct** é o modelo **decidindo, a cada volta, qual botão apertar em seguida**, olhando o resultado do anterior: ele pensa, age, observa e decide de novo. Isso é diferente de um **workflow fixo**, em que o desenvolvedor já definiu a sequência de botões. No ReAct, quem escolhe o próximo passo é o modelo. Essa diferença entre fluxo fixo e agente vai ser central no módulo 6.
+
+Veja um exemplo do seu dia a dia. Alguém pergunta: "qual é a PDD atual e como ela se compara ao mês anterior?". O agente consulta a PDD atual. Vendo o resultado, decide consultar o mês anterior. Depois pede para executar o cálculo da diferença, em vez de fazer a conta de cabeça. Interpreta a variação. E só então responde. A cada passo, o modelo solicita a ferramenta e a aplicação executa as operações autorizadas.
+
 ## Alucinação
 
 **O que é:** o modelo gera informação falsa com aparência de verdadeira, como uma lei inexistente ou um número inventado.
@@ -62,6 +70,21 @@ Depois de escolher o modelo, muitas vezes é preciso deixá-lo mais barato e rá
 
 Na prática, a quantização é a mais usada para servir LLMs, e a destilação é a forma de criar modelos menores especializados.
 
+## No banco: o mapa de problemas e soluções
+
+Esta tabela resume a aula, e vale para o assistente de consórcio e para qualquer projeto.
+
+| Problema | Solução |
+|---|---|
+| O modelo inventa informações | RAG, instrução de responder só com o contexto, validação e revisão |
+| Não conhece dados atuais, como a taxa do dia | API, busca ou RAG atualizado |
+| Erra cálculos | Calculadora ou execução de código, no estilo PAL |
+| Precisa consultar sistemas, como o saldo da cota | Function calling |
+| Precisa executar várias etapas decidindo no caminho | Agentes com ReAct |
+| Recebe instruções maliciosas | Guardrails e controle de permissões |
+| O modelo consome muita memória | Quantização |
+| Precisa de um modelo menor e mais barato | Destilação |
+
 ## Pegadinhas de prova
 
 Primeira: tratar fine-tuning como solução para alucinação ou para informação desatualizada. A resposta padrão é RAG com instrução de responder só com base no contexto.
@@ -79,6 +102,12 @@ A taxa desatualizada é um problema de informação atual, então o modelo preci
 ## Resumo em um minuto
 
 Alucinação se combate com RAG, instruções de responder só com o contexto e citações. Data de corte e conhecimento privado, com RAG e ferramentas. Contexto longo sofre com custo e com o efeito perdido no meio. Aritmética se resolve com PAL, em que o modelo escreve código e o interpretador executa. ReAct alterna pensamento, ação e observação, e é a base dos agentes, com function calling. Prompt injection pode ser direto ou indireto, e exige defesa em profundidade. Para produção, destilação cria um aluno menor, quantização reduz precisão, e poda remove pesos pouco úteis.
+
+## Para memorizar
+
+- O modelo solicita a ferramenta. A aplicação executa.
+- Function calling é o botão. ReAct é o modelo decidindo, a cada volta, qual botão apertar.
+- Para cada limitação existe uma técnica. Saber o par problema e solução é o que a prova cobra.
 
 ## Termos-chave desta aula
 

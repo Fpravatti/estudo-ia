@@ -4,3 +4,6 @@ Conteudo/
 __pycache__/
 *.part
 docs/_amostras/
+
+# fotos pessoais (não publicar)
+Imagens/

@@ -2,7 +2,7 @@
 titulo: Panorama da IA generativa e modelos fundacionais
 resumo: Onde a IA generativa se encaixa, tipos de modelos generativos, modelos fundacionais e quando usar IA generativa ou machine learning tradicional.
 ---
-Bem-vindo ao módulo 1, agora no nível da prova. A partir daqui, cada aula segue a mesma estrutura: qual problema o assunto resolve, como funciona por dentro, quando usar e quando não usar, as pegadinhas que costumam cair, e um cenário resolvido em voz alta, como se fosse uma questão. Se algum trecho não ficar claro, use o botão de dúvida do player. Ele guarda o ponto exato do áudio, e o curso vai sendo ajustado a partir das suas dúvidas.
+Bem-vindo ao módulo 1, no nível da prova. Cada aula segue a mesma lógica, guiada por três perguntas: qual problema estamos resolvendo, qual tecnologia resolve, e como aplicamos isso numa empresa. Primeiro vem uma analogia do dia a dia, depois o termo técnico e como funciona por dentro. Em seguida, o caso do banco que acompanha o curso todo, o assistente de consórcio. E no fim, as pegadinhas de prova, um cenário resolvido em voz alta e o bloco "para memorizar". Se algum trecho não ficar claro, use o botão de dúvida do player. Ele guarda o ponto exato do áudio, e o curso vai sendo ajustado a partir das suas dúvidas.
 
 Nesta primeira aula, vamos montar o mapa técnico: onde a IA generativa se encaixa, que tipos de modelos generativos existem, o que é um modelo fundacional, e a decisão mais básica que um engenheiro de IA toma: usar IA generativa ou machine learning tradicional.
 
@@ -11,6 +11,14 @@ Nesta primeira aula, vamos montar o mapa técnico: onde a IA generativa se encai
 Inteligência artificial é o campo inteiro. Dentro dela, o **machine learning** aprende padrões a partir de dados em vez de regras escritas à mão. Dentro do machine learning, o **deep learning** usa redes neurais com muitas camadas. E a **IA generativa** é o conjunto de modelos, quase todos de deep learning, que **geram conteúdo novo**: texto, imagem, áudio, vídeo e código.
 
 A diferença prática é o tipo de saída. Um modelo **discriminativo**, que é o machine learning tradicional, aprende a separar categorias ou prever um número: fraude ou não fraude, probabilidade de cancelamento, valor de um imóvel. Um modelo **generativo** aprende a distribuição dos dados e produz exemplos novos parecidos com eles.
+
+## A analogia: o separador de cartas e o redator
+
+Pense numa agência dos Correios. O **machine learning tradicional** é o funcionário que **separa as cartas** nas caixas certas: esta vai para São Paulo, esta para o Rio. Ele classifica, ele não escreve nada. A **IA generativa** é o **redator** que recebe um pedido e **escreve a carta** do zero.
+
+E o **modelo fundacional** é como contratar um profissional recém-formado, muito culto e generalista. Você não precisa formar essa pessoa desde a alfabetização. Você só a adapta à sua área: com boas instruções, com acesso aos manuais da empresa, ou com um treinamento curto. Formar alguém do zero seria o pré-treinamento, caríssimo.
+
+Já a diferença entre **proprietário** e **pesos abertos** é como **alugar um carro com motorista ou comprar o próprio carro**. Alugado, via API, é prático e o carro costuma ser de ponta, mas você depende da locadora e seus dados viajam no carro dela. Comprado, você controla tudo e os dados não saem de casa, mas a manutenção é sua.
 
 ## Os tipos de modelos generativos
 
@@ -56,6 +64,18 @@ Use **IA generativa** quando a entrada ou a saída é **não estruturada**: text
 
 Há também a zona intermediária. Classificar reclamações em texto, por exemplo, pode ser feito com um LLM e um bom prompt, sem nenhum dado rotulado, ou com um modelo tradicional treinado com milhares de exemplos rotulados. O LLM permite começar em dias. O modelo tradicional pode sair mais barato por previsão quando o volume é enorme. Uma estratégia comum é começar com o LLM, coletar dados, e depois avaliar se vale treinar um modelo menor e especializado.
 
+## No banco: o caso do consórcio
+
+Vamos usar um caso que vai voltar em todas as aulas: **o assistente de consórcio do banco**. Clientes e gerentes perguntam sobre cotas, lances, contemplação e taxa de administração. As regras estão em regulamentos em PDF.
+
+Veja como as três perguntas organizam a decisão.
+
+| Problema | Tecnologia | No banco |
+|---|---|---|
+| Prever quais cotistas vão atrasar a parcela | Machine learning tradicional | Modelo treinado com o histórico de pagamentos, em tabela |
+| Responder dúvidas sobre lance e contemplação | LLM com RAG | Assistente que consulta o regulamento antes de responder |
+| Dados de clientes não podem sair do banco | Modelo de pesos abertos ou serviço isolado | Modelo hospedado no ambiente do banco |
+
 ## Pegadinhas de prova
 
 Primeira pegadinha: a alternativa que usa um LLM para um problema tabular clássico. Se a questão fala em prever fraude a partir de transações estruturadas e exige explicabilidade, a resposta raramente é um LLM.
@@ -75,6 +95,12 @@ Resposta: machine learning tradicional para o risco de atraso, e um LLM com RAG 
 ## Resumo em um minuto
 
 A IA generativa gera conteúdo novo, enquanto o machine learning tradicional, discriminativo, classifica ou prevê. As principais famílias generativas são os Transformers autorregressivos, para texto, a difusão, para imagem, além das GANs e dos VAEs. Um modelo fundacional é treinado com dados amplos e adaptado para muitas tarefas, e pode ser proprietário, acessado por API, ou de pesos abertos, executado na sua infraestrutura. Para dados estruturados com saída numérica ou de classe, prefira machine learning tradicional. Para dados não estruturados, IA generativa.
+
+## Para memorizar
+
+- Dado em tabela e saída em número ou classe: machine learning tradicional. Texto livre: IA generativa.
+- Modelo fundacional é o generalista que você adapta, e não forma do zero.
+- API é alugar o carro com motorista. Pesos abertos é comprar o carro e cuidar da manutenção.
 
 ## Termos-chave desta aula
 

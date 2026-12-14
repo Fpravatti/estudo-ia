@@ -8,6 +8,16 @@ Num modelo de classificação tradicional, avaliar é simples: comparar a previs
 
 Considere a frase de referência "o cliente pediu o cancelamento do cartão". O modelo gerou "o consumidor solicitou que o cartão fosse cancelado". Significado igual, quase nenhuma palavra em comum. E o contrário também acontece: "o cliente não pediu o cancelamento do cartão" tem quase todas as palavras iguais à referência, e o significado oposto. Toda métrica automática baseada em palavras sofre com isso.
 
+## A analogia: o gabarito, o vestibular e a prova prática
+
+O **ROUGE** é o professor que confere se o **resumo** do aluno **cobriu os pontos do gabarito**. Ele pergunta: o que devia estar aqui, está? Isso é revocação.
+
+O **BLEU** é o revisor que confere se o que o **tradutor** escreveu aparece na tradução de referência. Ele pergunta: o que você escreveu está certo? Isso é precisão.
+
+Os **benchmarks**, como MMLU e HELM, são como um **vestibular padronizado**: ótimos para comparar candidatos em geral, mas não dizem se a pessoa vai bem na sua vaga. Para isso existe o **golden dataset**, a **prova prática da sua vaga**: perguntas reais, com respostas validadas por especialistas.
+
+E o **LLM como juiz** é um **corretor automatizado**: rápido e incansável, mas com manias. Tende a dar nota maior para redações longas e para a primeira que leu.
+
 ## Unigramas, bigramas e n-gramas
 
 Antes das métricas, um vocabulário. Um **unigrama** é uma palavra isolada. Um **bigrama** é uma sequência de duas palavras. Um **n-grama** é uma sequência de n palavras. As métricas clássicas contam quantos n-gramas do texto gerado coincidem com os de um texto de referência escrito por uma pessoa.
@@ -54,6 +64,19 @@ Por isso se popularizou o **LLM como juiz**, em inglês **LLM-as-a-judge**: um m
 
 Na prática profissional, o núcleo da avaliação é um **conjunto de avaliação próprio**, às vezes chamado de **golden dataset**: perguntas reais, com respostas de referência validadas por especialistas, cobrindo os casos comuns, os difíceis e os que devem ser recusados. Toda mudança de prompt, de modelo ou de dados é testada contra esse conjunto, para detectar **regressões**. Isso é o equivalente aos testes automatizados no desenvolvimento de software.
 
+## No banco: o caso do consórcio
+
+O banco vai escolher o modelo do assistente de consórcio. Monta uma base com **cem perguntas reais** de clientes e gerentes, e **cem respostas validadas** pelos especialistas de consórcio. Testa três modelos, por exemplo GPT, Claude e Llama. Mede a fidelidade ao regulamento, com LLM como juiz calibrado por uma amostra de notas humanas. E escolhe o que tiver o melhor equilíbrio entre **qualidade, custo e velocidade**.
+
+| Conceito | Para que serve |
+|---|---|
+| ROUGE | Sobreposição de texto em resumos, olhando a revocação |
+| BLEU | Sobreposição de texto em traduções, olhando a precisão |
+| MMLU | Comparar conhecimento em 57 matérias |
+| HELM | Avaliar várias dimensões além da acurácia |
+| LLM como juiz | Usar outro LLM para avaliar respostas |
+| Golden dataset | Testes com respostas validadas, rodados a cada mudança |
+
 ## Pegadinhas de prova
 
 Primeira: usar BLEU para avaliar resumos, ou ROUGE para tradução. Lembre as associações.
@@ -71,6 +94,12 @@ Montar um conjunto de pareceres reais com resumos de referência escritos por es
 ## Resumo em um minuto
 
 Avaliar LLMs é difícil porque respostas diferentes podem estar certas. ROUGE avalia resumos e é orientado à revocação, com as variações 1, 2 e L. BLEU avalia tradução e é orientado à precisão. Ambas medem sobreposição de n-gramas, e não significado. Perplexidade acompanha o pré-treino. GLUE e SuperGLUE medem entendimento, MMLU cobre 57 matérias, BIG-bench mais de duzentas tarefas, e HELM é holístico. Cuidado com contaminação. LLM como juiz escala, mas tem vieses de tamanho e de posição. E o centro de tudo é um conjunto de avaliação próprio, usado para detectar regressões.
+
+## Para memorizar
+
+- O melhor modelo não é o líder dos benchmarks. É o que funciona melhor na sua aplicação.
+- ROUGE: resumo e revocação. BLEU: tradução e precisão.
+- Toda mudança de prompt, modelo ou documento passa de novo pelo golden dataset.
 
 ## Termos-chave desta aula
 

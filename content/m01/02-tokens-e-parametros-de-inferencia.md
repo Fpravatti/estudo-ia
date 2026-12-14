@@ -8,6 +8,14 @@ Nesta aula, vamos abrir o momento em que o modelo está gerando a resposta, que 
 
 O modelo não enxerga letras nem palavras. Ele enxerga números. Então precisamos de duas coisas: uma forma de transformar texto em números, que é a tokenização, e uma forma de transformar o que o modelo calcula de volta em texto, que é a decodificação. Cada uma tem consequências práticas de custo, limite e qualidade.
 
+## A analogia: peças de Lego
+
+Imagine que o modelo escreve montando **peças de Lego**. Cada peça é um **token**. A caixa com todas as peças disponíveis é o **vocabulário**. Palavras comuns já vêm como uma peça pronta. Palavras raras são montadas juntando duas ou três peças menores. Por isso qualquer palavra pode ser construída, mesmo uma que o modelo nunca viu.
+
+A **janela de contexto** é o **tamanho da mesa** onde o modelo monta. Tudo precisa caber na mesa ao mesmo tempo: as instruções, o histórico da conversa, os documentos e a própria resposta que ele está montando. O que não cabe na mesa, o modelo simplesmente não vê.
+
+E como ele escolhe a próxima peça? Imagine a frase "o céu está...". O modelo dá uma chance para cada opção: azul, setenta por cento; cinza, vinte por cento; verde, dez por cento. No modo **guloso**, ele pega sempre a favorita, azul. Com **amostragem**, ele sorteia, e às vezes sai cinza. A **temperatura** mexe nessas chances: baixa, a favorita fica ainda mais favorita; alta, as chances se espalham. O **top-k** diz "só sorteie entre os k primeiros do pódio". O **top-p** diz "pegue candidatos, do mais provável para o menos, até somar p por cento, e sorteie só entre eles".
+
 ## Tokenização
 
 O **tokenizador** quebra o texto em pedaços chamados **tokens** e associa cada pedaço a um número, o seu identificador no **vocabulário** do modelo. Os vocabulários modernos têm dezenas de milhares até algumas centenas de milhares de tokens.
@@ -52,6 +60,17 @@ Por isso, **respostas longas são caras e lentas**, e pedir respostas mais curta
 
 Internamente, os servidores usam o **KV cache**, um cache das chaves e valores do mecanismo de atenção dos tokens já processados, para não recalcular tudo a cada novo token. Ele acelera a geração, mas consome memória da GPU que cresce com o tamanho do contexto. Por isso contextos muito longos custam caro também para quem hospeda o modelo.
 
+## No banco: o caso do consórcio
+
+No assistente de consórcio, o mesmo modelo faz duas tarefas com configurações diferentes.
+
+| Tarefa | Configuração | Por quê |
+|---|---|---|
+| Extrair número da cota, valor do lance e data do contrato | Temperatura perto de zero | O mesmo contrato precisa dar sempre o mesmo resultado |
+| Sugerir textos de campanha para o consórcio | Temperatura mais alta | Variedade é bem-vinda |
+| Resposta cortada no meio do JSON | Aumentar o limite de tokens de saída | O max tokens estava pequeno demais |
+| Conta mensal alta | Resumir o histórico e pedir respostas curtas | Custo é cobrado por token, e a saída é mais cara |
+
 ## Pegadinhas de prova
 
 Primeira: achar que temperatura alta deixa o modelo mais inteligente ou mais preciso. Ela só aumenta a variedade.
@@ -69,6 +88,12 @@ Resposta cortada no meio aponta para o limite de tokens de saída. Custo alto ap
 ## Resumo em um minuto
 
 O tokenizador quebra o texto em subpalavras, com algoritmos como BPE, WordPiece e SentencePiece, e cada modelo tem o seu. Custo e limites são medidos em tokens, e português gasta mais tokens que inglês. A janela de contexto soma entrada e saída. O modelo produz logits, o softmax gera probabilidades, e a escolha pode ser gulosa ou por amostragem. Temperatura baixa concentra, alta espalha. Top-k fica com os k melhores, top-p com o núcleo que soma p. Respostas longas aumentam custo e latência, e o streaming melhora a experiência sem reduzir o tempo total.
+
+## Para memorizar
+
+- Tokens são as peças de Lego. A janela de contexto é a mesa, e a resposta também precisa caber nela.
+- Temperatura, top-k e top-p controlam a geração, e não o conhecimento do modelo.
+- Resposta cortada: max tokens. Resposta variando: temperatura. JSON quebrado: saída estruturada.
 
 ## Termos-chave desta aula
 

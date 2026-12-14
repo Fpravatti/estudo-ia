@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "Na analogia da biblioteca, o que é a key?",
+  "opcoes": [
+   "A pergunta que o token leva",
+   "A etiqueta na lombada, o que cada token oferece para ser encontrado",
+   "O conteúdo entregue",
+   "O número da página"
+  ],
+  "certa": 1,
+  "explicacao": "A query é a pergunta, a key é a etiqueta comparada com a pergunta, e o value é o conteúdo entregue."
+ },
+ {
+  "pergunta": "Por que as pontuações de atenção são divididas pela raiz quadrada da dimensão das keys?",
+  "opcoes": [
+   "Para estabilizar o softmax e o treino, evitando pontuações enormes",
+   "Para reduzir o vocabulário",
+   "Para aplicar a máscara causal",
+   "Para economizar memória da GPU"
+  ],
+  "certa": 0,
+  "explicacao": "Com vetores grandes, os produtos escalares ficam enormes e o softmax fica extremo. Dividir pela raiz da dimensão mantém os valores numa faixa saudável."
+ },
+ {
+  "pergunta": "O que a máscara causal faz num modelo decoder?",
+  "opcoes": [
+   "Esconde tokens do usuário",
+   "Remove palavras ofensivas",
+   "Impede que cada token olhe para os tokens posteriores",
+   "Junta as cabeças de atenção"
+  ],
+  "certa": 2,
+  "explicacao": "Na geração, o futuro ainda não existe. A máscara anula a atenção para tokens posteriores, tornando a atenção causal."
+ },
+ {
+  "pergunta": "Na atenção cruzada de um modelo encoder-decoder, de onde vêm as queries e as keys e values?",
+  "opcoes": [
+   "Tudo vem do encoder",
+   "Tudo vem do decoder",
+   "Queries do encoder, keys e values do decoder",
+   "Queries do decoder, keys e values do encoder"
+  ],
+  "certa": 3,
+  "explicacao": "O decoder, que está escrevendo, pergunta; o encoder, que leu o original, oferece as keys e values. É o tradutor consultando o texto original."
+ }
+]

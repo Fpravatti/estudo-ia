@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "Na analogia da linha de montagem, o que representa a atenção dentro de cada bloco Transformer?",
+  "opcoes": [
+   "O balcão de saída que escolhe o próximo token",
+   "A reunião em que os tokens trocam informação entre si",
+   "A tabela de embeddings",
+   "O tokenizador"
+  ],
+  "certa": 1,
+  "explicacao": "A atenção é a reunião: cada token busca informação nos outros. A feed-forward é o trabalho de cada token na sua mesa, e a cabeça de linguagem é o balcão de saída."
+ },
+ {
+  "pergunta": "Para que serve a informação de posição, como o RoPE?",
+  "opcoes": [
+   "Para que o modelo saiba a ordem dos tokens, já que a atenção sozinha não a enxerga",
+   "Para reduzir o número de parâmetros",
+   "Para traduzir o texto",
+   "Para escolher a temperatura"
+  ],
+  "certa": 0,
+  "explicacao": "Sem posição, a atenção trataria a frase como um saco de palavras. O RoPE é a forma moderna mais comum de codificar posição."
+ },
+ {
+  "pergunta": "Como o custo da atenção padrão cresce com o tamanho do contexto?",
+  "opcoes": [
+   "Não cresce",
+   "Em linha reta",
+   "Com o quadrado do tamanho do contexto",
+   "Diminui com contextos maiores"
+  ],
+  "certa": 2,
+  "explicacao": "Cada token compara com todos os outros, então dobrar o contexto quadruplica as comparações. Por isso contexto longo é caro."
+ },
+ {
+  "pergunta": "O que faz a cabeça de linguagem no fim do modelo?",
+  "opcoes": [
+   "Divide o texto em tokens",
+   "Guarda o KV cache",
+   "Adiciona a posição dos tokens",
+   "Transforma o vetor final em um logit para cada token do vocabulário"
+  ],
+  "certa": 3,
+  "explicacao": "A cabeça de linguagem produz uma nota por token possível; o softmax transforma em probabilidades e os parâmetros de inferência escolhem o próximo token."
+ }
+]

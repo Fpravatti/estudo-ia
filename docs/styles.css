@@ -255,3 +255,13 @@ h2 { font-size: 1.1rem; margin: 0 0 0.6em; }
 .lyrics .seg { opacity: 0.6; }
 .lyrics .seg.now { opacity: 1; font-weight: 600; }
 .player-title { font-size: 1.2rem; margin-bottom: 10px; }
+
+/* tabelas nas aulas */
+.tbl-wrap { overflow-x: auto; margin: 0.6em 0 1em; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.45; }
+.tbl th, .tbl td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.tbl th { color: var(--muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.tbl tr.seg { border-radius: 0; }
+.tbl tr.seg.now td { background: var(--accent-soft); }
+.lyrics .tbl tr.seg { opacity: 0.6; }
+.lyrics .tbl tr.seg.now { opacity: 1; }

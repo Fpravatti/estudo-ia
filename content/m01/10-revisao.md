@@ -1,44 +1,89 @@
 ---
 tipo: revisao
-titulo: Os pontos-chave do módulo 1
-resumo: Revisão rápida de tudo o que mais cai do módulo, para ouvir de novo nos dias seguintes.
+titulo: O módulo 1 em três perguntas
+resumo: Revisão do módulo organizada por problema, tecnologia e aplicação no banco, com o que dominar, entender e só reconhecer.
 ---
-Esta é a pílula de revisão do módulo 1. Ouça mais de uma vez nos próximos dias. Se algum ponto parecer nebuloso, volte à aula correspondente.
+Esta é a pílula de revisão do módulo 1. A ideia não é decorar quarenta siglas. É conseguir olhar para um problema e pensar: entendi o problema, sei qual tecnologia usar, por que ela é adequada, e quais são as limitações dela. Para isso, vamos passar pelo módulo sempre com as mesmas três perguntas: qual é o problema, qual tecnologia resolve, e como aplicamos no banco.
 
-## Panorama
+## Um: o que é um LLM
 
-IA generativa gera conteúdo novo. Machine learning tradicional, discriminativo, classifica ou prevê. Para dados estruturados com saída de classe ou número, como fraude e risco de crédito, prefira machine learning tradicional. Para texto, documentos e imagens, IA generativa. Texto usa Transformers autorregressivos, e imagem usa difusão. Modelo fundacional é treinado com dados amplos e adaptado para muitas tarefas, e pode ser proprietário, via API, ou de pesos abertos, com atenção à licença.
+O problema: precisamos de um sistema que entenda e escreva linguagem. A tecnologia: o LLM, que é um previsor de próximos tokens extremamente sofisticado. Ele aprende padrões no treinamento e usa esse aprendizado para responder, escrever código e resumir documentos. No banco: o mesmo modelo resume um contrato de consórcio e escreve a resposta para um cliente.
 
-## Tokens e inferência
+Para memorizar: parâmetros são o conhecimento aprendido. Contexto é a memória temporária da conversa. Tokens são os pedaços de texto. Inferência é usar o modelo já treinado.
 
-Tokenizadores quebram o texto em subpalavras, com BPE, WordPiece ou SentencePiece. Custo e limite são medidos em tokens, e a saída costuma custar mais. A janela de contexto soma entrada e saída. Resposta cortada aponta para o max tokens ou para estouro de contexto. Temperatura baixa concentra e deixa previsível. Temperatura zero é quase gulosa. Top-k usa os k melhores. Top-p usa o núcleo que soma p. Respostas longas aumentam custo e latência. Streaming melhora a experiência, não o tempo total.
+## Dois: tokens e geração
 
-## Arquiteturas
+Os tokens são peças de Lego, e a janela de contexto é a mesa onde tudo precisa caber, inclusive a resposta. Para escolher a próxima peça, o modelo dá notas, os logits, que o softmax transforma em probabilidades. O modo guloso pega sempre a favorita. A temperatura espalha ou concentra as chances. O top-k fica com os k melhores. O top-p fica com os candidatos até somar p.
 
-Encoder-only, como o BERT: atenção bidirecional, tokens mascarados, classificação e embeddings. Decoder-only, como GPT e Llama: atenção causal, próximo token, geração. Encoder-decoder, como T5 e BART: tradução e sumarização. Embeddings colocam textos parecidos perto uns dos outros, e sustentam a busca semântica.
+No banco: extrair dados de um contrato pede temperatura perto de zero. Resposta cortada no meio pede um limite maior de tokens de saída.
 
-## Pré-treinamento
+Para memorizar: esses parâmetros controlam a geração, e não o conhecimento do modelo.
 
-Autossupervisionado, com curadoria pesada. FP32 usa 4 bytes por parâmetro, e treinar exige cerca de seis vezes a memória dos pesos. BF16 usa 2 bytes e é estável. INT8 usa 1 byte. Quantizar reduz memória. Chinchilla: cerca de 20 tokens por parâmetro, e modelo maior não é automaticamente melhor. Pré-treinar do zero quase nunca vale a pena.
+## Três: as três arquiteturas
 
-## Fine-tuning
+Lembre dos três profissionais. O analista, encoder-only, como o BERT, lê tudo e classifica. O redator, decoder-only, como GPT e Llama, escreve palavra por palavra. O tradutor, encoder-decoder, como o T5, lê e transforma. No banco: classificar dez mil mensagens sobre consórcio, o analista. Responder cada cliente, o redator.
 
-Aprendizado em contexto não muda parâmetros, e fine-tuning muda. Para tarefa única, de 500 a 1000 bons exemplos já ajudam. Esquecimento catastrófico se evita com multitarefa, como no FLAN, ou com PEFT. LoRA treina matrizes de baixo posto, menos de um por cento dos parâmetros, e pode ser mesclado sem latência. QLoRA usa o modelo base em 4 bits. Soft prompts treinam vetores virtuais. Fine-tuning muda comportamento. RAG traz conhecimento.
+Para memorizar: BERT entende, GPT escreve, T5 lê e transforma.
 
-## Alinhamento
+## Quatro: embeddings e RAG
 
-RLHF: modelo SFT, modelo de recompensa treinado com comparações humanas, e reforço com PPO. Reward hacking se contém com penalidade KL contra um modelo de referência. DPO dispensa o modelo de recompensa. IA constitucional usa princípios escritos e feedback de IA. Modelos de raciocínio usam reforço com recompensas verificáveis, como no GRPO.
+O problema: o modelo não conhece os documentos internos do banco. A tecnologia: RAG, apoiado em embeddings. O embedding é o endereço do texto no mapa de significados. Preparamos os regulamentos de consórcio uma vez: extrair o texto, dividir em pedaços, transformar em embeddings e guardar no banco vetorial. Na pergunta: a pergunta vira embedding, o banco vetorial acha os trechos mais parecidos, e o LLM responde com eles.
 
-## Avaliação
+Para memorizar: o embedding representa o significado, o banco vetorial busca os trechos, e o LLM escreve a resposta.
 
-ROUGE, para resumo, orientado à revocação. BLEU, para tradução, orientado à precisão. Ambos medem sobreposição de n-gramas. MMLU tem 57 matérias. HELM é holístico. Cuidado com contaminação. LLM como juiz tem vieses de tamanho e de posição. O centro é um conjunto de avaliação próprio, para detectar regressões.
+## Cinco: como o modelo aprende
 
-## Limitações
+Lembre do aluno que respondeu que dois vezes dois é cinco. A perda mede o erro. A retropropagação descobre o que causou o erro. O gradiente aponta a direção e a intensidade da correção. E o Adam aplica a correção, no ritmo certo para cada parâmetro. O objetivo não é decorar a resposta, é aprender o padrão.
 
-Alucinação e data de corte: RAG e ferramentas. Contexto longo: efeito perdido no meio. Aritmética: PAL, com o modelo escrevendo código e o interpretador executando. ReAct: pensamento, ação, observação. O modelo pede a ferramenta, e a aplicação executa. Prompt injection pode ser direto ou indireto. Para produção: destilação, quantização e poda.
+## Seis: memória de GPU e quantização
 
-## Ciclo de vida
+Bytes por parâmetro: FP32, quatro. BF16 e FP16, dois. INT8, um. Quatro bits, meio. Um modelo de 70 bilhões ocupa cerca de 280, 140, 70 e 35 gigabytes, só nos pesos. A quantização é a foto com menos resolução: ocupa menos, mas pode perder qualidade.
 
-Escopo, escolha do modelo, adaptação com avaliação contínua, integração e monitoramento. A escada: prompt, RAG, fine-tuning, pré-treino. A palavra "melhor" inclui custo e latência. Roteamento entre modelos reduz custo. IA responsável atravessa todas as fases.
+## Sete: fine-tuning, LoRA e RAG
 
-Agora, faça o quiz do módulo 1. As questões seguem o estilo de cenário que você vai encontrar na prova.
+Lembre do carro. Fine-tuning é mexer no motor. LoRA é o kit de personalização, com o motor congelado. RAG é o GPS com mapas atualizados. No banco: regras de lance que mudam, RAG. Formato padronizado e tom da marca, primeiro o prompt, e se não bastar, fine-tuning com LoRA.
+
+Para memorizar: RAG fornece conhecimento externo, fine-tuning adapta os parâmetros, e LoRA faz isso treinando poucos parâmetros.
+
+## Oito: alinhamento
+
+O pré-treinamento ensina a prever texto. O alinhamento ensina a responder bem às pessoas. RLHF e DPO usam o mesmo tipo de dado, pares de respostas comparadas por pessoas. O RLHF cria um modelo de recompensa e usa aprendizado por reforço, com o PPO. O DPO aprende direto dos pares. A IA constitucional usa princípios escritos. Reward hacking é enganar o avaliador, e a penalidade KL impede mudanças excessivas. No banco: você vai usar modelos já alinhados, mas nunca confiar só nisso para a segurança.
+
+## Nove: avaliação
+
+Duas respostas diferentes podem estar certas, e por isso avaliar é difícil. ROUGE avalia resumos, olhando revocação. BLEU avalia traduções, olhando precisão. MMLU compara conhecimento em várias matérias. HELM avalia várias dimensões. LLM como juiz usa outro modelo para avaliar. E o golden dataset é o conjunto de testes com respostas validadas. No banco: cem perguntas reais de consórcio, respostas validadas, três modelos testados, e a escolha por qualidade, custo e velocidade.
+
+Para memorizar: o melhor modelo não é o líder dos benchmarks, é o que funciona melhor na sua aplicação.
+
+## Dez: limitações e soluções
+
+| Problema | Solução |
+|---|---|
+| Inventa informações | RAG, validação e revisão |
+| Não conhece dados atuais | API, busca ou RAG atualizado |
+| Erra cálculos | Calculadora ou execução de código |
+| Precisa consultar sistemas | Function calling |
+| Precisa de várias etapas, decidindo no caminho | Agentes com ReAct |
+| Recebe instruções maliciosas | Guardrails e controle de permissões |
+| Consome muita memória | Quantização |
+| Precisa de um modelo menor | Destilação |
+
+Para memorizar: o modelo solicita a ferramenta, e a aplicação executa.
+
+## Onze: ciclo de vida
+
+O chatbot de consórcio passa por quatro etapas. Entender o problema: quem usa, quais perguntas, qual precisão. Escolher a tecnologia: qual modelo, se precisa de RAG, se precisa de fine-tuning. Desenvolver e testar: prompts, documentos, testes e validação com especialistas. Colocar em produção: monitorar, controlar custos, garantir segurança e melhorar sempre.
+
+Para memorizar: engenharia de IA é escolher e combinar tecnologias para resolver um problema real, e não usar o maior modelo disponível.
+
+## Onde colocar sua energia
+
+Esta é uma sugestão de prioridade, e não uma informação sobre a prova, que ninguém conhece em detalhe.
+
+**Dominar**, conseguindo explicar com um exemplo: LLM, tokens e parâmetros; as três arquiteturas; embeddings e RAG; fine-tuning e LoRA; inferência e quantização; function calling e agentes; alucinação e segurança; escolha e avaliação de modelos; ciclo de vida.
+
+**Entender**, sabendo para que serve: logits e softmax; temperatura, top-k e top-p; perda, gradiente e Adam; RLHF e DPO; golden dataset; LLM como juiz; roteamento de modelos; destilação. Inclua aqui também ROUGE e BLEU, porque a associação resumo e tradução é uma pegadinha clássica em provas de nuvem.
+
+**Reconhecer o nome**, em uma frase cada. GLUE, SuperGLUE, MMLU e HELM são benchmarks para comparar modelos. PPO é o algoritmo de reforço do RLHF, e GRPO é o usado em modelos de raciocínio. Penalidade KL segura o modelo perto do original. Perplexidade mede a surpresa do modelo com um texto. Chinchilla diz que dados importam tanto quanto tamanho. Soft prompts são prompts aprendidos em forma de vetores. E poda é remover pesos pouco úteis.
+
+Muito bem. Agora, refaça o quiz do módulo 1 e veja como você se sai pensando em problema, tecnologia e aplicação.

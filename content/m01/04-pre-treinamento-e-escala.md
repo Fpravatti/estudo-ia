@@ -8,6 +8,20 @@ Nesta aula, vamos entender o pré-treinamento do ponto de vista de quem precisa 
 
 Um modelo começa com bilhões de parâmetros com valores aleatórios. Para chegar a um modelo útil, ele precisa ver trilhões de tokens. Isso esbarra em três limites: dados, computação e memória. Entender esses limites explica muitas escolhas de arquitetura e de produto que caem em prova.
 
+## A analogia: o aluno que respondeu que dois vezes dois é cinco
+
+Imagine um aluno aprendendo multiplicação. Ele responde que dois vezes dois é cinco. O que acontece a partir daí é exatamente o treino de um modelo.
+
+Primeiro, alguém mede o tamanho do erro. Essa é a **função de perda**. Num LLM, ela mede quanta probabilidade o modelo deu ao token certo: se deu pouca, a perda é alta.
+
+Depois, descobrimos quais "hábitos" do aluno causaram o erro. Essa é a **retropropagação**. O resultado é o **gradiente**, que diz a direção e a intensidade da correção de cada hábito.
+
+Por fim, o professor aplica a correção. Esse professor é o **otimizador**, e o mais usado se chama **Adam**. Um bom professor não corrige todo mundo no mesmo ritmo: onde o aluno erra sempre do mesmo jeito, corrige com firmeza; onde oscila, corrige com cuidado. É isso que o Adam faz com cada parâmetro, e é por isso que ele precisa de anotações extras sobre cada um.
+
+O objetivo nunca é decorar que dois vezes dois é quatro. É aprender o padrão que resolve outras multiplicações.
+
+E a **quantização** é como **reduzir a resolução de uma foto**. Ela ocupa bem menos espaço e continua reconhecível, mas perde um pouco de detalhe.
+
 ## Como funciona o pré-treinamento
 
 O modelo recebe trechos de texto e faz a tarefa do seu objetivo de treino, que para os LLMs decoder-only é prever o próximo token. Cada passo do treino tem três peças, e vale conhecer o nome de cada uma.
@@ -60,6 +74,19 @@ Quase nunca. Pré-treinar do zero só se justifica quando o domínio tem uma **l
 
 Para a imensa maioria dos casos, incluindo bancos, a sequência recomendada é: usar um modelo fundacional pronto com bons prompts, depois RAG para trazer conhecimento próprio, depois fine-tuning para ajustar comportamento. Existe ainda um meio-termo, o **pré-treinamento continuado**, em que se continua o pré-treino de um modelo existente com textos do domínio, mais barato que começar do zero.
 
+## No banco: o caso do consórcio
+
+O banco quer rodar um modelo aberto de 70 bilhões de parâmetros no próprio datacenter, para o assistente de consórcio, porque os dados dos cotistas não podem sair. Quanto de memória só para os pesos?
+
+| Precisão | Bytes por parâmetro | Modelo de 70 bilhões |
+|---|---|---|
+| FP32 | 4 | cerca de 280 gigabytes |
+| BF16 | 2 | cerca de 140 gigabytes |
+| INT8 | 1 | cerca de 70 gigabytes |
+| 4 bits | meio byte | cerca de 35 gigabytes |
+
+Se a GPU disponível tem 80 gigabytes, a versão em BF16 não cabe. Em INT8, cabe, com folga para o KV cache. A decisão é quantizar, e depois avaliar se a qualidade das respostas continua aceitável no conjunto de testes do consórcio. Lembre que esses valores são só os pesos; treinar exigiria muito mais.
+
 ## Pegadinhas de prova
 
 Primeira: a alternativa que propõe pré-treinar um modelo do zero porque a empresa "tem documentos internos". Documentos internos são caso de RAG, não de pré-treinamento.
@@ -77,6 +104,12 @@ A resposta é quantizar. Em INT8, os pesos caem para cerca de 13 gigabytes, e em
 ## Resumo em um minuto
 
 O pré-treinamento é autossupervisionado, depende de curadoria pesada de dados e usa retropropagação com otimizadores como o Adam. Em FP32, cada parâmetro ocupa 4 bytes, e treinar exige cerca de seis vezes a memória dos pesos. BF16 e FP16 usam 2 bytes, com o BF16 mais estável. INT8 usa 1 byte, e 4 bits, meio byte. Quantizar reduz memória e custo de inferência. As leis de escala mostram que desempenho depende de parâmetros, dados e computação, e o Chinchilla indicou cerca de 20 tokens por parâmetro. Pré-treinar do zero raramente se justifica.
+
+## Para memorizar
+
+- Perda mede o erro. Retropropagação descobre a causa. Gradiente aponta a correção. Adam aplica a correção no ritmo certo.
+- Bytes por parâmetro: 4, 2, 1 e meio. Multiplique pelo número de parâmetros.
+- Quantização reduz memória, mas pode reduzir a qualidade das respostas.
 
 ## Termos-chave desta aula
 

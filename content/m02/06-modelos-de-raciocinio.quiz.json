@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "O que é test-time compute?",
+  "opcoes": [
+   "O tempo de treino do modelo",
+   "Gastar mais computação na hora de responder para melhorar a qualidade",
+   "O teste automatizado de uma aplicação",
+   "A medida de latência da rede"
+  ],
+  "certa": 1,
+  "explicacao": "Modelos de raciocínio pensam mais na inferência, gerando uma cadeia de pensamento antes da resposta final."
+ },
+ {
+  "pergunta": "Qual recomendação vale para prompts de modelos de raciocínio?",
+  "opcoes": [
+   "Ser simples e direto, sem pedir para pensar passo a passo",
+   "Pedir sempre para pensar passo a passo",
+   "Mandar o máximo de contexto possível",
+   "Usar temperatura alta"
+  ],
+  "certa": 0,
+  "explicacao": "Eles já raciocinam internamente. Prompts simples, com objetivo, restrições, delimitadores e contexto essencial funcionam melhor."
+ },
+ {
+  "pergunta": "O que são recompensas verificáveis no treino de modelos de raciocínio?",
+  "opcoes": [
+   "Notas dadas por avaliadores humanos",
+   "Pagamentos aos anotadores",
+   "Recompensas calculadas por regra, como a resposta estar certa ou o código passar nos testes",
+   "Avaliações de clientes"
+  ],
+  "certa": 2,
+  "explicacao": "Foram usadas, por exemplo, no DeepSeek R1, com o algoritmo GRPO. Não precisam de humanos avaliando cada resposta."
+ },
+ {
+  "pergunta": "Por que um modelo de raciocínio pode deixar uma tarefa simples muito mais cara?",
+  "opcoes": [
+   "Porque usa modelos de difusão",
+   "Porque não aceita saída estruturada",
+   "Porque exige fine-tuning",
+   "Porque gera muitos tokens de raciocínio, cobrados como saída"
+  ],
+  "certa": 3,
+  "explicacao": "Os tokens de raciocínio custam como saída e ocupam contexto, mesmo sem aparecer. Em tarefas simples, isso é desperdício."
+ }
+]

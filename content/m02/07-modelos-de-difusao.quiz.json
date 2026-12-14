@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "O que a rede neural de um modelo de difusão aprende durante o treino?",
+  "opcoes": [
+   "A adicionar ruído às imagens",
+   "A prever o ruído presente numa imagem, para depois removê-lo",
+   "A classificar imagens",
+   "A traduzir legendas"
+  ],
+  "certa": 1,
+  "explicacao": "O processo de adicionar ruído é fixo. A rede aprende a prever o ruído, e na geração remove um pouco a cada passo."
+ },
+ {
+  "pergunta": "O que controla a escala de guidance?",
+  "opcoes": [
+   "O quanto a imagem segue o texto do pedido",
+   "O tamanho da imagem",
+   "O número de cores",
+   "O idioma do prompt"
+  ],
+  "certa": 0,
+  "explicacao": "Guidance alto segue o pedido mais à risca, com menos variedade; baixo dá mais liberdade e pode fugir do pedido."
+ },
+ {
+  "pergunta": "Por que a difusão latente, como no Stable Diffusion, é mais eficiente?",
+  "opcoes": [
+   "Porque usa menos passos obrigatoriamente",
+   "Porque dispensa o texto",
+   "Porque faz a difusão num espaço comprimido por um VAE, e não pixel por pixel",
+   "Porque usa GANs"
+  ],
+  "certa": 2,
+  "explicacao": "O VAE comprime a imagem num espaço latente menor; toda a difusão acontece ali, e no fim a imagem é descomprimida."
+ },
+ {
+  "pergunta": "Como o texto do pedido influencia a geração da imagem?",
+  "opcoes": [
+   "Pelo número da semente",
+   "Pelo tamanho do arquivo",
+   "Pelo prompt negativo apenas",
+   "Por embeddings do texto, como os do CLIP, consultados por atenção cruzada"
+  ],
+  "certa": 3,
+  "explicacao": "O texto vira embeddings, e a rede que remove o ruído os consulta por atenção cruzada, como o tradutor consultando o original."
+ }
+]

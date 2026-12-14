@@ -1,0 +1,183 @@
+[
+ {
+  "pergunta": "Uma equipe passou a enviar regulamentos inteiros no prompt, aumentando o contexto de cinco mil para quarenta mil tokens. O tempo até o primeiro token piorou muito e a GPU passou a ficar sem memória com poucos usuários. Qual é a melhor correção?",
+  "opcoes": [
+   "Aumentar a temperatura",
+   "Voltar a enviar só os trechos relevantes, recuperados com RAG",
+   "Trocar por um modelo com mais parâmetros",
+   "Desligar o streaming"
+  ],
+  "certa": 1,
+  "explicacao": "O processamento da entrada e a atenção crescem com o contexto, e o KV cache de cada usuário ficou muito maior. Enviar só o relevante ataca a causa."
+ },
+ {
+  "pergunta": "Num mecanismo de atenção, qual afirmação descreve corretamente o papel de query, key e value?",
+  "opcoes": [
+   "A query é comparada com as keys para gerar pesos, e o resultado é uma soma ponderada dos values",
+   "A key é comparada com os values, e a query é descartada",
+   "O value define a posição do token",
+   "Query, key e value são o mesmo vetor, sem matrizes aprendidas"
+  ],
+  "certa": 0,
+  "explicacao": "A pontuação é query com key, escalada e passada pelo softmax; os pesos combinam os values. As três vêm de matrizes aprendidas."
+ },
+ {
+  "pergunta": "Um banco precisa de mais qualidade sem aumentar a latência por token e tem bastante memória de GPU sobrando. Qual escolha atende melhor?",
+  "opcoes": [
+   "Um modelo denso muito maior",
+   "Um modelo de difusão",
+   "Um modelo Mixture of Experts, com muitos parâmetros totais e poucos ativos por token",
+   "Um modelo encoder-only"
+  ],
+  "certa": 2,
+  "explicacao": "O MoE aumenta a capacidade total mantendo a computação por token parecida. A memória sobrando permite carregar todos os especialistas."
+ },
+ {
+  "pergunta": "Sobre modelos Mixture of Experts, quais DUAS afirmações estão corretas?",
+  "opcoes": [
+   "Cada token é processado só pelos especialistas escolhidos pelo roteador",
+   "Todos os especialistas precisam estar carregados na memória",
+   "Todos os especialistas processam todos os tokens",
+   "MoE reduz a memória necessária para o tamanho dos parâmetros ativos",
+   "MoE elimina a necessidade de atenção"
+  ],
+  "certa": [
+   0,
+   1
+  ],
+  "explicacao": "O roteador escolhe poucos especialistas por token, o que economiza computação. Mas todos precisam estar na memória, porque qualquer token pode precisar de qualquer um."
+ },
+ {
+  "pergunta": "A busca do assistente acerta perguntas em linguagem natural, mas falha quando o gerente digita o código exato de um plano, como PLN-4521. Qual solução é a mais adequada?",
+  "opcoes": [
+   "Trocar o LLM por um maior",
+   "Aumentar a dimensão dos embeddings",
+   "Usar um modelo de raciocínio",
+   "Busca híbrida, combinando a busca semântica com uma busca por palavra-chave como BM25"
+  ],
+  "certa": 3,
+  "explicacao": "Códigos são termos exatos e raros, que a busca por palavra-chave acerta e a semântica pode errar. A busca híbrida combina o melhor das duas."
+ },
+ {
+  "pergunta": "Uma equipe trocou o modelo de embeddings do sistema de busca por um novo, mais preciso, mas manteve os vetores dos documentos já indexados. As buscas pioraram muito. Qual é a causa?",
+  "opcoes": [
+   "Os vetores dos documentos foram gerados pelo modelo antigo e não são comparáveis aos da pergunta, gerados pelo novo",
+   "O novo modelo tem temperatura alta",
+   "Faltou um reranker",
+   "O banco vetorial precisa de mais memória"
+  ],
+  "certa": 0,
+  "explicacao": "Cada modelo de embeddings cria o seu próprio espaço. Ao trocar o modelo, é obrigatório reindexar todos os documentos."
+ },
+ {
+  "pergunta": "O RAG traz trechos do assunto certo, mas o trecho que realmente responde fica em sétimo lugar, e só os três primeiros vão para o LLM. Qual é a melhoria mais direta?",
+  "opcoes": [
+   "Aumentar a temperatura do LLM",
+   "Adicionar um reranker do tipo cross-encoder para reordenar os candidatos",
+   "Trocar o banco vetorial por busca por palavra-chave apenas",
+   "Fazer fine-tuning do LLM com os regulamentos"
+  ],
+  "certa": 1,
+  "explicacao": "O cross-encoder lê cada candidato junto com a pergunta e reordena com precisão, colocando o trecho certo no topo. O custo é baixo porque ele só olha poucos candidatos."
+ },
+ {
+  "pergunta": "Por que a arquitetura clássica de busca usa bi-encoder na primeira etapa e cross-encoder na segunda? Escolha DUAS razões.",
+  "opcoes": [
+   "O bi-encoder permite pré-calcular os vetores dos documentos, tornando a busca rápida entre milhões",
+   "O cross-encoder lê pergunta e documento juntos e é mais preciso, mas lento para muitos documentos",
+   "O cross-encoder gera respostas em linguagem natural",
+   "O bi-encoder é mais preciso que o cross-encoder",
+   "O cross-encoder dispensa o banco vetorial"
+  ],
+  "certa": [
+   0,
+   1
+  ],
+  "explicacao": "Velocidade na recuperação com o bi-encoder, precisão na reordenação com o cross-encoder. Por isso as duas etapas se complementam."
+ },
+ {
+  "pergunta": "Qual era a principal limitação do word2vec em relação aos embeddings contextuais?",
+  "opcoes": [
+   "Não suportava vetores",
+   "Só funcionava com imagens",
+   "Atribuía um único vetor por palavra, sem distinguir sentidos diferentes conforme a frase",
+   "Exigia modelos de raciocínio"
+  ],
+  "certa": 2,
+  "explicacao": "No word2vec, a palavra banco tinha o mesmo vetor em qualquer frase. Embeddings contextuais, como os do BERT, dependem do contexto."
+ },
+ {
+  "pergunta": "Uma equipe trocou um classificador de mensagens por um modelo de raciocínio. O custo multiplicou e a latência subiu para vários segundos, sem ganho de acurácia. O que fazer?",
+  "opcoes": [
+   "Pedir para o modelo pensar passo a passo",
+   "Aumentar o contexto enviado",
+   "Manter o modelo de raciocínio e aumentar a temperatura",
+   "Voltar a um modelo comum ou pequeno para a classificação e reservar o modelo de raciocínio para tarefas de várias etapas"
+  ],
+  "certa": 3,
+  "explicacao": "Tarefas simples não se beneficiam de raciocínio, e os tokens de raciocínio são cobrados como saída. O roteamento por tipo de tarefa é a solução."
+ },
+ {
+  "pergunta": "Ao escrever prompts para um modelo de raciocínio, quais DUAS práticas são recomendadas?",
+  "opcoes": [
+   "Ser simples e direto, com objetivo, restrições e formato claros",
+   "Incluir sempre a instrução pense passo a passo",
+   "Usar delimitadores para separar instruções, dados e exemplos",
+   "Enviar o máximo de documentos possível no contexto",
+   "Usar temperatura alta para estimular o raciocínio"
+  ],
+  "certa": [
+   0,
+   2
+  ],
+  "explicacao": "Modelos de raciocínio já pensam internamente. Prompts simples, com delimitadores e só o contexto essencial, funcionam melhor."
+ },
+ {
+  "pergunta": "Como o DeepSeek R1 Zero desenvolveu comportamento de raciocínio?",
+  "opcoes": [
+   "Com aprendizado por reforço usando recompensas verificáveis, como a resposta correta, sem precisar de um modelo crítico separado no GRPO",
+   "Apenas com mais dados de pré-treinamento",
+   "Com um modelo de difusão",
+   "Com fine-tuning em textos jurídicos"
+  ],
+  "certa": 0,
+  "explicacao": "O R1 Zero foi treinado com reforço puro e recompensas por regra, usando o GRPO, e o comportamento de pensar mais emergiu. O R1 final combinou isso com ajuste supervisionado."
+ },
+ {
+  "pergunta": "As imagens de uma campanha estão bonitas, mas frequentemente ignoram partes do pedido, como o fundo azul. Qual ajuste ataca diretamente o problema?",
+  "opcoes": [
+   "Reduzir o número de passos de amostragem",
+   "Mudar a semente a cada geração",
+   "Aumentar a escala de guidance e deixar o pedido mais claro, inclusive com prompt negativo",
+   "Trocar a difusão latente por difusão em pixels"
+  ],
+  "certa": 2,
+  "explicacao": "A escala de guidance controla o quanto a geração segue o texto. Mais passos melhoram nitidez, mas não garantem obediência ao pedido."
+ },
+ {
+  "pergunta": "Sobre modelos de difusão, qual afirmação está correta?",
+  "opcoes": [
+   "A rede aprende o processo de adicionar ruído",
+   "A difusão latente trabalha diretamente nos pixels em alta resolução",
+   "O texto do pedido entra pelo número da semente",
+   "Na geração, parte-se de ruído puro e a rede remove um pouco de ruído a cada passo"
+  ],
+  "certa": 3,
+  "explicacao": "O processo de adicionar ruído é fixo; a rede aprende a prever o ruído. Na geração, o ruído é removido passo a passo, guiado pelos embeddings do texto."
+ },
+ {
+  "pergunta": "O banco quer usar um modelo de difusão para gerar imagens de campanha de consórcio. Quais DUAS medidas são cuidados de IA responsável adequados?",
+  "opcoes": [
+   "Revisão humana antes de publicar",
+   "Gerar rostos de pessoas reais conhecidas para chamar atenção",
+   "Evitar marcas e rostos de terceiros e respeitar direitos autorais",
+   "Publicar automaticamente sem revisão para ganhar tempo",
+   "Usar guidance máximo para evitar qualquer risco"
+  ],
+  "certa": [
+   0,
+   2
+  ],
+  "explicacao": "Revisão humana e respeito a direitos, marcas e pessoas reais são cuidados básicos. Guidance é um parâmetro de qualidade, não de responsabilidade."
+ }
+]

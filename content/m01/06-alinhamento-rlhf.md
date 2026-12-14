@@ -10,6 +10,20 @@ Um modelo depois do fine-tuning com instruções já segue pedidos. Mas ainda po
 
 O objetivo costuma ser resumido em três palavras em inglês: **helpful, honest e harmless**. Útil, honesto e inofensivo.
 
+## A analogia: formando um atendente
+
+Imagine a formação de um atendente da central de consórcio.
+
+O **pré-treinamento** é ele ler todos os manuais e conversas que existem: sabe muito, mas não sabe atender. O **fine-tuning com instruções** é o treinamento com roteiros: "quando o cliente perguntar isso, responda assim". E o **alinhamento** é a fase em que um **supervisor escuta as ligações** e diz qual de dois atendimentos foi melhor.
+
+O **modelo de recompensa** é um **supervisor-robô**, treinado para imitar as notas do supervisor humano, e que depois avalia milhões de atendimentos sozinho. O **PPO** é o método que vai ajustando o atendente para tirar notas melhores com esse supervisor-robô.
+
+O **reward hacking** é o atendente que descobre que elogiar o cliente aumenta a nota da pesquisa, mesmo sem resolver o problema. A **penalidade KL** é a regra que diz: "melhore, mas sem virar outra pessoa", mantendo o atendente perto do jeito original.
+
+Atenção a um detalhe que confunde muita gente. **RLHF e DPO usam o mesmo tipo de dado**: pares de respostas comparadas por pessoas, uma preferida e uma rejeitada. A diferença está no caminho. O RLHF clássico treina o supervisor-robô e depois usa aprendizado por reforço. O **DPO** pula o supervisor-robô: o atendente estuda **diretamente** os pares de atendimento bom e ruim.
+
+E a **IA constitucional** é dar ao atendente um **manual de conduta escrito**. Ele mesmo revisa as próprias respostas à luz do manual, e outra IA compara respostas seguindo esses princípios.
+
 ## RLHF em três etapas
 
 **RLHF** significa **aprendizado por reforço com feedback humano**. O processo clássico tem três etapas.
@@ -46,6 +60,10 @@ O aprendizado por reforço também é a base dos **modelos de raciocínio**, que
 
 O alinhamento reduz comportamentos indesejados, mas **não elimina**. Modelos alinhados ainda podem alucinar, e podem ser contornados por **jailbreaks**, prompts criados para driblar as proteções. Por isso, em produção, o alinhamento do modelo é só uma camada. As outras são **guardrails** de entrada e saída, filtros, monitoramento e revisão humana, o que se chama de **defesa em profundidade**, assunto do módulo 10.
 
+## No banco: o caso do consórcio
+
+Na prática, o banco quase nunca vai fazer RLHF. Os modelos que você usa já passaram por essas etapas. Mas entender o alinhamento explica comportamentos que você vai ver no assistente de consórcio: por que ele recusa pedidos perigosos, por que às vezes é educado demais e prolixo, e por que nunca dá para confiar só no alinhamento. Se um cliente tentar enganar o assistente para revelar dados de outra cota, quem protege é a camada de guardrails e de permissões da aplicação, não só o treinamento do modelo.
+
 ## Pegadinhas de prova
 
 Primeira: achar que no RLHF os humanos escrevem as respostas ideais. Na etapa do modelo de recompensa, eles **ordenam ou comparam** respostas geradas pelo modelo.
@@ -63,6 +81,12 @@ O modelo está explorando falhas do modelo de recompensa, ou seja, é reward hac
 ## Resumo em um minuto
 
 Alinhamento ajusta o modelo às preferências humanas: útil, honesto e inofensivo. O RLHF parte de um modelo SFT, treina um modelo de recompensa com comparações humanas, e otimiza o LLM com aprendizado por reforço, tipicamente PPO. O reward hacking é contido com a penalidade KL contra um modelo de referência. O DPO otimiza direto nos pares de preferência, sem modelo de recompensa separado. O RLAIF e a IA constitucional usam feedback de IA guiado por princípios escritos. Modelos de raciocínio usam reforço com recompensas verificáveis, como no GRPO. E alinhamento é só uma camada da segurança.
+
+## Para memorizar
+
+- O pré-treinamento ensina o modelo a prever texto. O alinhamento ensina como responder às pessoas.
+- RLHF e DPO usam pares de preferência. O RLHF cria o modelo de recompensa e usa reforço. O DPO aprende direto dos pares.
+- Reward hacking é enganar o avaliador. Penalidade KL impede mudanças excessivas.
 
 ## Termos-chave desta aula
 

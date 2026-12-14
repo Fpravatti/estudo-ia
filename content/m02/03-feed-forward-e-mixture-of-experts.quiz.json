@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "Num modelo denso, onde fica a maior parte dos parâmetros?",
+  "opcoes": [
+   "Na atenção",
+   "Nas camadas feed-forward",
+   "No tokenizador",
+   "No KV cache"
+  ],
+  "certa": 1,
+  "explicacao": "A feed-forward expande e comprime o vetor de cada token em todos os blocos, e concentra a maior parte dos parâmetros de um modelo denso."
+ },
+ {
+  "pergunta": "Qual é o papel do roteador num modelo Mixture of Experts?",
+  "opcoes": [
+   "Escolher para quais especialistas cada token vai",
+   "Traduzir os tokens",
+   "Comprimir o modelo",
+   "Gerar os embeddings de posição"
+  ],
+  "certa": 0,
+  "explicacao": "Como a recepcionista do hospital, o roteador encaminha cada token para poucos especialistas, frequentemente dois."
+ },
+ {
+  "pergunta": "Um MoE com 47 bilhões de parâmetros totais e 13 bilhões ativos precisa de memória para quantos parâmetros?",
+  "opcoes": [
+   "Só os 13 bilhões ativos",
+   "Nenhum, porque roda na nuvem",
+   "Os 47 bilhões, porque todos os especialistas ficam carregados",
+   "Metade, 23 bilhões"
+  ],
+  "certa": 2,
+  "explicacao": "Qualquer token pode precisar de qualquer especialista, então todos ficam na memória. MoE economiza computação, não memória."
+ },
+ {
+  "pergunta": "O que significam parâmetros ativos num MoE?",
+  "opcoes": [
+   "Os parâmetros que foram treinados por último",
+   "Os parâmetros do tokenizador",
+   "Os parâmetros com valor diferente de zero",
+   "Os parâmetros realmente usados para processar cada token"
+  ],
+  "certa": 3,
+  "explicacao": "Parâmetros ativos são os dos especialistas escolhidos para cada token, e definem a computação por token."
+ }
+]

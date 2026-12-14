@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "Qual é a ideia do aprendizado contrastivo?",
+  "opcoes": [
+   "Gerar o próximo token",
+   "Aproximar pares que combinam e afastar os que não combinam",
+   "Remover ruído de imagens",
+   "Comprimir o modelo"
+  ],
+  "certa": 1,
+  "explicacao": "O treinador de pares mostra positivos e negativos, e o modelo organiza o mapa de significados para que o que combina fique perto."
+ },
+ {
+  "pergunta": "Qual é a principal vantagem do bi-encoder?",
+  "opcoes": [
+   "Os vetores dos documentos podem ser calculados antes, tornando a busca rápida entre milhões",
+   "Ele lê pergunta e documento juntos com mais precisão",
+   "Ele gera respostas",
+   "Ele não precisa de treino"
+  ],
+  "certa": 0,
+  "explicacao": "O bi-encoder codifica pergunta e documento separadamente. Os documentos são indexados uma vez, e a busca vira uma conta rápida."
+ },
+ {
+  "pergunta": "Por que o cross-encoder não é usado para buscar entre milhões de documentos?",
+  "opcoes": [
+   "Porque é impreciso",
+   "Porque só funciona com imagens",
+   "Porque precisa processar cada par pergunta e documento, o que seria lento demais",
+   "Porque não usa atenção"
+  ],
+  "certa": 2,
+  "explicacao": "Ele é preciso justamente por ler os dois juntos, mas nada pode ser pré-calculado. Por isso é usado para reordenar poucos candidatos."
+ },
+ {
+  "pergunta": "Qual limitação o word2vec tinha que os embeddings contextuais resolveram?",
+  "opcoes": [
+   "Não funcionava em inglês",
+   "Era lento demais",
+   "Precisava de GPU",
+   "Dava o mesmo vetor para a palavra em qualquer frase, sem diferenciar sentidos"
+  ],
+  "certa": 3,
+  "explicacao": "No word2vec, banco de sentar e banco financeiro tinham o mesmo vetor. Modelos como o BERT geram vetores que dependem do contexto."
+ }
+]
