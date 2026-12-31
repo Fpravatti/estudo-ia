@@ -7,7 +7,7 @@ Entrada:  content/curriculum.json
           content/pronuncia.json         (como a voz deve falar termos em inglês)
           content/mXX/NN-slug.md         (aulas; front matter simples entre ---)
           content/mXX/NN-slug.quiz.json  (perguntas de fim de aula, opcional)
-          content/mXX/NN-slug.cenas.txt  (vídeo animado da aula, opcional; ver tools/cenas.py)
+          marcas {nome} no texto da aula  (tempos do vídeo; as cenas ficam em docs/cenas-mXX.js)
           content/mXX/quiz.json          (questões do módulo)
           content/mXX/glossary.json      (opcional)
 Saída:    docs/data/*.json e docs/audio/**.mp3  (docs/ é o site publicado)
@@ -26,7 +26,6 @@ from pathlib import Path
 
 import edge_tts
 
-from cenas import MARCA, parse_cenas
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -170,6 +169,9 @@ def segments(intro: str, body: str):
         s["speech"] = fix_speech(end_sentence(plain) if s["k"] in ("t", "h", "li") else plain)
         s["html"] = inline_html(s["md"])
     return segs
+
+
+MARCA = re.compile(r"\{([a-z0-9-]+)\}")
 
 
 def tira_marcas(s):
@@ -362,17 +364,6 @@ def build_questions(qs, jobs, folder, prefix, audio_prefix, where):
 
 # ---------------------------------------------------------------- build
 
-def ler_cenas(md_path, segs):
-    f = md_path.with_suffix(".cenas.txt")
-    if not f.exists():
-        return []
-    cenas = parse_cenas(f)
-    no_texto = [m for s in segs for m, _ in s.get("marks", [])]
-    nas_cenas = [p["m"] for p in cenas]
-    assert no_texto == nas_cenas, f"{f.name}: marcas diferentes do texto: {set(no_texto) ^ set(nas_cenas) or 'ordem'}"
-    return cenas
-
-
 def build():
     cur = json.loads((CONTENT / "curriculum.json").read_text(encoding="utf-8"))
     jobs = AudioJobs()
@@ -416,7 +407,6 @@ def build():
                 "summary": meta.get("resumo", ""),
                 "audio": audio,
                 "_segs": segs,
-                "_cenas": ler_cenas(f, segs),
                 "quiz": lquiz,
                 "words": len(body.split()),
             })
@@ -455,10 +445,12 @@ def build():
             tp = AudioJobs.timing_path(DOCS / l["audio"])
             words = json.loads(tp.read_text(encoding="utf-8")) if tp.exists() else []
             times, marks = align(segs, words, l["duration"])
-            cenas = l.pop("_cenas")
-            if cenas:
-                l["video"] = sorted(({"t": marks[p["m"]], **p} for p in cenas),
-                                    key=lambda p: p["t"])
+            if marks:
+                l["video"] = sorted(({"m": m, "t": t} for m, t in marks.items()), key=lambda p: p["t"])
+                fim = max(marks.values()) if not list(marks)[-1].startswith("auto") else marks[list(marks)[-1]]
+                # palavras faladas com o tempo em centésimos: sincronizam as cenas
+                l["fala"] = " ".join(f"{tok} {round(w['offset'] * 100)}" for w in words if w["offset"] <= fim
+                                     for tok in norm_tokens(w["text"]))
             l["segs"] = [{"k": s["k"], "b": s["b"], "t": t, "h": s["html"]} for s, t in zip(segs, times)]
         all_q = quiz + [q for l in lessons for q in l["quiz"]]
         for q in all_q:

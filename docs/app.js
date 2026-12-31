@@ -321,13 +321,7 @@ function mountVideo() {
   const el = $('#video');
   const L = el && D.byId[P.id];
   vid = null;
-  if (L?.video) {
-    // aulas com cenas 3D; se o aparelho não tiver WebGL, volta para a versão simples
-    if (window.Video3D?.tem(L.id)) {
-      try { vid = Video3D.mount(el, L); } catch (e) { console.warn('vídeo 3D indisponível', e); Video3D.quebrou = true; }
-    }
-    vid ||= Video.mount(el, L);
-  }
+  if (L?.video) vid = Video.mount(el, L);
   updateVideo();
 }
 function updateVideo() {
@@ -339,7 +333,6 @@ function updateVideo() {
   cancelAnimationFrame(vidRaf);
   if (!audio.paused) vidRaf = requestAnimationFrame(updateVideo);
 }
-if (window.Video3D) Video3D.aoQuebrar = () => { if (vid) mountVideo(); };
 // a tela não apaga enquanto o vídeo toca
 let wake = null;
 let wakeWanted = false;
