@@ -8,7 +8,7 @@
    "No KV cache"
   ],
   "certa": 1,
-  "explicacao": "A feed-forward expande e comprime o vetor de cada token em todos os blocos, e concentra a maior parte dos parâmetros de um modelo denso."
+  "explicacao": "É a bancada da cozinha: a feed-forward espalha os números, transforma e guarda de volta. Essa bancada enorme se repete em todos os blocos e concentra a maior parte dos parâmetros."
  },
  {
   "pergunta": "Qual é o papel do roteador num modelo Mixture of Experts?",
@@ -19,7 +19,7 @@
    "Gerar os embeddings de posição"
   ],
   "certa": 0,
-  "explicacao": "Como a recepcionista do hospital, o roteador encaminha cada token para poucos especialistas, frequentemente dois."
+  "explicacao": "O roteador é o Seu Zé da portaria: olha o problema e chama só alguns moradores, muitas vezes dois."
  },
  {
   "pergunta": "Um MoE com 47 bilhões de parâmetros totais e 13 bilhões ativos precisa de memória para quantos parâmetros?",
@@ -30,7 +30,7 @@
    "Metade, 23 bilhões"
   ],
   "certa": 2,
-  "explicacao": "Qualquer token pode precisar de qualquer especialista, então todos ficam na memória. MoE economiza computação, não memória."
+  "explicacao": "Só alguns trabalham, mas todos moram no prédio, porque o próximo problema pode ser de qualquer um. MoE economiza trabalho, e não aluguel: economiza computação, e não memória."
  },
  {
   "pergunta": "O que significam parâmetros ativos num MoE?",
@@ -41,6 +41,6 @@
    "Os parâmetros realmente usados para processar cada token"
   ],
   "certa": 3,
-  "explicacao": "Parâmetros ativos são os dos especialistas escolhidos para cada token, e definem a computação por token."
+  "explicacao": "São os moradores chamados para aquele problema. Eles definem a computação de cada token, e o total de parâmetros define a memória."
  }
 ]

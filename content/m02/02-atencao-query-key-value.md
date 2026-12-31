@@ -1,90 +1,85 @@
 ---
 titulo: Atenção por dentro: query, key e value
-resumo: Como a autoatenção calcula relevância, por que divide pela raiz da dimensão, máscara causal, múltiplas cabeças e atenção cruzada.
+resumo: A Júlia procura uma receita no YouTube, e você descobre como o modelo decide em quais palavras prestar atenção.
 ---
-A atenção é o coração do Transformer, e o curso "Attention in Transformers" da sua trilha é dedicado só a ela. Nesta aula, você vai entender o mecanismo com três palavras: **query**, **key** e **value**. Não precisa saber fazer as contas à mão, mas precisa saber o papel de cada peça, porque elas aparecem em questões sobre desempenho, contexto e arquitetura.
+Na aula passada, as palavras conversavam na festa. Hoje você vai entender essa conversa por dentro. Ela se chama **atenção**, e é a ideia mais importante de todo o módulo.
 
-## O problema
+## Comece com uma pergunta
 
-Na frase "o cliente pediu o cancelamento da cota porque **ela** estava atrasada", a quem se refere a palavra "ela"? À cota, e não ao cliente. Para representar bem a palavra "ela", o modelo precisa descobrir **quais outras palavras são relevantes** para ela e puxar informação delas. A atenção é o mecanismo que faz isso para todos os tokens ao mesmo tempo.
+{frase}Escute esta frase: "a Júlia guardou a pizza na geladeira porque ela tinha sobrado". Quem tinha sobrado?
 
-## A analogia: a biblioteca
+{opcoes}A pizza, claro. Mas repare que "ela" poderia ser a Júlia, a pizza ou a geladeira. As três são palavras femininas. {pizza}Você ligou "ela" a "pizza" sem nem perceber, porque é a pizza que costuma sobrar.
 
-Imagine que cada token entra numa **biblioteca** com três coisas.
+{desafio}O computador não tem essa intuição. Ele precisa de um jeito de calcular a quais palavras "ela" deve prestar atenção. Vamos ver que jeito é esse.
 
-A **query**, ou consulta, é a **pergunta que ele leva**: "eu sou um pronome feminino, procuro o substantivo a que me refiro".
+## A história: a Júlia e o bolo de cenoura
 
-A **key**, ou chave, é a **etiqueta na lombada de cada livro**: cada token também exibe uma etiqueta dizendo o que ele oferece, como "sou um substantivo feminino, sou o objeto da frase".
+{julia}A Júlia, neta da Dona Cida, quer fazer um bolo de cenoura. Ela abre o YouTube, e aí acontecem três coisas.
 
-O **value**, ou valor, é o **conteúdo do livro**: a informação que o token entrega quando é escolhido.
+{query}**Primeira.** Ela digita o que procura: "bolo de cenoura fofinho". Esse pedido é a **query**. Query quer dizer consulta, o que eu estou procurando.
 
-O token compara a sua pergunta com todas as etiquetas. As etiquetas que combinam melhor recebem mais **atenção**. E ele sai da biblioteca levando uma **mistura dos conteúdos**, com mais peso para os livros mais relevantes. No exemplo, "ela" leva bastante conteúdo de "cota" e pouco de "cliente".
+{key}**Segunda.** O YouTube compara o pedido com os títulos dos vídeos. "Bolo de cenoura da vovó": combina muito. "Bolo de chocolate": combina um pouco. "Como trocar um pneu": não combina nada. O título é a **key**. Key quer dizer chave, a etiqueta que diz o que cada vídeo oferece.
 
-## Como funciona, passo a passo
+{value}**Terceira.** Ela assiste ao conteúdo dos vídeos. O conteúdo é o **value**, o valor, aquilo que ela realmente leva embora.
 
-Cada token tem um vetor. A partir dele, o modelo calcula três vetores novos, multiplicando por três matrizes aprendidas no treino: a query, a key e o value.
+{mistura}E a Júlia não assiste a um vídeo só. Ela pega quase tudo do vídeo da vovó, um truque do vídeo de chocolate, e ignora o do pneu. No fim, faz a receita dela: uma mistura, com mais peso para o que combinou mais.
 
-**Passo um: pontuar.** Para cada par de tokens, calcula-se o **produto escalar** entre a query de um e a key do outro. Quanto mais parecidos, maior a pontuação.
+{resumo}Guarde assim. Query é o que eu digito. Key é o título do vídeo. Value é o conteúdo do vídeo.
 
-**Passo dois: escalar.** As pontuações são divididas pela **raiz quadrada da dimensão das keys**. Sem isso, com vetores grandes, as pontuações ficariam enormes, o softmax ficaria extremo, quase tudo zero e um valor um, e o treino ficaria instável. Por isso o nome completo é **atenção por produto escalar escalado**.
+## Agora, a mesma coisa com as palavras
 
-**Passo três: softmax.** As pontuações de cada token viram **pesos** que somam cem por cento.
+{ela}Volte para a pizza. Cada palavra da frase faz o papel da Júlia e também o papel dos vídeos. A palavra "ela" lança a sua query: "procuro algo feminino, que possa ter sobrado". {titulos}Cada palavra anterior mostra a sua key, o seu título. {pesos}"Pizza" combina muito, e leva oitenta por cento da atenção. "Geladeira" leva doze. "Júlia" leva oito. Os números são inventados, só para você enxergar.
 
-**Passo quatro: misturar.** O novo vetor do token é a **soma ponderada dos values**, usando esses pesos.
+{leva}Então "ela" leva para casa uma mistura dos values: muito de pizza, um pouquinho de geladeira e de Júlia. {pronto}A partir daí, dentro do modelo, "ela" passa a carregar o significado de pizza. Isso é a **autoatenção**: a frase prestando atenção nela mesma.
 
-Em uma frase: a atenção é o softmax de query vezes key, dividido pela raiz da dimensão, multiplicado pelos values.
+{treino}E quem ensina cada palavra a fazer boas perguntas e a mostrar bons títulos? O treino. O modelo aprende três tabelas de números, uma para criar as queries, uma para as keys e uma para os values.
 
-## Máscara causal
+## A conta, sem susto
 
-Num modelo decoder, como o GPT, um token **não pode olhar para o futuro**, senão no treino ele "colaria" a resposta. Então aplica-se uma **máscara**: as pontuações dos tokens posteriores são anuladas antes do softmax. É isso que torna a atenção **causal**. No encoder, como o BERT, não há máscara, e a atenção é **bidirecional**.
+{conta1}São quatro passos. **Um**: comparar a query com cada key, e dar uma nota para cada par. Essa comparação se chama **produto escalar**. Quanto mais combinam, maior a nota.
 
-## Múltiplas cabeças
+{conta2}**Dois**: baixar o volume das notas. Imagine uma sala em que uma pessoa grita e as outras falam baixo. Você só ouve quem grita. Baixando o volume de todos, você consegue ouvir também os outros. Na conta, isso é dividir pela **raiz quadrada da dimensão das keys**.
 
-Uma única biblioteca com uma única pergunta é pouco. O Transformer usa **atenção com múltiplas cabeças**, em inglês **multi-head attention**: várias atenções em paralelo, cada uma com as suas próprias matrizes de query, key e value. Na analogia, são **vários leitores especializados**: um presta atenção à gramática, outro a qual pronome se refere a qual nome, outro a relações de causa. No fim, os resultados das cabeças são juntados e combinados.
+{conta3}**Três**: transformar as notas em porcentagens que somam cem. Quem faz isso é o **softmax**, que você viu no módulo 1.
 
-## Autoatenção e atenção cruzada
+{conta4}**Quatro**: misturar os values, usando essas porcentagens.
 
-Na **autoatenção**, query, key e value vêm da **mesma sequência**: o texto olhando para si mesmo. Na **atenção cruzada**, usada nos modelos encoder-decoder, como o T5, as **queries vêm do decoder** e as **keys e values vêm do encoder**. Na analogia do tradutor: enquanto escreve a tradução, ele consulta o texto original. A atenção cruzada também é como os modelos de difusão de imagem consultam o texto do pedido, como você vai ver na aula 7.
+## Três variações que você precisa conhecer
 
-## No banco: o caso do consórcio
+{spoiler}**A máscara causal, ou a regra do sem spoiler.** Quem escreve não pode espiar a próxima palavra. É como ver uma novela: no capítulo dez, você só sabe o que aconteceu até o dez. {mascara}Nos modelos que geram texto, como o GPT, uma máscara esconde as palavras que vêm depois. Já o BERT, que só lê e não escreve, pode olhar a frase inteira, para os dois lados.
 
-| Situação no assistente de consórcio | Onde a atenção entra |
-|---|---|
-| "Ela" na pergunta se refere à cota, e não ao cliente | A query do pronome casa com a key de "cota" |
-| Pergunta longa com várias condições | Cabeças diferentes acompanham relações diferentes |
-| O modelo não "vê" a resposta enquanto aprende | Máscara causal no decoder |
-| Contexto gigante deixa tudo lento | Cada token compara com todos: custo cresce com o quadrado |
+{jogo}**As múltiplas cabeças, ou a família vendo futebol.** Todos assistem ao mesmo jogo, mas cada um repara numa coisa. O avô olha o juiz. A mãe olha o goleiro. O tio só olha o placar. {cabecas}Juntando os relatos, você sabe tudo sobre o jogo. O modelo faz isso com várias atenções ao mesmo tempo, cada uma reparando num tipo de relação. É a **multi-head attention**.
 
-## Pegadinhas de prova
+{legenda}**A atenção cruzada, ou quem faz a legenda do filme.** Quem escreve a legenda em português fica olhando para outra coisa: o filme em inglês. {cruzada}As perguntas saem do texto que está sendo escrito, e as respostas vêm do original. Query de um lado, key e value do outro. É assim que funcionam os modelos tradutores, os encoder-decoder.
 
-Primeira: trocar os papéis. A **query** é quem pergunta, a **key** é com o que se compara, e o **value** é o que se entrega. Pontuação é query com key; o resultado é a mistura dos values.
+## E no trabalho
 
-Segunda: achar que a divisão pela raiz da dimensão é um detalhe opcional. Ela existe para estabilizar o softmax e o treino.
+{banco}Um cliente escreve: "minha carta foi contemplada, mas o carro foi vendido. Ela ainda vale?". "Ela" é a carta de crédito, e não outra coisa da conversa. {banco2}É a atenção que permite ao assistente ligar "ela" à carta, sem o cliente ter que repetir tudo.
 
-Terceira: confundir autoatenção com atenção cruzada. Na cruzada, as queries vêm de uma sequência e as keys e values de outra.
+{auto}
 
-## Cenário resolvido
+## Como isso cai na prova
 
-Num modelo encoder-decoder de tradução, onde o decoder busca a informação da frase original enquanto gera a tradução?
+**Pegadinha um.** A prova troca os papéis. Pense no YouTube: a query é comparada com a key, o título. O que se entrega é o value, o conteúdo.
 
-Na atenção cruzada: as queries vêm do decoder, que está escrevendo, e as keys e values vêm das saídas do encoder, que leu a frase original. A alternativa que diz que tudo vem do decoder descreve a autoatenção causal, que existe também, mas não é ela que consulta o original.
+**Pegadinha dois.** "Dividir pela raiz da dimensão é opcional." Falso. É o que baixa o volume e deixa o treino estável.
 
-## Resumo em um minuto
+**Pegadinha três.** Autoatenção ou cruzada? Se tudo vem da mesma frase, é autoatenção. Se as queries vêm de um texto e as keys e os values vêm de outro, é cruzada.
 
-Cada token gera uma query, uma key e um value a partir de matrizes aprendidas. A pontuação é o produto escalar de query com key, dividida pela raiz da dimensão, passada pelo softmax para virar pesos, e o resultado é a soma ponderada dos values. No decoder, a máscara causal impede olhar o futuro. Múltiplas cabeças aprendem relações diferentes em paralelo. Na atenção cruzada, as queries vêm de uma sequência e as keys e values de outra.
+**Um cenário.** Num modelo que traduz, onde o decoder, que escreve a tradução, busca a informação da frase original? Na atenção cruzada. As queries vêm do decoder, que está escrevendo. As keys e os values vêm do encoder, que leu o original. É a pessoa da legenda olhando para o filme.
 
 ## Para memorizar
 
-- Query é a pergunta, key é a etiqueta, value é o conteúdo.
-- Atenção: softmax de query vezes key sobre a raiz da dimensão, vezes value.
-- Máscara causal no decoder. Atenção cruzada no encoder-decoder.
+- YouTube: query é o que eu digito, key é o título, value é o conteúdo.
+- Quatro passos: comparar, baixar o volume, virar porcentagem, misturar.
+- Sem spoiler no decoder. Legenda de filme é atenção cruzada.
 
 ## Termos-chave desta aula
 
-- **Query**: o que o token procura.
-- **Key**: o que cada token oferece para ser encontrado.
-- **Value**: a informação que o token entrega quando recebe atenção.
-- **Produto escalar escalado**: pontuação dividida pela raiz da dimensão das keys, para estabilizar o softmax.
-- **Máscara causal**: impede um token de olhar para os posteriores.
-- **Multi-head attention**: várias atenções em paralelo, cada uma aprendendo relações diferentes.
-- **Atenção cruzada**: queries de uma sequência, keys e values de outra.
+- **Query**: o que a palavra está procurando.
+- **Key**: o título que cada palavra mostra para ser encontrada.
+- **Value**: o conteúdo que a palavra entrega.
+- **Produto escalar escalado**: a nota da comparação, já com o volume baixado pela raiz da dimensão.
+- **Máscara causal**: a regra do sem spoiler; uma palavra não vê as seguintes.
+- **Multi-head attention**: várias atenções ao mesmo tempo, cada uma reparando numa coisa.
+- **Atenção cruzada**: perguntas de um texto, respostas de outro.

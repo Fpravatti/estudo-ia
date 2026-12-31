@@ -1,14 +1,14 @@
 [
  {
-  "pergunta": "Na analogia da linha de montagem, o que representa a atenção dentro de cada bloco Transformer?",
+  "pergunta": "Na festa das palavras, os convidados conversam entre si e depois cada um pensa sozinho. Que parte do modelo é a conversa?",
   "opcoes": [
-   "O balcão de saída que escolhe o próximo token",
-   "A reunião em que os tokens trocam informação entre si",
-   "A tabela de embeddings",
+   "A cabeça de linguagem",
+   "A atenção",
+   "A matriz de embeddings",
    "O tokenizador"
   ],
   "certa": 1,
-  "explicacao": "A atenção é a reunião: cada token busca informação nos outros. A feed-forward é o trabalho de cada token na sua mesa, e a cabeça de linguagem é o balcão de saída."
+  "explicacao": "A conversa é a atenção: cada token busca informação nos outros. Pensar sozinho é a feed-forward, a carta de números é o embedding, e quem anuncia as apostas é a cabeça de linguagem."
  },
  {
   "pergunta": "Para que serve a informação de posição, como o RoPE?",
@@ -19,7 +19,7 @@
    "Para escolher a temperatura"
   ],
   "certa": 0,
-  "explicacao": "Sem posição, a atenção trataria a frase como um saco de palavras. O RoPE é a forma moderna mais comum de codificar posição."
+  "explicacao": "É a senha da padaria. Sem ela, o cachorro mordeu o homem e o homem mordeu o cachorro seriam iguais para o modelo. O RoPE é a versão moderna mais comum."
  },
  {
   "pergunta": "Como o custo da atenção padrão cresce com o tamanho do contexto?",
@@ -30,7 +30,7 @@
    "Diminui com contextos maiores"
   ],
   "certa": 2,
-  "explicacao": "Cada token compara com todos os outros, então dobrar o contexto quadruplica as comparações. Por isso contexto longo é caro."
+  "explicacao": "Lembre dos cumprimentos da festa: cada token se compara com os outros. Dobrar o texto quadruplica as comparações, e por isso texto comprido é caro."
  },
  {
   "pergunta": "O que faz a cabeça de linguagem no fim do modelo?",
@@ -41,6 +41,6 @@
    "Transforma o vetor final em um logit para cada token do vocabulário"
   ],
   "certa": 3,
-  "explicacao": "A cabeça de linguagem produz uma nota por token possível; o softmax transforma em probabilidades e os parâmetros de inferência escolhem o próximo token."
+  "explicacao": "É quem anuncia as apostas no fim da festa: uma nota para cada próxima palavra possível. O softmax transforma as notas em porcentagens, e daí sai o próximo token."
  }
 ]

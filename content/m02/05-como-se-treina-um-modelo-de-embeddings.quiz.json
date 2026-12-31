@@ -8,7 +8,7 @@
    "Comprimir o modelo"
   ],
   "certa": 1,
-  "explicacao": "O treinador de pares mostra positivos e negativos, e o modelo organiza o mapa de significados para que o que combina fique perto."
+  "explicacao": "É o treino do Bruno no supermercado: pão e manteiga juntos, sabonete e carne longe. Depois de muitos pares, o mapa fica arrumado."
  },
  {
   "pergunta": "Qual é a principal vantagem do bi-encoder?",
@@ -19,7 +19,7 @@
    "Ele não precisa de treino"
   ],
   "certa": 0,
-  "explicacao": "O bi-encoder codifica pergunta e documento separadamente. Os documentos são indexados uma vez, e a busca vira uma conta rápida."
+  "explicacao": "É olhar a etiqueta da caixa de sapato, que já estava pronta antes de o cliente chegar. Por isso a busca é rápida, mesmo entre milhões."
  },
  {
   "pergunta": "Por que o cross-encoder não é usado para buscar entre milhões de documentos?",
@@ -30,7 +30,7 @@
    "Porque não usa atenção"
   ],
   "certa": 2,
-  "explicacao": "Ele é preciso justamente por ler os dois juntos, mas nada pode ser pré-calculado. Por isso é usado para reordenar poucos candidatos."
+  "explicacao": "Cross-encoder é calçar o sapato. É o jeito mais preciso, mas ninguém experimenta dez mil pares. Por isso ele só avalia os poucos que a primeira etapa trouxe."
  },
  {
   "pergunta": "Qual limitação o word2vec tinha que os embeddings contextuais resolveram?",
@@ -41,6 +41,6 @@
    "Dava o mesmo vetor para a palavra em qualquer frase, sem diferenciar sentidos"
   ],
   "certa": 3,
-  "explicacao": "No word2vec, banco de sentar e banco financeiro tinham o mesmo vetor. Modelos como o BERT geram vetores que dependem do contexto."
+  "explicacao": "É o problema da manga: a fruta e a da camisa ficavam no mesmo endereço. Modelos como o BERT leem a frase inteira e separam os sentidos."
  }
 ]

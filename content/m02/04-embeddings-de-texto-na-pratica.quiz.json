@@ -8,7 +8,7 @@
    "Perplexidade"
   ],
   "certa": 1,
-  "explicacao": "O cosseno mede o ângulo entre os vetores. Com vetores normalizados, o produto escalar dá o mesmo resultado."
+  "explicacao": "O cosseno olha para que lado o braço aponta, sem ligar para o tamanho dele. Mesma direção, significado parecido."
  },
  {
   "pergunta": "Por que a busca por palavra-chave, como o BM25, ainda é útil ao lado da busca semântica?",
@@ -19,7 +19,7 @@
    "Porque substitui o banco vetorial"
   ],
   "certa": 0,
-  "explicacao": "A semântica entende paráfrases, mas pode falhar em códigos e siglas. A busca híbrida junta as duas."
+  "explicacao": "É como procurar João na agenda do celular: as letras exatas funcionam. Um código não tem significado, então a busca semântica se atrapalha com ele. A híbrida junta as duas."
  },
  {
   "pergunta": "O que é preciso fazer ao trocar o modelo de embeddings de um sistema de busca?",
@@ -30,7 +30,7 @@
    "Apagar o LLM"
   ],
   "certa": 2,
-  "explicacao": "Cada modelo cria o seu próprio mapa. Vetores de modelos diferentes não podem ser comparados, então é preciso reindexar."
+  "explicacao": "Trocar de modelo é mudar de supermercado: os endereços antigos não valem na loja nova. É preciso guardar tudo de novo, ou seja, reindexar."
  },
  {
   "pergunta": "Qual destas tarefas pode ser feita com embeddings, sem usar um LLM gerativo?",
@@ -41,6 +41,6 @@
    "Agrupar milhares de reclamações por tema"
   ],
   "certa": 3,
-  "explicacao": "Agrupamento, busca, classificação simples e detecção de anomalias funcionam só com embeddings, de forma barata e rápida."
+  "explicacao": "Agrupar é olhar o supermercado de cima e ver onde as frases se amontoam. Isso se faz só com embeddings, de forma rápida e barata."
  }
 ]

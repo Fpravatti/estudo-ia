@@ -8,7 +8,7 @@
    "A medida de latência da rede"
   ],
   "certa": 1,
-  "explicacao": "Modelos de raciocínio pensam mais na inferência, gerando uma cadeia de pensamento antes da resposta final."
+  "explicacao": "É pegar papel e caneta para dividir a conta do churrasco, em vez de responder de cabeça. O modelo gasta mais trabalho na hora de responder."
  },
  {
   "pergunta": "Qual recomendação vale para prompts de modelos de raciocínio?",
@@ -19,7 +19,7 @@
    "Usar temperatura alta"
   ],
   "certa": 0,
-  "explicacao": "Eles já raciocinam internamente. Prompts simples, com objetivo, restrições, delimitadores e contexto essencial funcionam melhor."
+  "explicacao": "Ninguém ensina uma cozinheira experiente a segurar a faca. Diga o que você quer, os limites e o formato. Ele já pensa passo a passo sozinho."
  },
  {
   "pergunta": "O que são recompensas verificáveis no treino de modelos de raciocínio?",
@@ -30,7 +30,7 @@
    "Avaliações de clientes"
   ],
   "certa": 2,
-  "explicacao": "Foram usadas, por exemplo, no DeepSeek R1, com o algoritmo GRPO. Não precisam de humanos avaliando cada resposta."
+  "explicacao": "É o livro com gabarito no final: acertou, ganha ponto, sem precisar de uma pessoa corrigindo. O DeepSeek R1 foi treinado assim, com o método GRPO."
  },
  {
   "pergunta": "Por que um modelo de raciocínio pode deixar uma tarefa simples muito mais cara?",
@@ -41,6 +41,6 @@
    "Porque gera muitos tokens de raciocínio, cobrados como saída"
   ],
   "certa": 3,
-  "explicacao": "Os tokens de raciocínio custam como saída e ocupam contexto, mesmo sem aparecer. Em tarefas simples, isso é desperdício."
+  "explicacao": "O taxímetro roda enquanto o motorista pensa. O rascunho é cobrado como saída e ocupa o contexto, mesmo quando você não o vê."
  }
 ]

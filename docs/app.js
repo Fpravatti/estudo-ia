@@ -55,7 +55,7 @@ const I = {
 // ------------------------------------------------------------ estado salvo
 const KEY = 'estudo-ia-v1';
 const defaults = () => ({
-  settings: { examDate: null, startDate: null, speed: 1, newPerDay: 2, autoNext: true, quizAudio: true },
+  settings: { examDate: null, startDate: null, speed: 1, newPerDay: 2, autoNext: true, quizAudio: true, video: true },
   lessons: {}, quiz: {}, lquiz: {}, wrong: {}, days: {}, sims: [], doubts: [], lastId: null, welcomed: false,
 });
 let S = loadState();
@@ -302,6 +302,7 @@ function updatePlayerUI(force) {
   const seek = $('#seek');
   if (seek && !seek.matches(':active')) { seek.max = Math.round(dur); seek.value = Math.round(t); seek.style.setProperty('--p', `${(t / dur) * 100}%`); }
   updateTranscript(force);
+  updateVideo();
   const tc = $('#t-cur'); if (tc) tc.textContent = fmtTime(t);
   const tl = $('#t-left'); if (tl) tl.textContent = `-${fmtTime(dur - t)}`;
   if (force || lastIconPaused !== audio.paused) {
@@ -312,6 +313,39 @@ function updatePlayerUI(force) {
     document.querySelectorAll('[data-speed]').forEach((b) => b.classList.toggle('on', Number(b.dataset.speed) === S.settings.speed));
   }
 }
+
+// ------------------------------------------------------------ vídeo animado (mesmo áudio da aula)
+let vid = null;
+let vidRaf = 0;
+function mountVideo() {
+  const el = $('#video');
+  vid = el && D.byId[P.id]?.video ? Video.mount(el, D.byId[P.id]) : null;
+  updateVideo();
+}
+function updateVideo() {
+  if (!vid) { keepScreenOn(false); return; }
+  if (vid.id !== P.id) { route(true); return; } // passou para a próxima aula
+  vid.update(audio.currentTime || S.lessons[P.id]?.pos || 0);
+  vid.el.classList.toggle('pausado', audio.paused);
+  keepScreenOn(!audio.paused);
+  cancelAnimationFrame(vidRaf);
+  if (!audio.paused) vidRaf = requestAnimationFrame(updateVideo);
+}
+// a tela não apaga enquanto o vídeo toca
+let wake = null;
+let wakeWanted = false;
+function keepScreenOn(on) {
+  if (!navigator.wakeLock || on === wakeWanted || (on && document.hidden)) return;
+  wakeWanted = on;
+  if (!on) { wake?.release().catch(() => {}); wake = null; return; }
+  navigator.wakeLock.request('screen').then((w) => {
+    if (!wakeWanted) { w.release(); return; }
+    wake = w;
+    w.addEventListener('release', () => { if (wake === w) { wake = null; wakeWanted = false; } });
+  }).catch(() => { /* sem suporte ou bateria fraca */ });
+}
+
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (!wake) wakeWanted = false; updateVideo(); } });
 
 // ------------------------------------------------------------ áudio do quiz
 function playSeq(urls) {
@@ -381,6 +415,7 @@ function route(keepScroll) {
   const tab = { modulo: 'trilha', aula: 'trilha', glossario: 'trilha', quiz: 'praticar', duvidas: 'praticar', player: '' }[name] ?? name;
   document.querySelectorAll('.tabs a').forEach((a) => a.classList.toggle('on', a.dataset.tab === tab));
   document.querySelectorAll('[id^="dl-"]').forEach((el) => fillDownloadStatus(el.id.slice(3)));
+  mountVideo();
   renderMini();
   updatePlayerUI(true);
   if (keepScroll) scrollTo(0, y); else scrollTo(0, 0);
@@ -526,7 +561,7 @@ function viewModulo(id) {
       <div id="dl-${id}" class="dl"></div>
     </header>
     <button class="btn wide" data-act="play" data-arg="${firstPending.id}" data-queue="${queue.slice(queue.indexOf(firstPending.id)).join(',')}">${I.play} ${pr.done ? 'Continuar o módulo' : 'Ouvir o módulo'}</button>
-    <ul class="list">${md.lessons.map((l) => lessonRow(l, { queue: queue.slice(queue.indexOf(l.id)), sub: `${l.label} · ${fmtMin(l.duration)}` })).join('')}</ul>
+    <ul class="list">${md.lessons.map((l) => lessonRow(l, { queue: queue.slice(queue.indexOf(l.id)), sub: `${l.label} · ${fmtMin(l.duration)}${l.video ? ' · com vídeo' : ''}` })).join('')}</ul>
     <section class="card">
       <h2 class="card-h">Praticar</h2>
       ${actionRow('startQuiz', id, `Quiz do Módulo ${md.num}`, qz ? `Melhor nota: ${Math.round(qz.best * 100)}% · ${qz.attempts} tentativa(s)` : `${md.quiz.length} questões com áudio e explicação`)}
@@ -627,8 +662,9 @@ function viewAula(id) {
       <h1>${esc(L.title)}</h1>
       ${L.summary ? `<p class="muted">${esc(L.summary)}</p>` : ''}
     </header>
+    ${L.video ? `<button class="btn wide" data-act="watch" data-arg="${id}" data-queue="${queue.slice(L.index).join(',')}">${I.play} Assistir ao vídeo da aula</button>` : ''}
     <div class="aula-actions">
-      <button class="btn" data-act="play" data-arg="${id}" data-queue="${queue.slice(L.index).join(',')}">${P.id === id && !audio.paused ? I.pause + ' Pausar' : I.play + ' Ouvir aula'}</button>
+      <button class="btn${L.video ? ' ghost' : ''}" data-act="play" data-arg="${id}" data-queue="${queue.slice(L.index).join(',')}">${P.id === id && !audio.paused ? I.pause + ' Pausar' : (L.video ? I.vol + ' Só ouvir' : I.play + ' Ouvir aula')}</button>
       ${st.done ? `<span class="ok-text">${I.check} Concluída</span>` : `<button class="btn ghost" data-act="markDone" data-arg="${id}">Marcar como concluída</button>`}
       <button class="btn ghost" data-act="doubtLesson" data-arg="${id}">${I.help} Dúvida</button>
     </div>
@@ -644,11 +680,15 @@ function viewPlayer() {
   if (!L) return `<header class="page-h"><h1>Nada tocando</h1><p class="muted">Escolha uma aula em Hoje ou na Trilha.</p></header>`;
   const i = P.queue.indexOf(P.id);
   const upNext = P.queue.slice(i + 1).map((id) => D.byId[id]).filter(Boolean);
-  return `<div class="player">
+  return `<div class="player${L.video && S.settings.video ? ' com-video' : ''}">
     <button class="back plain" data-act="closePlayer">‹ Voltar</button>
     <p class="eyebrow">Módulo ${L.modNum} · ${esc(L.label)}</p>
     <h1 class="player-title">${esc(L.title)}</h1>
-    <div class="lyrics transcript prose" data-lesson="${L.id}">${transcriptHtml(L)}</div>
+    ${L.video ? `<div class="modo" role="group" aria-label="Como acompanhar">
+      <button data-act="modo" data-arg="1" class="${S.settings.video ? 'on' : ''}" aria-pressed="${!!S.settings.video}">Vídeo</button>
+      <button data-act="modo" data-arg="0" class="${S.settings.video ? '' : 'on'}" aria-pressed="${!S.settings.video}">Texto</button></div>` : ''}
+    ${L.video && S.settings.video ? '<div id="video" class="video" data-act="toggle"></div>'
+      : `<div class="lyrics transcript prose" data-lesson="${L.id}">${transcriptHtml(L)}</div>`}
     <input id="seek" class="seek" type="range" min="0" max="${Math.round(L.duration)}" value="0" step="1" aria-label="Posição do áudio">
     <div class="times"><span id="t-cur">0:00</span><span id="t-left"></span></div>
     <div class="controls">
@@ -993,6 +1033,8 @@ const ACT = {
     route(true);
   },
   toggle: () => togglePlay(),
+  watch: (id, el) => { S.settings.video = true; save(); playLesson(id, el.dataset.queue.split(',')); go('#/player'); },
+  modo: (v) => { S.settings.video = v === '1'; save(); route(true); },
   skip: (s) => skip(Number(s)),
   speed: (_, el) => setSpeed(Number(el.dataset.speed)),
   closePlayer: () => history.length > 1 ? history.back() : go('#/hoje'),
@@ -1070,7 +1112,7 @@ document.addEventListener('input', (e) => {
   if (e.target.id === 'seek') {
     const v = Number(e.target.value);
     e.target.style.setProperty('--p', `${(v / (Number(e.target.max) || 1)) * 100}%`);
-    if (P.id) audio.currentTime = v;
+    if (P.id) { audio.currentTime = v; updateVideo(); }
   }
 });
 

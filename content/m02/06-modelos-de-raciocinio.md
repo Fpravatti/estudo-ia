@@ -1,88 +1,87 @@
 ---
 titulo: Modelos de raciocínio
-resumo: O que muda nos modelos que pensam antes de responder, como são treinados, como escrever prompts para eles e quando valem o custo.
+resumo: Dividir a conta do churrasco de cabeça ou no papel. Modelos que fazem rascunho antes de responder, e quando vale pagar por isso.
 ---
-Nesta aula, sobre os temas dos cursos "Understanding Reasoning LLMs" e "Reasoning with o1", vamos entender os **modelos de raciocínio**: modelos que, antes de responder, geram uma longa cadeia de pensamento. Exemplos são a série o da OpenAI, como o o1, o DeepSeek R1 e os modos de pensamento estendido de outros fornecedores. Eles mudam a forma de escrever prompts e a conta de custo.
+Você já deve ter visto o ChatGPT mostrar a palavra "pensando" por alguns segundos antes de responder. Hoje você vai entender o que ele faz nesse tempo, quando isso ajuda, e quando é só dinheiro jogado fora.
 
-## O problema
+## A história: a conta do churrasco
 
-Modelos comuns respondem "de bate-pronto". Em perguntas simples, ótimo. Mas em problemas com várias etapas, como cruzar regras, fazer contas encadeadas ou planejar, eles erram com frequência. A técnica de pedir "pense passo a passo", a cadeia de pensamento do módulo 3, ajuda, mas tem limite.
+{dois}Quanto é dois mais dois? Quatro. Você respondeu de cabeça, na hora.
 
-## A analogia: responder de cabeça ou pegar papel e caneta
+{conta}Agora outra. Seis amigos fizeram um churrasco, e a conta deu trezentos reais. Duzentos e quarenta de comida e sessenta de cerveja. A Ana não bebe. Quanto cada um paga?
 
-Pense em duas formas de responder uma pergunta. Se alguém pergunta "quanto é dois mais dois", você responde **de cabeça**, na hora. Se pergunta "quanto rende este consórcio com estas três regras de reajuste", você **pega papel e caneta**, faz rascunho, confere, e só depois responde.
+{papel}Você não responde de cabeça. Pega um papel. {passo1}Comida: duzentos e quarenta dividido por seis, dá quarenta para cada um. {passo2}Cerveja: sessenta dividido por cinco, porque a Ana não bebe, dá doze. {passo3}Então a Ana paga quarenta, e os outros pagam cinquenta e dois. {confere}E ainda confere: cinco vezes cinquenta e dois, mais quarenta, dá trezentos. Certo.
 
-Um modelo comum responde sempre de cabeça. Um modelo de raciocínio **pega o papel**: gera um rascunho interno longo, testa caminhos, percebe erros, volta atrás, e só então dá a resposta final. Gastar mais tempo pensando na hora de responder tem um nome técnico: **computação no momento da inferência**, em inglês **test-time compute** ou **inference-time scaling**.
+{comum}Um modelo comum responde tudo de cabeça, até a conta do churrasco. Por isso erra. {raciocinio}Um **modelo de raciocínio** pega o papel. Ele escreve um rascunho longo, testa caminhos, percebe erros, volta atrás, e só então responde.
 
-## Como esses modelos são construídos
+{exemplos}Exemplos são a série o, da OpenAI, como o o1, e o **DeepSeek R1**. {compute}Gastar mais trabalho na hora de responder tem nome: **test-time compute**.
 
-Existem quatro caminhos principais, e eles se combinam.
+## Como um modelo aprende a raciocinar
 
-**Um: escalar a inferência.** Fazer o modelo pensar mais na hora de responder, por exemplo gerando várias respostas e escolhendo a mais votada, ou deixando a cadeia de pensamento mais longa.
+São quatro caminhos, e dá para combinar.
 
-**Dois: aprendizado por reforço puro.** O caso famoso é o **DeepSeek R1 Zero**: treinado só com reforço, com **recompensas verificáveis**, como a resposta de matemática estar certa ou o código passar nos testes, e uma recompensa pelo formato do raciocínio. O comportamento de "pensar mais" emergiu sozinho. O algoritmo usado foi o **GRPO**, que compara um grupo de respostas para o mesmo problema entre si, sem precisar de um modelo crítico separado.
+{votacao}**Um: pensar mais na hora.** Faça a mesma pergunta para cinco pessoas e fique com a resposta que mais apareceu. O modelo pode fazer isso sozinho: gera várias respostas e escolhe a mais votada. Ou simplesmente escreve um rascunho mais longo.
 
-**Três: ajuste supervisionado mais reforço.** O **DeepSeek R1** final combinou exemplos de raciocínio de boa qualidade com aprendizado por reforço, o que deixou o raciocínio mais legível e estável.
+{gabarito}**Dois: treinar com gabarito.** Lembra do livro de matemática com as respostas no final? O aluno tenta, confere, e tenta de novo, sem precisar de professor. O modelo treina assim, por **aprendizado por reforço**. Acertou a conta, ganha ponto. O código funcionou, ganha ponto. São as **recompensas verificáveis**.
 
-**Quatro: destilação.** Um modelo grande de raciocínio gera muitos exemplos de raciocínio, e modelos menores são ajustados com eles. Assim surgem modelos de raciocínio pequenos e baratos.
+{turma}Num método chamado **GRPO**, o modelo faz várias tentativas da mesma questão, como uma turma inteira fazendo a mesma prova. As que ficaram acima da média da turma são reforçadas. {r1zero}Foi assim que nasceu o DeepSeek R1 Zero. E ninguém mandou ele pensar mais: ele descobriu sozinho que rascunho comprido dá mais ponto.
 
-## Como escrever prompts para modelos de raciocínio
+{exemplo}**Três: gabarito mais bons exemplos.** Além de treinar sozinho, o aluno vê exercícios bem resolvidos. Foi a receita do DeepSeek R1 final, que explica melhor o que pensa.
 
-As recomendações mudam em relação aos modelos comuns, e isso cai em prova.
+{caderno}**Quatro: herdar o caderno do irmão mais velho.** O irmão mais velho, um modelo grande, resolve milhares de exercícios passo a passo. O mais novo, um modelo pequeno, estuda por esse caderno. É a **destilação**, e dela saem modelos pequenos, baratos e bons de raciocínio.
 
-- **Seja simples e direto.** Diga o objetivo, as restrições e o formato da resposta.
-- **Não peça para pensar passo a passo.** Eles já fazem isso internamente; a instrução pode até atrapalhar.
-- **Use delimitadores**, como marcações de seção, para separar instruções, dados e exemplos.
-- **Dê o contexto essencial, sem exagero.** Em RAG, mande só os trechos mais relevantes; contexto demais pode confundir o raciocínio.
-- **Diga como é uma boa resposta**: critérios de sucesso claros ajudam o modelo a verificar o próprio trabalho.
+## Como falar com um modelo que já pensa
 
-## Custos e quando usar
+{chef}Imagine pedir um prato a uma cozinheira experiente. Você não diz "primeiro pegue a faca, depois segure a cebola". Isso só atrapalha. Você diz o que quer: "um almoço para seis, sem glúten, pronto ao meio-dia".
 
-Os tokens de raciocínio **custam**. Eles normalmente são cobrados como **tokens de saída**, que são os mais caros, **ocupam espaço na janela de contexto**, e muitas vezes **nem aparecem** para o usuário. A latência também é bem maior: a resposta pode levar de segundos a minutos.
+Com um modelo de raciocínio é igual.
 
-| Tarefa | Modelo indicado | Por quê |
-|---|---|---|
-| Classificar o assunto de uma mensagem | Modelo comum, pequeno | Tarefa simples; raciocínio só aumentaria custo e latência |
-| Extrair campos de um contrato | Modelo comum com saída estruturada | Precisão de formato, não de raciocínio |
-| Analisar a variação da PDD cruzando várias regras e premissas | Modelo de raciocínio | Várias etapas, contas e verificações |
-| Planejar a sequência de ações de um agente | Modelo de raciocínio para planejar, modelos comuns para executar | Planejamento é difícil; execução é simples |
-| Revisar um código complexo | Modelo de raciocínio | Exige testar hipóteses |
+{dica1}Primeiro: seja simples e direto. Diga o objetivo, os limites e o formato da resposta. {dica2}Segundo: não escreva "pense passo a passo". Ele já faz isso. {dica3}Terceiro: separe bem as partes do pedido, com títulos ou marcações. São os **delimitadores**. {dica4}E quarto: mande só o material necessário. Papel demais na mesa também confunde.
 
-Um padrão de arquitetura comum é exatamente esse da quarta linha: **o modelo de raciocínio planeja, e modelos menores e mais rápidos executam**.
+## O taxímetro
 
-## No banco: o caso do consórcio
+{taxi}Agora, o preço. Imagine um táxi em que o taxímetro roda enquanto o motorista pensa no caminho. Você paga por esse tempo, mesmo sem sair do lugar.
 
-O assistente de consórcio responde dúvidas simples com um modelo comum, barato e rápido. Mas quando um gerente pede "simule o saldo devedor desta cota com o reajuste pelo índice, a taxa de administração e o lance embutido", o sistema encaminha para um modelo de raciocínio, que faz as etapas, ou melhor ainda, planeja as etapas e chama uma ferramenta de cálculo. É o **roteamento** do módulo 1 aplicado ao raciocínio.
+{tokens}No modelo de raciocínio, o rascunho também é cobrado. Esses **tokens de raciocínio** custam como **tokens de saída**, que são os mais caros. Eles ocupam espaço na janela de contexto, e muitas vezes você nem os vê. E a resposta demora mais: de segundos a minutos.
 
-## Pegadinhas de prova
+{quando}Então a regra é: só chame quem usa papel quando a conta precisa de papel.
 
-Primeira: usar um modelo de raciocínio para tudo. Em tarefas simples, ele só aumenta custo e latência.
+{auto}
 
-Segunda: incluir "pense passo a passo" no prompt de um modelo de raciocínio. Não ajuda e pode atrapalhar.
+| Tarefa | Quem chamar |
+|---|---|
+| Dizer se uma mensagem é elogio ou reclamação | Modelo comum, pequeno |
+| Copiar nome e data de um contrato | Modelo comum |
+| Dividir uma conta com várias regras | Modelo de raciocínio |
+| Planejar uma viagem com orçamento e datas apertadas | Modelo de raciocínio |
 
-Terceira: esquecer que os tokens de raciocínio são cobrados e ocupam o contexto, mesmo quando não aparecem na resposta.
+## E no trabalho
 
-## Cenário resolvido
+{banco}No banco, "qual é o horário da agência?" vai para o modelo comum, rápido e barato. {banco2}"Quanto fica o meu saldo, com o reajuste, a taxa e o lance que eu dei?" vai para o modelo de raciocínio. Melhor ainda se ele puder usar uma calculadora. {chefe}Muitas empresas fazem assim: o modelo de raciocínio é o mestre de obras, que planeja, e modelos menores são os ajudantes, que executam.
 
-Uma equipe trocou o modelo de um classificador de mensagens por um modelo de raciocínio, e o custo mensal multiplicou, com a latência subindo para vários segundos, sem ganho de acurácia. O que aconteceu e o que fazer?
+{auto2}
 
-A tarefa é simples e não se beneficia de raciocínio, mas cada chamada passou a gerar muitos tokens de raciocínio, cobrados como saída. O certo é voltar a um modelo comum, ou pequeno, para a classificação, e reservar o modelo de raciocínio para as tarefas de várias etapas.
+## Como isso cai na prova
 
-## Resumo em um minuto
+**Pegadinha um.** Usar modelo de raciocínio para tudo. Em tarefa simples, só aumenta o custo e a demora.
 
-Modelos de raciocínio geram uma cadeia de pensamento longa antes de responder, gastando computação na inferência. São construídos combinando escala na inferência, reforço com recompensas verificáveis, como no GRPO do DeepSeek R1, ajuste supervisionado e destilação para modelos menores. Para eles, prompts devem ser simples e diretos, sem pedir passo a passo, com delimitadores e contexto essencial. Os tokens de raciocínio custam como saída e ocupam o contexto. Use-os para problemas de várias etapas, e não para tarefas simples.
+**Pegadinha dois.** Escrever "pense passo a passo" para um modelo de raciocínio. Não ajuda, e pode atrapalhar.
+
+**Pegadinha três.** Esquecer do rascunho. Ele é cobrado e ocupa a janela de contexto, mesmo sem aparecer.
+
+**Um cenário.** Uma equipe trocou o modelo que separa mensagens por assunto por um modelo de raciocínio. O custo disparou, a resposta ficou lenta, e a qualidade não mudou. O que fazer? Voltar ao modelo comum. Separar mensagens é conta de cabeça. Deixe o raciocínio para tarefas com várias etapas.
 
 ## Para memorizar
 
-- Modelo comum responde de cabeça. Modelo de raciocínio pega papel e caneta.
-- Não diga "pense passo a passo" a um modelo de raciocínio.
-- Raciocínio custa: tokens de saída, contexto e latência. Use só onde há várias etapas.
+- Modelo comum responde de cabeça. Modelo de raciocínio usa papel.
+- Com quem já sabe pensar, diga o que quer, e não como fazer.
+- O taxímetro roda no rascunho: custa como saída, ocupa contexto e demora.
 
 ## Termos-chave desta aula
 
-- **Modelo de raciocínio**: gera uma cadeia de pensamento interna antes da resposta final.
-- **Test-time compute**: gastar mais computação na hora de responder para melhorar a qualidade.
-- **Recompensa verificável**: recompensa calculada por regra, como resposta certa ou teste passando.
-- **GRPO**: reforço que compara um grupo de respostas entre si, sem modelo crítico.
-- **Destilação de raciocínio**: ajustar modelos menores com raciocínios gerados por um maior.
-- **Tokens de raciocínio**: tokens internos, cobrados como saída e que ocupam o contexto.
+- **Modelo de raciocínio**: faz um rascunho antes da resposta final.
+- **Test-time compute**: gastar mais trabalho na hora de responder. Também aparece como inference-time scaling.
+- **Recompensa verificável**: ponto dado por gabarito, sem precisar de uma pessoa avaliando.
+- **GRPO**: compara várias tentativas da mesma questão e reforça as que ficam acima da média.
+- **Destilação de raciocínio**: o modelo pequeno estuda pelo caderno do grande.
+- **Tokens de raciocínio**: o rascunho, cobrado como saída, mesmo quando não aparece.

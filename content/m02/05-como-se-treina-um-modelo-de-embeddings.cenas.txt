@@ -1,0 +1,122 @@
+== bruno quente
++ b 🧑‍🔧 50 36 36 "Bruno"
++ q ❓ 78 20 16 !pula
++ t texto 50 92 90 "primeiro dia no mercado"
+== pares verde
++ a 🍞 32 20 18
++ b 🧈 54 20 18
++ v ✅ 80 20 12
++ c ☕ 32 46 18
++ d 📜 54 46 18
++ v2 ✅ 80 46 12
++ e 🧼 32 72 18
++ f 🥩 54 72 18
++ x ❌ 80 72 12
+== depois verde
++ g 🍯 26 34 26 "geleia (nova!)"
++ p 🍞 74 34 26 "pão"
++ s seta g p 3 !ok
++ t texto 50 92 90 "ele aprendeu a lógica"
+== contrastivo azul
++ a caixa 24 22 38 "combinam" !ok
++ b caixa 74 22 38 "combinam" !ok
++ c caixa 26 62 42 "não combinam" !ruim
++ d caixa 74 62 42 "não combinam" !ruim
++ t texto 50 92 90 "juntar e afastar = contrastivo"
+== pergunta azul
++ a caixa 50 28 76 "Que horas abre a agência?" !cor
++ b caixa 50 54 76 "Atendemos a partir das dez" !ok
++ t texto 50 92 90 "palavras diferentes, mesma prateleira"
+== meias rosa
++ a 🧦 22 22 20
++ b 🧦 44 30 20
++ c 🧦 66 22 20
++ d 🧦 84 40 20
++ e 🧦 30 52 20
++ f 🧦 58 54 20 !pula
+* f
++ t texto 50 92 90 "achou 1 par, descartou 99"
+== lote azul
++ p caixa 20 44 32 "pergunta 1" !cor
++ a caixa 74 18 42 "resposta 1 ✅" !ok
++ b caixa 74 38 42 "resposta 2 ❌"
++ c caixa 74 56 42 "resposta 3 ❌"
++ d caixa 74 74 46 "…até a 100 ❌"
++ s seta p a 2 !ok
++ t texto 50 94 90 "in-batch negatives"
+== manga quente
++ m caixa 50 20 40 "manga" !cor
++ a 🥭 24 60 28 "fruta?"
++ b 👕 76 60 28 "camisa?"
++ s1 seta m a 2
++ s2 seta m b 2
+-- word2vec
+- s1
+- s2
+> m 50 60
++ t texto 50 92 90 "word2vec: um endereço só" !ruim
+-- bert
+- m
++ m1 caixa 24 22 44 "comi uma manga" !ok
++ m2 caixa 76 22 46 "rasguei a manga" !ok
+= t "BERT: depende da frase" !ok
+== vitamina rosa
++ a caixa 22 20 28 "comi"
++ b caixa 50 20 20 "uma"
++ c caixa 78 20 30 "manga"
++ l 🥤 50 56 30 !treme
++ s1 seta a l 1.5
++ s2 seta b l 1.5
++ s3 seta c l 1.5
++ t texto 50 92 90 "pooling: um endereço para a frase"
+== loja quente
++ a 👟 24 26 20
++ b 👞 50 26 20
++ c 🥾 76 26 20
++ d 👠 24 54 20
++ e 👟 50 54 20
++ f 👢 76 54 20
++ t texto 50 92 90 "10.000 pares!"
+== etapa1 azul
++ v 🧑‍💼 18 42 26 "vendedor"
++ a caixa 66 22 48 "🏷️ tênis, nº 40" !ok
++ b caixa 66 42 48 "🏷️ bota, nº 38"
++ c caixa 66 62 48 "🏷️ tênis, nº 40" !ok
++ t texto 50 92 90 "1. só as etiquetas: rápido"
+-- bi
+= t "bi-encoder: separados, já prontos"
+== etapa2 verde
++ a 🦶 32 40 30
++ m texto 52 40 10 "+"
++ b 👟 74 40 30
++ t texto 50 92 90 "2. calçar: lento e preciso"
+-- cross
+> a 42 40
+- m
+> b 60 44
+= t "cross-encoder (reranker): juntos"
+== dupla azul
++ a caixa 50 14 60 "milhões"
++ b caixa 50 44 60 "50 candidatos" !cor
++ c caixa 50 74 60 "os 3 melhores" !ok
++ s1 seta a b 3
++ s2 seta b c 3
++ x texto 85 29 30 "🏷️ etiqueta"
++ y texto 85 59 28 "👟 calçar"
+== banco verde
++ c 🙋 18 24 24
++ b balao 62 22 62 "atrasei uma parcela, perco o consórcio?"
+-- banco2
++ a caixa 50 50 76 "1º, 2º, 3º → vão para a IA"
++ d caixa 50 74 76 "7º → o trecho certo 😟" !ruim
+-- banco3
+= a "1º → o trecho certo 😀" !ok
+- d
++ t texto 50 90 90 "o reranker reordenou"
+== casa verde
++ b 🧑‍🔧 50 22 28 "Bruno"
++ p caixa 25 58 42 "pergunta do cliente" !cor
++ r caixa 75 58 42 "trecho certo" !ok
++ s seta p r 2 !ok
++ t texto 50 92 90 "treinar com pares da casa"
+== auto

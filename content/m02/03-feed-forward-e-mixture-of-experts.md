@@ -1,85 +1,77 @@
 ---
 titulo: Feed-forward, Mixture of Experts e o tamanho real de um modelo
-resumo: Onde o modelo guarda conhecimento, como funciona a mistura de especialistas, parâmetros totais versus ativos e o que isso muda em custo e memória.
+resumo: Um prédio com oito moradores que sabem fazer de tudo, e um porteiro que sabe quem chamar. É assim que funcionam muitos modelos gigantes.
 ---
-Na aula passada, você viu a reunião entre os tokens, a atenção. Agora vamos olhar para a outra metade de cada bloco, a **rede feed-forward**, e para uma arquitetura que ficou muito popular nos modelos grandes: a **mistura de especialistas**, em inglês **Mixture of Experts**, ou **MoE**. Ela muda a forma de pensar em tamanho, custo e memória, e é assunto do curso "How Transformer LLMs Work".
+Na festa das palavras, cada rodada tinha duas partes: conversar e pensar sozinho. Você já entendeu a conversa. Hoje é a vez do pensar sozinho, e de um truque que deixa modelos enormes rodarem depressa.
 
-## O problema
+## Pensar sozinho: a feed-forward
 
-Modelos maiores sabem mais, mas cada token processado passa por todos os parâmetros, o que deixa a inferência cara e lenta. A pergunta é: dá para ter um modelo com muito conhecimento, mas que gaste menos computação por token?
+{reuniao}Pense numa reunião de condomínio. Durante a reunião, todo mundo fala e escuta. {travesseiro}Mas é depois, em casa, com a cabeça no travesseiro, que você junta tudo o que ouviu com o que já sabia da vida, e chega a uma conclusão.
 
-## A analogia: a reunião, a mesa e o hospital
+{ffn}No modelo, a atenção é a reunião, e a **feed-forward** é o travesseiro. Cada palavra processa sozinha o que ouviu, usando o que o modelo aprendeu no treino. Pesquisas indicam que boa parte do conhecimento do modelo, como "Paris é a capital da França", fica guardada aí.
 
-Lembre da linha de montagem. A atenção é a **reunião**, em que os tokens trocam informação. A feed-forward é quando cada token **volta para a sua mesa** e processa sozinho o que aprendeu na reunião. Pesquisas indicam que boa parte do **conhecimento factual** do modelo fica guardada nessas camadas, como numa grande memória associativa.
+{bancada}E como ela pensa? Imagine cozinhar. Primeiro, você espalha todos os ingredientes na bancada, para ter espaço. Depois prepara. E no fim guarda tudo numa marmita só. {expande}A feed-forward faz isso com os números: **expande**, geralmente para umas quatro vezes o tamanho, transforma, e **comprime** de volta. {maior}Por precisar dessa bancada enorme, ela ocupa a maior parte dos parâmetros de um modelo comum. Parâmetros, você lembra, são os números que o modelo aprendeu.
 
-Agora imagine um **hospital**. Num modelo comum, chamado **denso**, todo paciente passa por **todos os médicos**, do cardiologista ao dermatologista, mesmo com uma simples dor de cabeça. Funciona, mas é caro.
+## O problema: chamar todo mundo para tudo
 
-Num modelo **MoE**, existe uma **recepcionista**, o **roteador**, que olha cada paciente e o encaminha para só **dois especialistas**, os mais adequados. O hospital tem muitos especialistas, e por isso sabe muito, mas cada paciente só gasta o tempo de dois.
+{vazou}Agora imagine que a pia da sua cozinha entupiu. E, no seu prédio, a regra é: para qualquer problema, vêm todos os moradores. {todos}O encanador, a enfermeira, o contador, a costureira, o professor. O problema se resolve, mas que desperdício.
 
-## Como funciona a feed-forward
+{denso}Um modelo comum funciona assim. Para cada pedacinho de texto, ele usa todos os seus parâmetros. Esse tipo de modelo se chama **denso**. Quanto maior ele é, mais sabe, só que fica mais lento e mais caro a cada palavra.
 
-Em cada bloco, depois da atenção, o vetor de cada token passa por uma pequena rede de duas camadas. A primeira **expande** a dimensão, tipicamente para umas quatro vezes o tamanho original, aplica uma **função de ativação** não linear, e a segunda camada **comprime** de volta. Como essa rede é grande e se repete em todos os blocos, ela concentra **a maior parte dos parâmetros** de um modelo denso.
+## A história: o porteiro que sabe quem chamar
 
-## Como funciona a mistura de especialistas
+{ze}No prédio da Dona Cida é diferente. Lá moram oito pessoas, cada uma boa em alguma coisa. E na portaria fica o Seu Zé, que conhece todo mundo. {chama}Você chega com o problema, ele pensa um segundo e diz: "para isso, chame o encanador do 12 e a pedreira do 31". Só dois trabalham. Os outros seis continuam descansando.
 
-Num modelo MoE, a feed-forward de cada bloco é substituída por **vários especialistas**, cada um sendo uma feed-forward própria, mais um **roteador**. Para cada token, o roteador calcula uma pontuação para cada especialista e escolhe os **k melhores**, frequentemente dois. O token passa só por eles, e as saídas são combinadas com os pesos do roteador.
+{moe}Esse prédio é um modelo **Mixture of Experts**, ou **MoE**, que quer dizer mistura de especialistas. Os moradores são os **especialistas**. O Seu Zé é o **roteador**. Para cada token, o roteador escolhe poucos especialistas, muitas vezes dois, e junta as respostas deles.
 
-O exemplo mais citado é o **Mixtral 8x7B**, da Mistral: oito especialistas por bloco, dois escolhidos por token. Ele tem cerca de **47 bilhões de parâmetros no total**, mas usa só cerca de **13 bilhões por token**.
+{ressalva}Uma ressalva para você não levar a história ao pé da letra. No modelo, ninguém define que este especialista é de encanamento e aquele é de medicina. Eles se especializam sozinhos durante o treino, e às vezes em coisas estranhas, como pontuação.
 
-Daí vem a distinção que cai em prova: **parâmetros totais** versus **parâmetros ativos**.
+## O detalhe que mais cai: trabalho não é aluguel
 
-| Aspecto | Modelo denso | Modelo MoE |
+{aluguel}Preste atenção nesta parte. Só dois moradores trabalham em cada problema. Mas os oito precisam morar no prédio, porque o próximo problema pode ser de qualquer um. Então o prédio precisa ter oito apartamentos, e não dois.
+
+{trabalho}Hora de trabalho: paga dois. Aluguel: paga oito.
+
+{memoria}No modelo é igual. A hora de trabalho é a **computação**, e ela depende só dos **parâmetros ativos**, os que foram chamados. O aluguel é a **memória** da GPU, e ela depende dos **parâmetros totais**, porque todos os especialistas precisam estar carregados.
+
+{mixtral}Um exemplo famoso é o **Mixtral 8x7B**. No total, são cerca de 47 bilhões de parâmetros. Mas cada token usa só uns 13 bilhões. Ele tem a velocidade de um modelo de 13, precisa da memória de um de 47, e costuma ter qualidade bem melhor que a de um modelo comum de 13.
+
+{fila}E tem um risco. Se o Seu Zé mandar todo mundo para o encanador, forma fila na porta dele, e os outros ficam parados. Por isso, no treino, o modelo é incentivado a dividir bem as tarefas. É o **balanceamento de carga**.
+
+## E no trabalho
+
+{banco}O banco quer rodar um modelo nos próprios computadores. Está em dúvida entre um modelo denso de 13 bilhões e um MoE com 47 bilhões no total e 13 ativos. {banco2}Os dois respondem com velocidade parecida. O MoE tende a responder melhor. Mas só cabe se houver memória de sobra. Se a GPU é pequena, fica o denso.
+
+{auto}
+
+| Pergunta | Modelo denso | Modelo MoE |
 |---|---|---|
-| Parâmetros usados por token | Todos | Só os dos especialistas escolhidos |
-| Computação por token | Proporcional ao total | Proporcional aos parâmetros ativos |
-| Memória para carregar o modelo | Proporcional ao total | Também proporcional ao total: todos os especialistas ficam na memória |
-| Conhecimento | Limitado pelo tamanho | Grande, com custo de inferência menor |
+| Quem trabalha em cada token? | Todo mundo | Só os escolhidos pelo roteador |
+| O que define a velocidade? | O tamanho total | Os parâmetros ativos |
+| O que define a memória? | O tamanho total | O tamanho total também |
 
-Repare na terceira linha: **MoE economiza computação, mas não memória**. Todos os especialistas precisam estar carregados, porque qualquer token pode precisar de qualquer um.
+## Como isso cai na prova
 
-Há também desafios. O roteador precisa **distribuir bem a carga**, senão alguns especialistas ficam sobrecarregados e outros ociosos; por isso o treino usa uma penalidade de balanceamento. E o fine-tuning de MoE é mais delicado que o de um modelo denso.
+**Pegadinha um.** "Um MoE de 47 bilhões só precisa de memória para 13, porque só usa 13 por vez." Falso. O aluguel é de todos: 47.
 
-## No banco: o caso do consórcio
+**Pegadinha dois.** "Todos os especialistas processam todos os tokens." Falso. O roteador escolhe só alguns.
 
-O banco avalia dois modelos abertos para rodar no próprio datacenter.
+**Pegadinha três.** "A maior parte dos parâmetros está na atenção." Falso. Num modelo denso, está na feed-forward, a bancada da cozinha.
 
-| Pergunta | Modelo denso de 13 bilhões | Modelo MoE com 47 bilhões totais e 13 ativos |
-|---|---|---|
-| Velocidade por token | Parecida | Parecida, porque os ativos são parecidos |
-| Qualidade esperada | Menor | Geralmente maior, porque o total é maior |
-| Memória de GPU necessária | Para 13 bilhões | Para 47 bilhões |
-| Decisão | Se a GPU é pequena | Se há memória sobrando e se busca qualidade com latência baixa |
-
-## Pegadinhas de prova
-
-Primeira: achar que um MoE de 47 bilhões precisa de pouca memória porque só usa 13 bilhões por token. Precisa de memória para os 47.
-
-Segunda: dizer que todos os especialistas processam todos os tokens. O roteador escolhe só alguns.
-
-Terceira: achar que a atenção guarda a maior parte dos parâmetros. Num modelo denso, a maior parte está nas camadas feed-forward.
-
-## Cenário resolvido
-
-Uma equipe precisa de mais qualidade sem aumentar a latência por token, e o servidor tem bastante memória de GPU sobrando. Qual opção atende melhor?
-
-Um modelo MoE: ele aumenta a capacidade total, e portanto a qualidade, mantendo a computação por token parecida com a de um modelo denso menor. A memória sobrando resolve a necessidade de carregar todos os especialistas. Trocar por um modelo denso muito maior aumentaria a latência.
-
-## Resumo em um minuto
-
-Cada bloco tem atenção e feed-forward. A feed-forward expande e comprime o vetor de cada token, concentra a maior parte dos parâmetros de um modelo denso e guarda muito do conhecimento. No MoE, a feed-forward vira vários especialistas, e um roteador escolhe poucos por token. Isso separa parâmetros totais, que definem memória e conhecimento, de parâmetros ativos, que definem a computação por token. MoE economiza computação, não memória.
+**Um cenário.** Uma equipe quer mais qualidade, sem deixar as respostas mais lentas, e tem bastante memória de GPU sobrando. O que escolher? Um MoE. Ele aumenta o número de moradores do prédio, mas continua chamando só dois por vez. Um modelo denso muito maior deixaria tudo mais lento.
 
 ## Para memorizar
 
-- Hospital: o roteador manda cada paciente só para dois especialistas.
-- Parâmetros totais definem a memória. Parâmetros ativos definem a computação por token.
-- MoE economiza computação, não memória.
+- Atenção é a reunião. Feed-forward é pensar no travesseiro.
+- MoE é o prédio com porteiro: oito moram, dois trabalham.
+- MoE economiza trabalho, e não aluguel. Economiza computação, e não memória.
 
 ## Termos-chave desta aula
 
-- **Feed-forward**: rede de duas camadas aplicada a cada token, que expande e comprime o vetor.
-- **Função de ativação**: operação não linear que permite à rede aprender padrões complexos.
-- **Modelo denso**: todos os parâmetros participam de cada token.
-- **Mixture of Experts**: vários especialistas por bloco e um roteador que escolhe alguns por token.
-- **Roteador**: componente que decide para quais especialistas cada token vai.
-- **Parâmetros ativos**: os parâmetros realmente usados por token num MoE.
-- **Balanceamento de carga**: técnica de treino para o roteador não sobrecarregar poucos especialistas.
+- **Feed-forward**: a parte em que cada token pensa sozinho; expande, transforma e comprime.
+- **Função de ativação**: a transformação feita no meio, que permite aprender coisas mais complicadas que uma linha reta.
+- **Modelo denso**: todos os parâmetros trabalham em todos os tokens.
+- **Mixture of Experts**: vários especialistas, e só alguns trabalham em cada token.
+- **Roteador**: o porteiro que escolhe os especialistas.
+- **Parâmetros ativos**: os que realmente trabalham em cada token.
+- **Balanceamento de carga**: não deixar todo o trabalho com os mesmos especialistas.

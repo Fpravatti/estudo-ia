@@ -1,77 +1,81 @@
 ---
 titulo: Como os modelos de difusão geram imagens
-resumo: Ruído adicionado e removido, a rede que prevê o ruído, passos de amostragem, condicionamento por texto, guidance e difusão latente.
+resumo: Fotos cobertas de farinha e uma pegadinha na Dona Cida explicam como a IA cria uma imagem do nada.
 ---
-Até aqui, o módulo falou de texto. Nesta aula, sobre os temas do curso "How Diffusion Models Work", vamos ver a família de modelos que gera imagens a partir de um pedido em texto, como Stable Diffusion, DALL-E e Imagen. São os **modelos de difusão**. Você não vai treinar um, mas precisa saber como funcionam, quais parâmetros controlam o resultado, e os riscos de usá-los numa empresa.
+Até aqui, o módulo falou de texto. Hoje é a vez das imagens. Você já deve ter visto fotos que parecem de verdade, mas foram criadas por IA, a partir de uma frase. Quem faz isso, na maioria das vezes, são os **modelos de difusão**. E a melhor forma de entender é com farinha.
 
-## O problema
+## A história: a Dona Cida e a farinha
 
-Gerar uma imagem do zero, pixel por pixel, com coerência, é muito difícil. As GANs, do módulo 1, tentaram fazer isso de uma vez só e eram instáveis de treinar. A difusão tem uma ideia mais simples: **não gerar de uma vez, mas limpar aos poucos**.
+{fotos}A Dona Cida tem um álbum de fotos. O neto Bruno inventa um jogo. {farinha1}Ele joga um punhado de farinha em cima de uma foto e pergunta: "vó, onde tem farinha aqui?". Ela aponta, porque ainda dá para ver quase tudo. {farinha2}Ele joga mais um punhado. Depois outro. {farinha3}Até que a foto some, e só se vê farinha.
 
-## A analogia: o restaurador de fotos no nevoeiro
+{treinou}Os dois jogam isso com milhares de fotos: cachorros, praias, bolos de aniversário. A Dona Cida fica craque numa coisa só: olhar uma foto suja e dizer o que é farinha e o que é foto.
 
-Imagine um **restaurador de fotos** que treinou de um jeito curioso. Pegaram milhões de fotos nítidas e, aos poucos, foram cobrindo cada uma com **névoa**, um pouco de cada vez, até virar só chuvisco, como uma TV fora do ar. Em cada etapa, o restaurador praticou **adivinhar quanta névoa foi colocada**.
+{pegadinha}Aí o Bruno apronta uma. Entrega uma bandeja com farinha pura, sem foto nenhuma embaixo, e diz: "vó, aqui tem a foto de um cachorro. Limpa para mim?".
 
-Depois de muito treino, ele consegue fazer o caminho inverso: recebe uma imagem que é **puro chuvisco** e, passo a passo, **remove um pouco de névoa** de cada vez, até surgir uma foto nítida. E se alguém sussurra "um carro vermelho na praia" enquanto ele trabalha, ele vai removendo a névoa **na direção** dessa descrição.
+{limpa1}Ela acredita. Tira a farinha que acha que está sobrando. {limpa2}Tira mais um pouco, procurando o cachorro. {limpa3}Mais um pouco. {surge}E de tanto tirar só o que não parece cachorro, aparece um cachorro. Um que nunca existiu.
 
-## Como funciona
+{ideia}É isso que um modelo de difusão faz. Ele não desenha a imagem de uma vez. Ele começa com pura sujeira e **limpa aos poucos**, até surgir uma imagem.
 
-**Processo de ida, ou de difusão.** No treino, a imagem recebe **ruído gaussiano** em muitos passos pequenos, centenas ou mil, até virar ruído puro. Esse processo é fixo, não é aprendido.
+## Agora com os nomes certos
 
-**A rede que prevê o ruído.** Treina-se uma rede neural para, dada uma imagem com ruído e o número do passo, **prever o ruído** que foi adicionado. Por muito tempo, a arquitetura padrão foi a **U-Net**, uma rede que comprime e depois expande a imagem; modelos mais recentes também usam Transformers no lugar dela.
+{ruido}A farinha é o **ruído**: pontinhos aleatórios, como o chuvisco da TV antiga fora do ar. Na prova, ele aparece como **ruído gaussiano**.
 
-**Processo de volta, ou amostragem.** Para gerar, começa-se de ruído puro e, a cada passo, a rede prevê o ruído e uma parte dele é subtraída. O método original, o **DDPM**, usava centenas de passos. Métodos posteriores, como o **DDIM**, geram boas imagens com bem menos passos. **Mais passos tendem a dar mais qualidade, mas levam mais tempo**.
+{ida}Jogar farinha é o **processo de difusão**. Repare: jogar farinha não exige talento nenhum. É um processo fixo, ninguém aprende nada ali.
 
-**Condicionamento por texto.** Para obedecer ao pedido, o texto é transformado em embeddings, por exemplo pelo encoder de texto do **CLIP**, aquele treinado com aprendizado contrastivo entre imagens e legendas, que você viu na aula 5. A rede que remove o ruído consulta esses embeddings por **atenção cruzada**, como o tradutor consultando o texto original.
+{prever}O que a Dona Cida aprendeu foi **prever o ruído**: apontar o que é farinha. É exatamente isso que a rede neural aprende no treino. A arquitetura clássica dessa rede se chama **U-Net**. Modelos mais novos também usam Transformers.
 
-**Guidance.** A técnica de **orientação sem classificador**, em inglês **classifier-free guidance**, compara a previsão com o texto e sem o texto, e empurra o resultado na direção do texto. A **escala de guidance** controla essa força: **alta** segue o pedido mais à risca, com menos variedade e às vezes cores exageradas; **baixa** dá mais liberdade e variedade, mas pode fugir do pedido.
+{passos}Cada passada de pano é um **passo de amostragem**. Com mais passadas, a imagem costuma ficar melhor, mas demora mais. O método original, o **DDPM**, precisava de centenas de passos. O **DDIM** consegue bons resultados com bem menos.
 
-**Difusão latente.** Trabalhar com imagens grandes, pixel por pixel, é caro. A **difusão latente**, base do Stable Diffusion, primeiro comprime a imagem num **espaço latente** menor com um **VAE**, aquele autoencoder do módulo 1, faz toda a difusão nesse espaço compacto, e no fim descomprime para a imagem final. É bem mais rápido e barato.
+## Como ela obedece ao seu pedido
 
-## Os controles que você vai ver numa API de imagem
+{pedido}O Bruno disse "cachorro", e saiu um cachorro. E se ele dissesse "gato de chapéu"? O pedido em palavras guia a limpeza. Mas, para isso, alguém precisa saber ligar palavras a imagens.
 
-| Parâmetro | O que faz | Analogia |
-|---|---|---|
-| Prompt | Descreve a imagem desejada | O sussurro ao restaurador |
-| Prompt negativo | Diz o que evitar | "Sem texto, sem pessoas" |
-| Passos de amostragem | Quantas vezes remover ruído | Mais passadas de limpeza, mais tempo |
-| Escala de guidance | Quanto seguir o texto | Quão alto é o sussurro |
-| Semente | Fixa o ruído inicial | Começar do mesmo chuvisco gera a mesma imagem |
+{clip}Imagine uma pessoa que passou a vida vendo fotos com legenda, milhões delas. Você diz "praia", e ela sabe que cara tem uma praia. Esse é o papel do **CLIP**, um modelo treinado para aproximar cada imagem da sua legenda. É o mesmo jogo de juntar pares que o Bruno aprendeu no supermercado. {cruzada}E a cada passada, a rede consulta o pedido usando a **atenção cruzada**, aquela de quem faz a legenda do filme.
 
-## No banco: o caso do consórcio
+{volume}E quanto ela obedece? Pense no Bruno falando ao lado dela. Se ele cochicha, ela limpa do jeito que quiser, e pode sair outra coisa. {grita}Se ele grita "cachorro, cachorro!", ela obedece à risca, mas sai sempre parecido, e às vezes exagerado. Esse volume é a **escala de guidance**.
 
-O marketing quer gerar ilustrações para uma campanha de consórcio de imóveis. Um modelo de difusão gera as opções em segundos. Mas entram os cuidados de IA responsável: **direitos autorais** sobre o estilo e os dados de treino; **nada de rostos de pessoas reais** ou de marcas de terceiros; **marcação de conteúdo gerado por IA**, quando aplicável; e **revisão humana** antes de publicar. E o banco precisa estar atento ao outro lado da moeda: golpistas usam essas mesmas técnicas para criar **deepfakes**, como documentos e fotos falsas em fraudes.
+## O truque da miniatura
 
-## Pegadinhas de prova
+{miniatura}Limpar um painel do tamanho de uma parede, pontinho por pontinho, levaria o dia todo. Mais esperto é fazer tudo numa miniatura, uma foto três por quatro, e só no fim ampliar. {latente}É a **difusão latente**, usada no Stable Diffusion. Quem encolhe a imagem e depois amplia é o **VAE**, que você viu no módulo 1. Fica muito mais rápido e barato.
 
-Primeira: dizer que a rede aprende o processo de adicionar ruído. Esse processo é fixo; a rede aprende a **prever e remover** o ruído.
+{auto}
 
-Segunda: achar que escala de guidance alta é sempre melhor. Ela aumenta a fidelidade ao texto, mas reduz a variedade e pode distorcer a imagem.
+| Botão do gerador de imagens | O que é na história |
+|---|---|
+| Prompt | O pedido do Bruno: "um cachorro na praia" |
+| Prompt negativo | O que ele não quer: "sem pessoas, sem texto" |
+| Passos | Quantas passadas de pano |
+| Escala de guidance | O volume da voz dele |
+| Semente | A bandeja de farinha; com a mesma bandeja e o mesmo pedido, sai a mesma imagem |
 
-Terceira: confundir difusão latente com difusão em pixels. A latente trabalha no espaço comprimido do VAE, e por isso é mais eficiente.
+## E na vida real
 
-## Cenário resolvido
+{zap}Você já recebeu no grupo da família uma foto "inacreditável" que era falsa? Imagens falsas muito realistas são chamadas de **deepfakes**, e golpistas as usam até para criar documentos. {banco}No trabalho, o lado bom é criar ilustrações para uma campanha em segundos. O cuidado é não usar o rosto de pessoas reais nem marcas dos outros, avisar que a imagem é de IA quando for o caso, e ter sempre uma pessoa revisando antes de publicar.
 
-As imagens geradas para a campanha estão bonitas, mas frequentemente ignoram partes do pedido, como "fundo azul". Qual ajuste ataca diretamente o problema?
+{auto2}
 
-Aumentar a escala de guidance, para que a geração siga o texto com mais força, e deixar o pedido mais claro, inclusive com um prompt negativo para o que não se quer. Aumentar a temperatura não se aplica, e apenas aumentar os passos melhora a nitidez, mas não necessariamente a obediência ao texto.
+## Como isso cai na prova
 
-## Resumo em um minuto
+**Pegadinha um.** "A rede aprende a colocar ruído." Falso. Jogar farinha é fixo. Ela aprende a **prever** o ruído, para poder tirar.
 
-Modelos de difusão aprendem a remover ruído. No treino, o ruído é adicionado aos poucos por um processo fixo, e uma rede, tradicionalmente uma U-Net, aprende a prever esse ruído. Na geração, parte-se do ruído puro e remove-se um pouco por passo, com amostradores como DDPM e DDIM. O texto entra por embeddings, como os do CLIP, via atenção cruzada, e o classifier-free guidance controla o quanto seguir o pedido. A difusão latente faz tudo num espaço comprimido pelo VAE, mais barato. Numa empresa, o uso exige cuidados com direitos, pessoas reais e deepfakes.
+**Pegadinha dois.** "Quanto maior a escala de guidance, melhor." Falso. Obedece mais, mas perde variedade e pode exagerar.
+
+**Pegadinha três.** "A difusão latente trabalha direto nos pixels." Falso. Ela trabalha na miniatura, e por isso é mais barata.
+
+**Um cenário.** As imagens da campanha estão bonitas, mas ignoram o "fundo azul" que foi pedido. O que ajustar? Aumentar a escala de guidance, ou seja, falar mais alto, e deixar o pedido mais claro. Só aumentar os passos melhora o acabamento, mas não garante a obediência.
 
 ## Para memorizar
 
-- Difusão é o restaurador que remove a névoa aos poucos, guiado pelo pedido.
-- Mais passos: mais qualidade e mais tempo. Guidance alto: mais fiel ao texto, menos variedade.
-- Difusão latente trabalha na imagem comprimida pelo VAE: mais rápida e barata.
+- Difusão: começar com farinha pura e limpar aos poucos.
+- Passos são as passadas de pano. Guidance é o volume da voz.
+- Difusão latente é trabalhar na miniatura e ampliar no fim.
 
 ## Termos-chave desta aula
 
-- **Processo de difusão**: adicionar ruído aos poucos, de forma fixa, no treino.
-- **Previsão de ruído**: a tarefa que a rede aprende, para depois remover o ruído.
-- **U-Net**: arquitetura clássica da rede que remove o ruído.
-- **DDPM e DDIM**: métodos de amostragem; o DDIM gera com menos passos.
-- **CLIP**: modelo que aproxima imagens e textos; fornece os embeddings do pedido.
-- **Classifier-free guidance**: técnica que controla quanto a imagem segue o texto.
-- **Difusão latente**: difusão feita no espaço comprimido por um VAE, como no Stable Diffusion.
+- **Processo de difusão**: jogar ruído aos poucos no treino; é fixo, ninguém aprende.
+- **Previsão de ruído**: o que a rede aprende, dizer o que é sujeira na imagem.
+- **U-Net**: a rede clássica que faz essa previsão.
+- **DDPM e DDIM**: formas de limpar; o DDIM precisa de menos passos.
+- **CLIP**: liga textos e imagens.
+- **Classifier-free guidance**: o volume do pedido; compara o resultado com e sem o texto, e reforça a diferença.
+- **Difusão latente**: fazer tudo na miniatura criada pelo VAE.

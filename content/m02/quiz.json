@@ -8,7 +8,7 @@
    "Desligar o streaming"
   ],
   "certa": 1,
-  "explicacao": "O processamento da entrada e a atenção crescem com o contexto, e o KV cache de cada usuário ficou muito maior. Enviar só o relevante ataca a causa."
+  "explicacao": "É como a prova com texto de quarenta páginas: o modelo lê tudo antes de começar, e o caderninho de cada usuário, o KV cache, fica enorme. Mandar só o trecho necessário ataca a causa."
  },
  {
   "pergunta": "Num mecanismo de atenção, qual afirmação descreve corretamente o papel de query, key e value?",
@@ -19,7 +19,7 @@
    "Query, key e value são o mesmo vetor, sem matrizes aprendidas"
   ],
   "certa": 0,
-  "explicacao": "A pontuação é query com key, escalada e passada pelo softmax; os pesos combinam os values. As três vêm de matrizes aprendidas."
+  "explicacao": "Pense no YouTube: a busca, query, é comparada com os títulos, keys. O que se leva é uma mistura dos conteúdos, values, com mais peso para os que combinaram mais. As três vêm de matrizes aprendidas no treino."
  },
  {
   "pergunta": "Um banco precisa de mais qualidade sem aumentar a latência por token e tem bastante memória de GPU sobrando. Qual escolha atende melhor?",
@@ -30,7 +30,7 @@
    "Um modelo encoder-only"
   ],
   "certa": 2,
-  "explicacao": "O MoE aumenta a capacidade total mantendo a computação por token parecida. A memória sobrando permite carregar todos os especialistas."
+  "explicacao": "É o prédio com porteiro: mais moradores, mas só dois chamados por vez. A qualidade sobe, a velocidade se mantém, e a memória sobrando paga o aluguel de todos os especialistas."
  },
  {
   "pergunta": "Sobre modelos Mixture of Experts, quais DUAS afirmações estão corretas?",
@@ -45,7 +45,7 @@
    0,
    1
   ],
-  "explicacao": "O roteador escolhe poucos especialistas por token, o que economiza computação. Mas todos precisam estar na memória, porque qualquer token pode precisar de qualquer um."
+  "explicacao": "No prédio do Seu Zé, só dois trabalham em cada problema, mas os oito precisam morar lá. Por isso MoE economiza computação, e não memória."
  },
  {
   "pergunta": "A busca do assistente acerta perguntas em linguagem natural, mas falha quando o gerente digita o código exato de um plano, como PLN-4521. Qual solução é a mais adequada?",
@@ -56,7 +56,7 @@
    "Busca híbrida, combinando a busca semântica com uma busca por palavra-chave como BM25"
   ],
   "certa": 3,
-  "explicacao": "Códigos são termos exatos e raros, que a busca por palavra-chave acerta e a semântica pode errar. A busca híbrida combina o melhor das duas."
+  "explicacao": "Um código não tem significado, só letras e números. A palavra-chave acerta o código, a semântica acerta as frases normais, e a busca híbrida usa as duas. Um modelo maior não daria significado ao código."
  },
  {
   "pergunta": "Uma equipe trocou o modelo de embeddings do sistema de busca por um novo, mais preciso, mas manteve os vetores dos documentos já indexados. As buscas pioraram muito. Qual é a causa?",
@@ -67,7 +67,7 @@
    "O banco vetorial precisa de mais memória"
   ],
   "certa": 0,
-  "explicacao": "Cada modelo de embeddings cria o seu próprio espaço. Ao trocar o modelo, é obrigatório reindexar todos os documentos."
+  "explicacao": "São dois supermercados diferentes: o corredor cinco de um não é o corredor cinco do outro. Trocou o modelo, é obrigatório reindexar todos os documentos."
  },
  {
   "pergunta": "O RAG traz trechos do assunto certo, mas o trecho que realmente responde fica em sétimo lugar, e só os três primeiros vão para o LLM. Qual é a melhoria mais direta?",
@@ -78,7 +78,7 @@
    "Fazer fine-tuning do LLM com os regulamentos"
   ],
   "certa": 1,
-  "explicacao": "O cross-encoder lê cada candidato junto com a pergunta e reordena com precisão, colocando o trecho certo no topo. O custo é baixo porque ele só olha poucos candidatos."
+  "explicacao": "É a loja de sapatos. As etiquetas trouxeram as caixas certas, mas falta calçar para saber qual serve melhor. O reranker lê a pergunta e cada trecho juntos e põe o melhor em primeiro. Custa pouco, porque só olha alguns."
  },
  {
   "pergunta": "Por que a arquitetura clássica de busca usa bi-encoder na primeira etapa e cross-encoder na segunda? Escolha DUAS razões.",
@@ -93,7 +93,7 @@
    0,
    1
   ],
-  "explicacao": "Velocidade na recuperação com o bi-encoder, precisão na reordenação com o cross-encoder. Por isso as duas etapas se complementam."
+  "explicacao": "Primeiro as etiquetas, que já estavam prontas e são rápidas de olhar. Depois calçar, que é preciso, mas só dá para fazer com poucos pares."
  },
  {
   "pergunta": "Qual era a principal limitação do word2vec em relação aos embeddings contextuais?",
@@ -104,7 +104,7 @@
    "Exigia modelos de raciocínio"
   ],
   "certa": 2,
-  "explicacao": "No word2vec, a palavra banco tinha o mesmo vetor em qualquer frase. Embeddings contextuais, como os do BERT, dependem do contexto."
+  "explicacao": "É o problema da manga: a fruta e a da camisa tinham um endereço só. Os embeddings contextuais, como os do BERT, leem a frase inteira e separam os sentidos."
  },
  {
   "pergunta": "Uma equipe trocou um classificador de mensagens por um modelo de raciocínio. O custo multiplicou e a latência subiu para vários segundos, sem ganho de acurácia. O que fazer?",
@@ -115,7 +115,7 @@
    "Voltar a um modelo comum ou pequeno para a classificação e reservar o modelo de raciocínio para tarefas de várias etapas"
   ],
   "certa": 3,
-  "explicacao": "Tarefas simples não se beneficiam de raciocínio, e os tokens de raciocínio são cobrados como saída. O roteamento por tipo de tarefa é a solução."
+  "explicacao": "Separar mensagens é conta de cabeça, não precisa de papel. O rascunho é cobrado como saída, e o taxímetro roda à toa. Cada tipo de tarefa deve ir para o modelo adequado."
  },
  {
   "pergunta": "Ao escrever prompts para um modelo de raciocínio, quais DUAS práticas são recomendadas?",
@@ -130,7 +130,7 @@
    0,
    2
   ],
-  "explicacao": "Modelos de raciocínio já pensam internamente. Prompts simples, com delimitadores e só o contexto essencial, funcionam melhor."
+  "explicacao": "É como pedir um almoço a uma cozinheira experiente: diga o que quer e organize bem o pedido. Explicar como cortar a cebola atrapalha, e papel demais na mesa também."
  },
  {
   "pergunta": "Como o DeepSeek R1 Zero desenvolveu comportamento de raciocínio?",
@@ -141,7 +141,7 @@
    "Com fine-tuning em textos jurídicos"
   ],
   "certa": 0,
-  "explicacao": "O R1 Zero foi treinado com reforço puro e recompensas por regra, usando o GRPO, e o comportamento de pensar mais emergiu. O R1 final combinou isso com ajuste supervisionado."
+  "explicacao": "É o aluno com o gabarito no fim do livro: tenta, confere e ganha ponto quando acerta. O GRPO compara várias tentativas da mesma questão. O R1 final somou a isso bons exemplos resolvidos."
  },
  {
   "pergunta": "As imagens de uma campanha estão bonitas, mas frequentemente ignoram partes do pedido, como o fundo azul. Qual ajuste ataca diretamente o problema?",
@@ -152,7 +152,7 @@
    "Trocar a difusão latente por difusão em pixels"
   ],
   "certa": 2,
-  "explicacao": "A escala de guidance controla o quanto a geração segue o texto. Mais passos melhoram nitidez, mas não garantem obediência ao pedido."
+  "explicacao": "Guidance é o volume da voz de quem pede. Se a imagem ignora parte do pedido, fale mais alto e mais claro. Mais passos melhoram o acabamento, mas não garantem a obediência."
  },
  {
   "pergunta": "Sobre modelos de difusão, qual afirmação está correta?",
@@ -163,7 +163,7 @@
    "Na geração, parte-se de ruído puro e a rede remove um pouco de ruído a cada passo"
   ],
   "certa": 3,
-  "explicacao": "O processo de adicionar ruído é fixo; a rede aprende a prever o ruído. Na geração, o ruído é removido passo a passo, guiado pelos embeddings do texto."
+  "explicacao": "A bandeja começa só com farinha, e a cada passada sai um pouco, até surgir a imagem. Sujar é um processo fixo; o que a rede aprende é prever o que é sujeira."
  },
  {
   "pergunta": "O banco quer usar um modelo de difusão para gerar imagens de campanha de consórcio. Quais DUAS medidas são cuidados de IA responsável adequados?",
@@ -178,6 +178,6 @@
    0,
    2
   ],
-  "explicacao": "Revisão humana e respeito a direitos, marcas e pessoas reais são cuidados básicos. Guidance é um parâmetro de qualidade, não de responsabilidade."
+  "explicacao": "Uma pessoa revisando e o respeito a direitos, marcas e rostos são cuidados básicos. Guidance é o volume do pedido: mexe na obediência da imagem, e não na responsabilidade."
  }
 ]

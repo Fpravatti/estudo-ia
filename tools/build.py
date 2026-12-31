@@ -7,6 +7,7 @@ Entrada:  content/curriculum.json
           content/pronuncia.json         (como a voz deve falar termos em inglês)
           content/mXX/NN-slug.md         (aulas; front matter simples entre ---)
           content/mXX/NN-slug.quiz.json  (perguntas de fim de aula, opcional)
+          content/mXX/NN-slug.cenas.txt  (vídeo animado da aula, opcional; ver tools/cenas.py)
           content/mXX/quiz.json          (questões do módulo)
           content/mXX/glossary.json      (opcional)
 Saída:    docs/data/*.json e docs/audio/**.mp3  (docs/ é o site publicado)
@@ -24,6 +25,8 @@ import unicodedata
 from pathlib import Path
 
 import edge_tts
+
+from cenas import MARCA, parse_cenas
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -118,7 +121,7 @@ def blocks(body: str):
     return out
 
 
-SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[\"“(*]*[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9])")
+SENT_SPLIT = re.compile(r"(?<=[.!?])\s+(?=(?:\{[a-z0-9-]+\})*[\"“(*]*[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9])")
 
 
 def segments(intro: str, body: str):
@@ -139,6 +142,14 @@ def segments(intro: str, body: str):
         else:
             for item in val:
                 segs.append({"k": "li", "b": bi, "md": item})
+    for s in segs:
+        if "md" in s:
+            tira_marcas(s)
+    # um parágrafo só com marcas passa as marcas para o trecho seguinte
+    for a, b in zip(segs, segs[1:]):
+        if a.get("md") == "":
+            b["marks"] = [(m, 0) for m, _ in a["marks"]] + b.get("marks", [])
+    segs = [s for s in segs if s.get("md") != ""]
     for s in segs:
         if s["k"] in ("th", "tr"):
             tag = "th" if s["k"] == "th" else "td"
@@ -161,6 +172,16 @@ def segments(intro: str, body: str):
     return segs
 
 
+def tira_marcas(s):
+    """Tira as marcas {cena} do texto e guarda em que palavra falada cada uma cai."""
+    s["marks"], limpo, pos = [], "", 0
+    for m in MARCA.finditer(s["md"]):
+        limpo += s["md"][pos:m.start()]
+        pos = m.end()
+        s["marks"].append((m.group(1), len(norm_tokens(fix_speech(limpo.replace("*", ""))))))
+    s["md"] = (limpo + s["md"][pos:]).strip()
+
+
 def segments_speech(segs) -> str:
     out, last_b = [], None
     for s in segs:
@@ -181,9 +202,10 @@ def norm_tokens(text: str):
 def align(segs, words, total):
     """Dá a cada trecho o instante (s) em que começa, casando as palavras
     faladas (eventos da voz) com as palavras do texto."""
-    mine, owner = [], []
+    mine, owner, first = [], [], []
     for i, s in enumerate(segs):
         toks = norm_tokens(s["speech"])
+        first.append(len(mine))
         mine += toks
         owner += [i] * len(toks)
     theirs, times = [], []
@@ -192,16 +214,19 @@ def align(segs, words, total):
             theirs.append(tok)
             times.append(w["offset"])
     start = [None] * len(segs)
+    quando = [None] * len(mine)
     sm = difflib.SequenceMatcher(None, mine, theirs, autojunk=False)
     for a, b, n in sm.get_matching_blocks():
         for k in range(n):
             si = owner[a + k]
+            quando[a + k] = times[b + k]
             if start[si] is None:
                 start[si] = times[b + k]
     # trechos sem casamento: interpola entre vizinhos
     known = [(i, t) for i, t in enumerate(start) if t is not None]
     if not known:
-        return [round(total * i / len(segs), 2) for i in range(len(segs))]
+        start = [round(total * i / len(segs), 2) for i in range(len(segs))]
+        return start, {nome: start[i] for i, s in enumerate(segs) for nome, _ in s.get("marks", [])}
     for i in range(len(segs)):
         if start[i] is None:
             prev = max(((j, t) for j, t in known if j < i), default=(0, 0.0))
@@ -210,7 +235,16 @@ def align(segs, words, total):
     for i in range(1, len(start)):  # garante ordem crescente
         start[i] = max(start[i], start[i - 1])
     start[0] = 0.0
-    return [round(t, 2) for t in start]
+    for i in range(len(segs) - 2, -1, -1):  # trecho sem fala (cabeçalho de tabela) começa junto com o seguinte
+        if not norm_tokens(segs[i]["speech"]):
+            start[i] = start[i + 1]
+    marks = {}
+    for i, s in enumerate(segs):
+        for nome, n in s.get("marks", []):
+            j = first[i] + n
+            t = next((x for x in quando[j:j + 6] if x is not None), None) if n else None
+            marks[nome] = round(max(0.0, (start[i] if t is None else max(t, start[i])) - 0.2), 2)
+    return [round(t, 2) for t in start], marks
 
 
 # ---------------------------------------------------------------- áudio
@@ -328,6 +362,17 @@ def build_questions(qs, jobs, folder, prefix, audio_prefix, where):
 
 # ---------------------------------------------------------------- build
 
+def ler_cenas(md_path, segs):
+    f = md_path.with_suffix(".cenas.txt")
+    if not f.exists():
+        return []
+    cenas = parse_cenas(f)
+    no_texto = [m for s in segs for m, _ in s.get("marks", [])]
+    nas_cenas = [p["m"] for p in cenas]
+    assert no_texto == nas_cenas, f"{f.name}: marcas diferentes do texto: {set(no_texto) ^ set(nas_cenas) or 'ordem'}"
+    return cenas
+
+
 def build():
     cur = json.loads((CONTENT / "curriculum.json").read_text(encoding="utf-8"))
     jobs = AudioJobs()
@@ -371,6 +416,7 @@ def build():
                 "summary": meta.get("resumo", ""),
                 "audio": audio,
                 "_segs": segs,
+                "_cenas": ler_cenas(f, segs),
                 "quiz": lquiz,
                 "words": len(body.split()),
             })
@@ -408,7 +454,11 @@ def build():
             segs = l.pop("_segs")
             tp = AudioJobs.timing_path(DOCS / l["audio"])
             words = json.loads(tp.read_text(encoding="utf-8")) if tp.exists() else []
-            times = align(segs, words, l["duration"])
+            times, marks = align(segs, words, l["duration"])
+            cenas = l.pop("_cenas")
+            if cenas:
+                l["video"] = sorted(({"t": marks[p["m"]], **{k: v for k, v in p.items() if k != "m"}} for p in cenas),
+                                    key=lambda p: p["t"])
             l["segs"] = [{"k": s["k"], "b": s["b"], "t": t, "h": s["html"]} for s, t in zip(segs, times)]
         all_q = quiz + [q for l in lessons for q in l["quiz"]]
         for q in all_q:

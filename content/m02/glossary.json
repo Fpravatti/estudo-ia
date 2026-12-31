@@ -1,162 +1,162 @@
 [
  [
   "Matriz de embeddings",
-  "Tabela com um vetor aprendido para cada token do vocabulário."
+  "Mesa com uma carta de números para cada token que o modelo conhece. São os números que representam o significado."
  ],
  [
   "Encoding posicional / RoPE",
-  "Informação de posição adicionada aos vetores; RoPE é a forma moderna."
+  "A senha da padaria: diz a ordem das palavras. Sem ela, \"o cachorro mordeu o homem\" seria igual ao contrário. RoPE é a versão moderna."
  ],
  [
   "Bloco Transformer",
-  "Atenção mais feed-forward, com conexões residuais e normalização, repetido muitas vezes."
+  "Uma rodada da festa: conversar (atenção) e pensar sozinho (feed-forward). Repete dezenas de vezes."
  ],
  [
   "Conexão residual",
-  "Soma a entrada à saída de cada subcamada para não perder informação."
+  "Cada convidado guarda a carta original e só acrescenta anotações, para não perder informação."
  ],
  [
   "Cabeça de linguagem",
-  "Transforma o vetor final em um logit por token do vocabulário."
+  "Quem anuncia as apostas: dá uma nota (logit) para cada próxima palavra possível."
  ],
  [
   "Custo quadrático da atenção",
-  "Cada token compara com todos: dobrar o contexto quadruplica o custo."
+  "Os cumprimentos da festa: dobrou o texto, quadruplicou o trabalho da atenção."
  ],
  [
   "FlashAttention",
-  "Reorganiza o cálculo da atenção para usar melhor a memória da GPU."
+  "A mesma conta da atenção, com o mesmo resultado, usando melhor a memória da GPU."
  ],
  [
   "Grouped-query attention",
-  "Cabeças compartilham keys e values para reduzir o KV cache."
+  "Grupos de conversa dividem o mesmo caderninho (KV cache), para gastar menos memória."
  ],
  [
   "Query, key, value",
-  "A pergunta, a etiqueta comparada e o conteúdo entregue na atenção."
+  "YouTube: o que eu digito (query), o título do vídeo (key) e o conteúdo (value)."
  ],
  [
   "Produto escalar escalado",
-  "Pontuação dividida pela raiz da dimensão para estabilizar o softmax."
+  "A nota da comparação entre query e key, com o volume baixado pela raiz da dimensão, para ninguém gritar mais que os outros."
  ],
  [
   "Máscara causal",
-  "Impede um token de olhar para os posteriores no decoder."
+  "Regra do sem spoiler: um token não vê os que vêm depois."
  ],
  [
   "Multi-head attention",
-  "Várias atenções em paralelo, cada uma com relações diferentes."
+  "A família vendo o mesmo jogo: várias atenções juntas, cada uma reparando numa coisa."
  ],
  [
   "Atenção cruzada",
-  "Queries de uma sequência, keys e values de outra."
+  "Quem faz a legenda olhando para o filme: queries de um texto, keys e values de outro."
  ],
  [
   "Feed-forward",
-  "Rede aplicada a cada token; concentra a maior parte dos parâmetros densos."
+  "Pensar no travesseiro depois da reunião: cada token processa sozinho. Tem a maior parte dos parâmetros de um modelo denso."
  ],
  [
   "Mixture of Experts (MoE)",
-  "Vários especialistas por bloco e um roteador que escolhe poucos por token."
+  "O prédio com porteiro: vários especialistas moram lá, e o roteador chama só alguns para cada token."
  ],
  [
   "Parâmetros totais vs ativos",
-  "Totais definem memória; ativos definem computação por token."
+  "Totais são o aluguel (memória, paga todos). Ativos são a hora de trabalho (computação, paga só os chamados)."
  ],
  [
   "Mixtral 8x7B",
-  "MoE com ~47 bilhões totais e ~13 bilhões ativos por token."
+  "MoE famoso: cerca de 47 bilhões de parâmetros no total e 13 bilhões ativos por token."
  ],
  [
   "Similaridade de cosseno",
-  "Mede o ângulo entre vetores; a medida mais comum para texto."
+  "Mede se dois embeddings apontam para o mesmo lado, sem ligar para o tamanho do braço."
  ],
  [
   "BM25",
-  "Algoritmo clássico de busca por palavra-chave."
+  "Busca por palavra-chave, como procurar \"João\" na agenda do celular. Ótima para códigos e nomes."
  ],
  [
   "Busca híbrida",
-  "Palavra-chave mais semântica, combinadas."
+  "Palavra-chave e significado juntos: acerta tanto o código exato quanto o sinônimo."
  ],
  [
   "MTEB",
-  "Ranking público de modelos de embeddings."
+  "Ranking público para começar a comparar modelos de embeddings."
  ],
  [
   "Reindexar",
-  "Gerar de novo os embeddings de todos os documentos após trocar o modelo."
+  "Mudar de supermercado: trocou o modelo de embeddings, precisa criar todos os endereços de novo."
  ],
  [
   "Word2vec",
-  "Um vetor por palavra, sem contexto."
+  "Um endereço fixo por palavra. A manga fruta e a manga da camisa ficam no mesmo lugar."
  ],
  [
   "Embedding contextual",
-  "O vetor da palavra depende da frase."
+  "O endereço da palavra depende da frase, como no BERT. Resolve o problema da manga."
  ],
  [
   "Pooling",
-  "Juntar os vetores dos tokens num vetor da frase."
+  "A vitamina no liquidificador: junta os endereços das palavras em um só para a frase."
  ],
  [
   "Aprendizado contrastivo",
-  "Aproxima pares que combinam e afasta os que não combinam."
+  "O treino do Bruno: aproximar os pares que combinam e afastar os que não combinam."
  ],
  [
   "In-batch negatives",
-  "Usar as respostas dos outros pares do lote como negativos."
+  "O truque das meias: as respostas das outras perguntas do lote servem de exemplo errado."
  ],
  [
   "Bi-encoder",
-  "Codifica pergunta e documento separadamente; rápido para recuperar."
+  "Olhar a etiqueta da caixa de sapato: rápido, preparado antes, serve para milhões."
  ],
  [
   "Cross-encoder / reranker",
-  "Lê pergunta e documento juntos; preciso para reordenar."
+  "Calçar o sapato: lê pergunta e documento juntos. Preciso e lento, só para poucos."
  ],
  [
   "Test-time compute",
-  "Mais computação na hora de responder, como nos modelos de raciocínio."
+  "Pegar papel e caneta: gastar mais trabalho na hora de responder."
  ],
  [
   "Recompensa verificável",
-  "Recompensa por regra: resposta certa, teste passando."
+  "O gabarito no fim do livro: ponto dado por regra, sem precisar de uma pessoa avaliando."
  ],
  [
   "GRPO",
-  "Reforço que compara um grupo de respostas, sem modelo crítico."
+  "Uma turma fazendo a mesma prova: reforça as tentativas acima da média do grupo."
  ],
  [
   "Destilação de raciocínio",
-  "Ajustar modelos menores com raciocínios de um maior."
+  "O modelo pequeno estuda pelo caderno do irmão mais velho, o modelo grande."
  ],
  [
   "Tokens de raciocínio",
-  "Tokens internos, cobrados como saída e que ocupam contexto."
+  "O taxímetro do rascunho: cobrados como saída e ocupam contexto, mesmo sem aparecer."
  ],
  [
   "Difusão",
-  "Gerar removendo ruído passo a passo."
+  "Começar com farinha pura (ruído) e limpar aos poucos, até surgir uma imagem."
  ],
  [
   "U-Net",
-  "Rede clássica que prevê o ruído na difusão."
+  "A rede clássica que aponta o que é ruído na imagem."
  ],
  [
   "DDPM / DDIM",
-  "Métodos de amostragem; o DDIM usa menos passos."
+  "Formas de fazer a limpeza. O DDIM precisa de bem menos passadas que o DDPM."
  ],
  [
   "CLIP",
-  "Aproxima imagens e textos; fornece embeddings do pedido."
+  "Liga imagens a textos, como quem passou a vida vendo fotos com legenda."
  ],
  [
   "Classifier-free guidance",
-  "Controla o quanto a imagem segue o texto."
+  "O volume da voz de quem pede: alto obedece mais e varia menos."
  ],
  [
   "Difusão latente",
-  "Difusão no espaço comprimido por um VAE, como no Stable Diffusion."
+  "Trabalhar na miniatura criada pelo VAE e ampliar no fim. Mais rápido e barato."
  ]
 ]

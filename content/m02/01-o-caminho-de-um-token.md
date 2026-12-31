@@ -1,84 +1,79 @@
 ---
 titulo: O caminho de um token dentro do LLM
-resumo: Do texto à próxima palavra: tokenizador, embeddings, posição, blocos Transformer, cabeça de linguagem e por que contexto longo custa caro.
+resumo: Uma festa em que os convidados são as palavras. Entenda o que acontece entre a sua pergunta e a próxima palavra que o ChatGPT escreve.
 ---
-Bem-vindo ao módulo 2. No módulo 1, você viu o LLM de fora: o que ele faz, como é treinado e como escolher um. Agora vamos abrir a caixa e seguir uma frase desde o momento em que entra no modelo até a escolha da próxima palavra. Esse conhecimento é o que diferencia quem só usa uma API de quem consegue explicar por que uma aplicação está lenta, cara ou errando.
+Bem-vindo ao módulo 2. Aqui a gente abre a caixa e olha dentro do modelo. Você não precisa saber nada de tecnologia: em cada aula, primeiro vem uma história do dia a dia, e só depois o nome técnico.
 
-## O problema
+## Comece com uma brincadeira
 
-Quando o assistente de consórcio demora para responder uma pergunta com um regulamento inteiro no prompt, ou quando a conta da GPU dispara com contextos longos, a causa está dentro do modelo. Para tomar boas decisões de arquitetura, você precisa saber o que acontece com cada token lá dentro.
+{frase}Complete a frase: "no churrasco de domingo, o meu tio queimou a...". {carne}Você pensou em "carne", não foi? Talvez "linguiça". Talvez "mão". {nunca}Mas com certeza não pensou em "geladeira".
 
-## A analogia: a linha de montagem
+{cabeca}Repare no que a sua cabeça fez, em menos de um segundo. Entendeu cada palavra. Percebeu que "churrasco" e "queimou" eram as pistas importantes. E escolheu a continuação mais provável.
 
-Pense no LLM como uma **linha de montagem** numa fábrica.
+{teclado}O teclado do seu celular faz uma versão simples disso, quando sugere três palavras em cima das teclas. {llm}O ChatGPT faz a mesma coisa, só que muito melhor. Um LLM é um completador de frases gigante. Nesta aula, vamos ver o que acontece lá dentro, entre a sua pergunta e a próxima palavra.
 
-Na entrada, o texto é cortado em peças de Lego, os **tokens**. Cada peça recebe uma **ficha** com centenas ou milhares de números que descrevem o que ela significa: é o **embedding**. Na ficha também é carimbada a **posição** da peça na fila, porque "o cliente pagou o banco" e "o banco pagou o cliente" têm as mesmas peças em ordem diferente.
+## A história: a festa das palavras
 
-Depois, as fichas passam por uma sequência de **estações de trabalho** iguais, uma depois da outra, que são os **blocos Transformer**. Em cada estação acontecem duas coisas: primeiro uma **reunião**, em que cada ficha conversa com as outras para entender o contexto, que é a **atenção**; depois cada ficha volta para a **sua mesa** e é processada sozinha, que é a **rede feed-forward**. A cada estação, a ficha sai um pouco mais rica em significado.
+{casa}Imagine que a Dona Cida vai dar uma festa, e os convidados são as palavras da frase. A festa tem cinco momentos.
 
-No fim da linha, a última ficha vai para o **balcão de saída**, a **cabeça de linguagem**, que transforma a ficha em uma nota para cada token possível do vocabulário. Dali sai a próxima peça.
+{porta}**Momento um: a porta.** As palavras chegam em fila. As compridas são cortadas em pedaços, como uma pizza cortada em fatias. {corte}"Churrasqueira", por exemplo, pode virar "churras" e "queira". Cada pedaço é um **token**, a peça de Lego que você conheceu no módulo 1.
 
-## Como funciona, etapa por etapa
+{carta}**Momento dois: a carta.** Na entrada, cada convidado ganha uma carta de Super Trunfo, aquele jogo em que cada carta tem várias notas. A carta de "churrasco" diria: comida, nota nove. Festa, nota oito. Tristeza, nota um. {carta2}A carta de "linguiça" teria notas parecidas. {carta3}A de "geladeira", notas bem diferentes.
 
-**Etapa um: tokenização.** O texto vira uma lista de identificadores de tokens, como você viu no módulo 1.
+{embedding}Essa carta cheia de números é o **embedding**. Numa carta de verdade, são centenas ou milhares de notas. E ninguém escreveu essas notas à mão: o modelo aprendeu sozinho, lendo muito texto. Os nomes "comida" e "festa" são só para a gente imaginar; na carta real, só existem os números.
 
-**Etapa dois: embeddings de token.** O modelo tem uma grande tabela, a **matriz de embeddings**, com uma linha para cada token do vocabulário. Cada token é trocado pelo seu vetor. Esses vetores são aprendidos no treino.
+{senha}**Momento três: a senha.** Cada convidado pega uma senha numerada, como na fila da padaria. Por quê? {ordem1}Porque "o cachorro mordeu o homem" {ordem2}e "o homem mordeu o cachorro" têm exatamente as mesmas palavras. Só a ordem muda, e muda tudo. {posicao}Essa senha é a **informação de posição**.
 
-**Etapa três: informação de posição.** A atenção, sozinha, não sabe a ordem das palavras. Então o modelo adiciona a posição. O Transformer original somava um padrão fixo de ondas, o **encoding posicional senoidal**. Os modelos atuais usam com frequência uma técnica chamada **RoPE**, embeddings de posição rotativos, que codificam a distância relativa entre tokens e funcionam melhor em contextos longos.
+{salao}**Momento quatro: as rodadas de conversa.** Na sala, acontecem várias rodadas, e cada rodada tem duas partes. {conversa}Na primeira, os convidados conversam. "Queimou" descobre que está ao lado de "churrasco", e entende que o assunto é comida, e não um incêndio. Essa conversa é a **atenção**. {sozinho}Na segunda, cada um vai para um cantinho e pensa sozinho no que ouviu. Essa parte se chama **feed-forward**.
 
-**Etapa quatro: a pilha de blocos.** O mesmo tipo de bloco se repete dezenas de vezes. Cada bloco tem duas subcamadas. A **atenção**, que mistura informação entre os tokens. E a **feed-forward**, uma rede neural pequena aplicada a cada token separadamente. Em volta de cada subcamada há duas peças de engenharia que deixam o treino estável: a **conexão residual**, que soma a entrada à saída para a informação original não se perder, e a **normalização de camada**, que mantém os números numa escala saudável.
+{bloco}Uma rodada completa, conversa mais reflexão, é um **bloco Transformer**. Um modelo grande repete isso dezenas de vezes. A cada rodada, todos entendem melhor a frase.
 
-**Etapa cinco: a cabeça de linguagem.** O vetor final do último token é multiplicado por uma matriz que produz um **logit para cada token do vocabulário**. O softmax transforma em probabilidades, e os parâmetros de inferência que você já conhece, temperatura, top-k e top-p, escolhem o próximo token.
+{palpite}**Momento cinco: o palpite.** No fim, o último convidado, que já ouviu todo mundo, anuncia as apostas para a próxima palavra. {apostas}"Carne", oitenta e dois por cento. "Linguiça", dez por cento. "Mão", sete por cento. "Geladeira", quase zero. Os números são inventados, mas a ideia é essa. Quem faz esse anúncio é a **cabeça de linguagem**.
 
-**Etapa seis: repetir.** O token escolhido entra no fim da sequência e tudo se repete. Para não recalcular o que já foi feito, o servidor guarda as chaves e os valores da atenção dos tokens anteriores, o **KV cache**.
+{repete}A palavra escolhida entra na festa como nova convidada, e tudo recomeça para descobrir a palavra seguinte. É por isso que o ChatGPT vai escrevendo aos poucos na sua tela: um pedaço de cada vez.
 
-## Por que contexto longo custa caro
+## Por que texto comprido custa caro
 
-Aqui está um ponto que cai em prova de arquitetura. Na atenção, **cada token olha para todos os outros**. Com mil tokens, são um milhão de comparações. Com dez mil tokens, cem milhões. O custo da atenção cresce com o **quadrado** do tamanho da sequência. Além disso, o KV cache cresce na mesma proporção do contexto e ocupa memória da GPU.
+{abraco}Agora pense nos cumprimentos da festa. Se cada convidado cumprimenta todos os outros, com dez convidados são uns cem cumprimentos. {abraco2}Com cem convidados, são dez mil. A festa ficou dez vezes maior, e os cumprimentos, cem vezes.
 
-Por isso existem várias otimizações, que você vai ouvir citadas. A **FlashAttention** reorganiza o cálculo para usar melhor a memória da GPU, sem mudar o resultado. A **atenção com consultas agrupadas**, em inglês **grouped-query attention**, faz várias cabeças de atenção compartilharem as mesmas chaves e valores, o que reduz o KV cache. E a própria quantização do cache economiza memória.
+{quadrado}Na atenção é igual, porque cada token se compara com os outros. Dobrou o texto, quadruplicou o trabalho. O nome técnico disso é **custo quadrático**.
 
-Na prática, para o engenheiro de IA, a lição é: **contexto não é de graça**. Mandar o regulamento inteiro em toda pergunta deixa a resposta mais lenta e mais cara, mesmo que caiba na janela.
+{caderno}E tem um segundo custo, a memória. Para não perguntar tudo de novo a cada palavra nova, o modelo mantém um caderninho com o que cada convidado já disse. Esse caderninho é o **KV cache**. Quanto mais convidados, mais grosso o caderno, e mais memória da placa de vídeo, a GPU, ele ocupa.
 
-## No banco: o caso do consórcio
+{leitura}E uma última cena, que você conhece da escola. Se a questão da prova tem um texto de uma página, você começa a responder logo. Se o texto tem quarenta páginas, demora. Com o modelo é igual: ele lê tudo antes de escrever a primeira palavra. Essa espera é o **tempo até o primeiro token**.
 
-| Sintoma no assistente de consórcio | O que está acontecendo por dentro | O que fazer |
-|---|---|---|
-| Demora para começar a responder | O modelo precisa processar todo o prompt antes do primeiro token | Enviar só os trechos relevantes, com RAG |
-| Custo de GPU alto com conversas longas | Atenção cresce com o quadrado do contexto e o KV cache cresce junto | Resumir o histórico e limitar o contexto |
-| Confunde "o cliente pagou o banco" com o contrário | A posição dos tokens é o que diferencia | É papel do encoding posicional; o modelo já trata isso |
-| Resposta gerada devagar, token a token | Geração autorregressiva, um token por vez | Streaming para a experiência, respostas mais curtas |
+## E no trabalho
 
-## Pegadinhas de prova
+{banco}Um cliente pergunta ao assistente do banco: "posso usar o meu consórcio para comprar um carro usado?". A resposta está em um parágrafo do regulamento. {errado}Se o sistema manda o regulamento inteiro junto com a pergunta, é como obrigar alguém a ler quarenta páginas para responder uma linha. Fica lento e caro. {certo}Se manda só o parágrafo certo, a resposta vem rápida e barata. Buscar e mandar só o trecho certo é o trabalho do **RAG**, que você conheceu no módulo 1.
 
-Primeira: achar que a atenção, sozinha, entende a ordem das palavras. Sem a informação de posição, a frase vira um saco de palavras.
+{auto}
 
-Segunda: achar que o custo do contexto cresce em linha reta. Na atenção padrão, ele cresce com o quadrado do comprimento.
+## Como isso cai na prova
 
-Terceira: confundir a matriz de embeddings da entrada com um modelo de embeddings para busca semântica. A primeira é uma peça interna do LLM; o segundo é um modelo especializado, assunto da aula 4.
+A prova fala uma linguagem mais técnica. O truque é traduzir cada frase para a festa.
 
-## Cenário resolvido
+**Pegadinha um.** "A atenção, sozinha, entende a ordem das palavras." Falso. Quem dá a ordem é a senha da padaria. Na prova, ela se chama **encoding posicional**, e a versão moderna mais comum é o **RoPE**.
 
-Uma equipe aumentou o contexto enviado ao assistente de cinco mil para quarenta mil tokens, colocando regulamentos inteiros no prompt. A qualidade não melhorou, o tempo até o primeiro token piorou muito, e a GPU começou a ficar sem memória com poucos usuários simultâneos. Qual é a explicação e a melhor correção?
+**Pegadinha dois.** "Se o contexto dobra, o custo da atenção dobra." Falso. Ele quadruplica. Lembre dos cumprimentos.
 
-O tempo até o primeiro token cresce com o tamanho da entrada, a atenção cresce com o quadrado do contexto, e o KV cache de cada usuário ficou oito vezes maior. A correção é voltar a enviar só os trechos relevantes, com RAG, em vez de documentos inteiros. Trocar por uma GPU maior trata o sintoma, e não a causa.
+**Pegadinha três.** "A tabela de embeddings de dentro do LLM é igual a um modelo de embeddings para busca." Falso. A primeira é a mesa de cartas na entrada da festa, uma peça interna. O segundo é um modelo à parte, feito para comparar textos, e é o assunto da aula 4.
 
-## Resumo em um minuto
-
-O texto vira tokens, cada token vira um vetor pela matriz de embeddings, e a posição é adicionada, hoje muitas vezes com RoPE. Os vetores passam por uma pilha de blocos, cada um com atenção, que mistura informação entre tokens, e feed-forward, que processa cada token, com conexões residuais e normalização. A cabeça de linguagem gera um logit por token do vocabulário, e a geração se repete token a token, com o KV cache evitando retrabalho. A atenção custa o quadrado do contexto, e por isso contexto longo é caro.
+**Um cenário.** Uma equipe mandava cinco mil tokens por pergunta e passou a mandar quarenta mil. Agora a resposta demora a começar, e a GPU fica sem memória com poucos usuários. O que fazer? Mandar menos texto, só os trechos relevantes, com RAG. O texto ficou oito vezes maior, e o caderninho de cada usuário também. Comprar uma GPU maior trata o sintoma, e não a causa.
 
 ## Para memorizar
 
-- Linha de montagem: peça, ficha, carimbo de posição, estações com reunião e mesa, balcão de saída.
-- Atenção é a reunião entre tokens. Feed-forward é o trabalho de cada um na sua mesa.
-- Contexto não é de graça: o custo da atenção cresce com o quadrado do tamanho.
+- Festa das palavras: porta, carta, senha, rodadas de conversa e palpite.
+- Em cada rodada, primeiro conversa, depois pensa sozinho: atenção e feed-forward.
+- Dobrou o texto, quadruplicou o trabalho da atenção.
 
 ## Termos-chave desta aula
 
-- **Matriz de embeddings**: tabela com um vetor aprendido para cada token do vocabulário.
-- **Encoding posicional**: informação de posição adicionada aos vetores; o RoPE é a forma moderna mais comum.
-- **Bloco Transformer**: atenção mais feed-forward, repetido dezenas de vezes.
-- **Conexão residual**: soma a entrada à saída de cada subcamada, para não perder informação.
-- **Normalização de camada**: mantém os valores numa escala estável.
-- **Cabeça de linguagem**: transforma o vetor final em um logit por token do vocabulário.
-- **Grouped-query attention**: cabeças de atenção compartilham chaves e valores para reduzir o KV cache.
+- **Matriz de embeddings**: a mesa com uma carta de números para cada token que o modelo conhece.
+- **Encoding posicional**: a senha da padaria, que diz a ordem. O Transformer original usava um padrão fixo de ondas, o **encoding senoidal**; o RoPE é a versão moderna mais comum.
+- **Bloco Transformer**: uma rodada de atenção mais feed-forward, repetida dezenas de vezes.
+- **Cabeça de linguagem**: quem dá uma nota, chamada logit, para cada próxima palavra possível.
+- **KV cache**: o caderninho do que já foi dito, que evita refazer contas e ocupa memória.
+- **Conexão residual**: cada convidado guarda a carta original e só acrescenta anotações, para não esquecer quem é.
+- **Normalização de camada**: mantém os números numa faixa parecida, como quem ajusta todas as receitas para a mesma medida, para o treino ficar estável.
+- **FlashAttention**: faz a mesma conta da atenção, com o mesmo resultado, usando melhor a memória da GPU.
+- **Grouped-query attention**: grupos de conversa dividem o mesmo caderninho, para gastar menos memória.

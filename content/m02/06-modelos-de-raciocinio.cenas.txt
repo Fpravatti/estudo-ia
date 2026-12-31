@@ -1,0 +1,118 @@
+== dois azul
++ a texto 50 36 80 "2 + 2 = 4"
++ b ⚡ 50 62 20 !pulsa
++ t texto 50 92 90 "de cabeça"
+== conta quente
++ a 🍖 24 24 22 "R$ 240"
++ b 🍺 76 24 22 "R$ 60"
++ p1 👨 12 64 14
++ p2 👩 27 64 14
++ p3 🧔 42 64 14
++ p4 👱 57 64 14
++ p5 👴 72 64 14
++ p6 👧 88 64 14 "Ana 🚫🍺"
++ t texto 50 93 90 "total: R$ 300"
+== papel quente
++ p 📝 50 40 44 !treme
+-- passo1
+> p 16 16 20
++ a caixa 58 18 70 "comida: 240 ÷ 6 = 40"
+-- passo2
++ b caixa 58 38 70 "cerveja: 60 ÷ 5 = 12"
+-- passo3
++ c caixa 50 60 84 "Ana 40 · os outros 52" !cor
+-- confere
++ d caixa 50 80 84 "5 × 52 + 40 = 300 ✅" !ok
+== comum azul
++ a 🤖 28 34 30 "modelo comum"
++ q 🤔 74 34 28
++ t texto 50 92 90 "tudo de cabeça" !ruim
+-- raciocinio
+- q
++ p 📝 74 34 30 !treme
+= a "modelo de raciocínio"
+= t "faz rascunho antes" !ok
+== exemplos azul
++ a caixa 50 26 70 "o1 (OpenAI)"
++ b caixa 50 48 70 "DeepSeek R1"
+-- compute
++ t texto 50 82 90 "test-time compute = pensar mais na hora"
+== votacao verde
++ a 🙋 12 30 17 "52"
++ b 🙋‍♂️ 31 30 17 "52"
++ c 🙋 50 30 17 "48"
++ d 🙋‍♂️ 69 30 17 "52"
++ e 🙋 88 30 17 "60"
++ r caixa 50 68 50 "52 venceu" !ok
++ t texto 50 92 90 "1. a mais votada"
+== gabarito azul
++ a 📖 28 34 30 "gabarito no final"
++ b 🧑‍🎓 72 34 30
++ c caixa 50 72 60 "acertou = +1 ponto" !ok
++ t texto 50 92 90 "2. recompensa verificável"
+-- turma
+- a
+- b
+- c
++ l1 barra 50 16 80 "tentativa 1|90|✅" !ok
++ l2 barra 50 32 80 "tentativa 2|30|❌" !ruim
++ l3 barra 50 48 80 "tentativa 3|75|✅" !ok
++ l4 barra 50 64 80 "tentativa 4|20|❌" !ruim
+= t "GRPO: reforça as acima da média"
+-- r1zero
+= t "DeepSeek R1 Zero"
+== exemplo verde
++ a 🧑‍🎓 26 38 30
++ m texto 50 38 10 "+"
++ b 📗 74 38 30 "exercícios resolvidos"
++ t texto 50 92 90 "3. DeepSeek R1"
+== caderno quente
++ a 👨 22 36 32 "modelo grande"
++ b 👦 80 40 24 "modelo pequeno"
++ c 📒 50 34 18 !pula
++ s seta a b 2 !cor
+> c 50 20
++ t texto 50 92 90 "4. destilação"
+== chef quente
++ c 👩‍🍳 22 36 30
++ a balao 68 20 56 "pegue a faca, segure a cebola…" !ruim
++ b balao 68 58 56 "almoço para 6, sem glúten, meio-dia" !ok
+== dica1 azul
++ a caixa 50 18 86 "✅ simples e direto" !ok
+-- dica2
++ b caixa 50 38 86 "🚫 “pense passo a passo”" !ruim
+-- dica3
++ c caixa 50 58 86 "✅ separe as partes" !ok
+-- dica4
++ d caixa 50 78 86 "✅ só o necessário" !ok
+== taxi quente
++ a 🚕 50 34 40 !treme
++ q 💭 80 16 16
++ b caixa 50 72 50 "R$ 12,50… 13,00…" !ruim
+-- tokens
+= b "rascunho = tokens de saída" !ruim
++ t texto 50 92 90 "você paga pelo que não vê"
+-- quando
+- a
+- q
+- b
++ x caixa 27 36 44 "2 + 2"
++ y caixa 74 36 46 "conta do churrasco"
++ x2 ⚡ 27 62 18 "de cabeça"
++ y2 📝 74 62 18 "papel"
+= t "papel só quando precisa"
+== auto
+== banco verde
++ a balao 50 18 80 "qual é o horário da agência?"
++ a2 caixa 50 38 60 "⚡ modelo comum" !ok
+-- banco2
++ b balao 50 62 80 "saldo com reajuste, taxa e lance?"
++ b2 caixa 50 84 66 "📝 modelo de raciocínio" !cor
+== chefe quente
++ a 👷 50 22 26 "planeja"
++ b 🧑‍🔧 20 66 20 "executa"
++ c 🧑‍🔧 50 66 20 "executa"
++ d 🧑‍🔧 80 66 20 "executa"
++ s1 seta a b 2
++ s3 seta a d 2
+== auto2

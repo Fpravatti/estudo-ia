@@ -1,14 +1,14 @@
 [
  {
-  "pergunta": "Na analogia da biblioteca, o que é a key?",
+  "pergunta": "A Júlia digita bolo de cenoura no YouTube, compara os títulos e assiste ao conteúdo. O que é a key nessa história?",
   "opcoes": [
-   "A pergunta que o token leva",
-   "A etiqueta na lombada, o que cada token oferece para ser encontrado",
-   "O conteúdo entregue",
-   "O número da página"
+   "O que ela digitou na busca",
+   "O título de cada vídeo, que é comparado com a busca",
+   "O conteúdo do vídeo",
+   "O número de curtidas do vídeo"
   ],
   "certa": 1,
-  "explicacao": "A query é a pergunta, a key é a etiqueta comparada com a pergunta, e o value é o conteúdo entregue."
+  "explicacao": "A key é o título, a etiqueta que cada palavra mostra. O que ela digitou é a query, e o conteúdo do vídeo é o value."
  },
  {
   "pergunta": "Por que as pontuações de atenção são divididas pela raiz quadrada da dimensão das keys?",
@@ -19,7 +19,7 @@
    "Para economizar memória da GPU"
   ],
   "certa": 0,
-  "explicacao": "Com vetores grandes, os produtos escalares ficam enormes e o softmax fica extremo. Dividir pela raiz da dimensão mantém os valores numa faixa saudável."
+  "explicacao": "É baixar o volume da sala para ouvir todo mundo. Sem isso, as notas ficam enormes, uma palavra grita mais alto que todas, e o treino fica instável."
  },
  {
   "pergunta": "O que a máscara causal faz num modelo decoder?",
@@ -30,7 +30,7 @@
    "Junta as cabeças de atenção"
   ],
   "certa": 2,
-  "explicacao": "Na geração, o futuro ainda não existe. A máscara anula a atenção para tokens posteriores, tornando a atenção causal."
+  "explicacao": "É a regra do sem spoiler: no capítulo dez, você não sabe o que acontece no onze. Cada token só olha para os que vieram antes."
  },
  {
   "pergunta": "Na atenção cruzada de um modelo encoder-decoder, de onde vêm as queries e as keys e values?",
@@ -41,6 +41,6 @@
    "Queries do decoder, keys e values do encoder"
   ],
   "certa": 3,
-  "explicacao": "O decoder, que está escrevendo, pergunta; o encoder, que leu o original, oferece as keys e values. É o tradutor consultando o texto original."
+  "explicacao": "Pense em quem faz a legenda de um filme. Quem escreve, o decoder, faz as perguntas. O original, lido pelo encoder, fornece as keys e os values."
  }
 ]

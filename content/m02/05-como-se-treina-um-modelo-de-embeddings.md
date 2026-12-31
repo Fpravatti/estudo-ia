@@ -1,86 +1,74 @@
 ---
 titulo: Como se treina um modelo de embeddings
-resumo: Do word2vec ao BERT, embeddings de frases, aprendizado contrastivo, bi-encoder versus cross-encoder e quando usar um reranker.
+resumo: Quem arrumou as prateleiras? O Bruno aprende juntando pares, e uma loja de sapatos explica o bi-encoder e o cross-encoder.
 ---
-Nesta aula, sobre os temas do curso "Embedding Models: from Architecture to Implementation", vamos ver de onde vêm os embeddings: como um modelo aprende a colocar textos parecidos perto uns dos outros. E vamos conhecer uma distinção que aparece muito em arquiteturas de RAG: **bi-encoder** versus **cross-encoder**.
+Na aula passada, o supermercado de frases já estava arrumado. Mas quem arrumou? Hoje você vai ver como um modelo aprende a colocar perto o que é parecido. E vai conhecer uma dupla que cai muito em prova, com a ajuda de uma loja de sapatos.
 
-## O problema
+## A história: o primeiro dia do Bruno
 
-Um LLM qualquer tem vetores internos, mas eles não foram treinados para que "como desisto da cota" fique perto de "quero sair do consórcio". Para busca semântica de qualidade, precisamos de modelos **treinados especificamente** para isso.
+{bruno}O Bruno, neto da Dona Cida, começou a trabalhar no supermercado. No primeiro dia, ele não sabe onde vai nada. E o gerente não dá nenhum manual. Só mostra pares.
 
-## A analogia: o treinador de pares
+{pares}"Pão e manteiga: juntos." "Café e filtro de café: juntos." "Sabonete e carne: longe, pelo amor de Deus." {depois}Depois de milhares de pares, o Bruno pega um produto que nunca viu, uma geleia, e já sabe: fica perto do pão.
 
-Imagine um **treinador** com um monte de cartões. Ele mostra pares de cartões e diz: "estes dois combinam, aproxime-os no mapa"; e "estes dois não combinam, afaste-os". Depois de milhões de pares, o mapa fica organizado: perguntas ficam perto das suas respostas, e assuntos diferentes ficam longe.
+{contrastivo}É assim que se treina um modelo de embeddings. Mostram pares de textos que combinam, e ele aproxima. Mostram textos que não combinam, e ele afasta. O nome disso é **aprendizado contrastivo**.
 
-Esse é o **aprendizado contrastivo**. O modelo não aprende a gerar texto. Aprende a **comparar**.
+{pergunta}Um par que combina pode ser uma pergunta e a sua resposta. "Que horas abre a agência?" e "Atendemos a partir das dez". Quase nenhuma palavra em comum, mas moram juntas.
 
-## Uma história curta dos embeddings
+## O truque das meias
 
-**Word2vec**, de 2013, aprendia um vetor por **palavra**, olhando as palavras vizinhas. Foi uma revolução, mas cada palavra tinha um vetor só: "banco" de sentar e "banco" financeiro ficavam com o mesmo vetor.
+{meias}E de onde vêm os exemplos que não combinam? Pense numa pilha com cem pares de meias misturados. Quando você acha o par da meia azul, descobre de graça outra coisa: os outros noventa e nove pares não são dela.
 
-Os **embeddings contextuais**, com modelos como o **BERT**, resolveram isso: o vetor de cada palavra depende da frase em que ela aparece. "Banco" ganha vetores diferentes em "sentei no banco" e "abri conta no banco".
+{lote}O treino usa esse truque. Pega cem perguntas com as suas cem respostas. Para cada pergunta, uma resposta é a certa, e as outras noventa e nove servem de exemplo errado. São os **in-batch negatives**, os negativos do próprio lote.
 
-Mas o BERT gera um vetor **por token**. Para buscar documentos, precisamos de **um vetor por frase ou parágrafo**. Aí entram os **embeddings de sentença**: pega-se a saída do encoder e faz-se um **pooling**, por exemplo a **média** dos vetores dos tokens, ou o vetor de um token especial de resumo. E o modelo é ajustado com aprendizado contrastivo para que esse vetor único represente bem o significado da frase inteira.
+## O problema da manga
 
-## Como funciona o aprendizado contrastivo
+{manga}Onde o Bruno guarda a "manga"? Se for a fruta, com as frutas. Se for a manga da camisa, com as roupas. Só dá para saber vendo a frase.
 
-O treino usa **pares positivos**: uma pergunta e a sua resposta, ou duas paráfrases. E **negativos**: textos que não combinam. Uma técnica muito eficiente são os **negativos do próprio lote**, em inglês **in-batch negatives**: num lote com cem pares, a resposta certa de cada pergunta é o positivo, e as outras 99 respostas servem de negativos, de graça.
+{word2vec}Os primeiros modelos, como o **word2vec**, de 2013, davam um endereço só para cada palavra. A manga ficava num lugar só, no meio do caminho entre as frutas e as camisas. {bert}Depois vieram modelos como o **BERT**, que leem a frase inteira. "Comi uma manga" ganha um endereço, e "rasguei a manga" ganha outro. São os **embeddings contextuais**.
 
-O objetivo, chamado de **perda contrastiva**, empurra os positivos para perto e os negativos para longe. Um mesmo princípio foi usado no **CLIP**, que aproxima imagens e suas legendas, e é peça-chave dos geradores de imagem da aula 7.
+{vitamina}Só falta um detalhe. O BERT dá um endereço para cada palavra, e a gente quer um só para a frase toda. A solução é bater tudo no liquidificador, como uma vitamina: tira-se a média dos endereços das palavras. Isso se chama **pooling**.
 
-Você vai ouvir os nomes **dual encoder** e **bi-encoder**. Eles descrevem a mesma ideia: pergunta e documento são codificados separadamente, cada um no seu vetor. Às vezes os dois lados usam o mesmo encoder; às vezes usam dois encoders diferentes, um para perguntas, que são curtas, e outro para documentos, que são longos, e cada um se especializa no seu tipo de texto.
+## A loja de sapatos: bi-encoder e cross-encoder
 
-## Bi-encoder versus cross-encoder
+{loja}Agora, a parte que mais cai. Você entra numa loja com dez mil pares de sapato e diz: "quero um tênis confortável, número 40". Vai experimentar os dez mil? Claro que não.
 
-Aqui está a distinção que mais cai.
+{etapa1}**Primeira etapa.** O vendedor olha só as etiquetas das caixas. Em um minuto, traz cinquenta caixas que parecem servir. É rápido, porque as etiquetas já estavam prontas antes de você chegar. {bi}Esse é o **bi-encoder**. Ele cria o endereço de cada documento com antecedência, separado da pergunta. Na hora, só compara.
 
-O **bi-encoder** transforma a pergunta e cada documento em vetores **separadamente**. Os vetores dos documentos podem ser calculados **uma vez, antes**, e guardados no banco vetorial. Na hora da pergunta, só a pergunta é codificada, e a comparação é uma conta rápida. É **rápido e escalável** para milhões de documentos.
+{etapa2}**Segunda etapa.** Você calça os sapatos. Pé e sapato, juntos. Agora sim descobre qual serve de verdade. É muito mais preciso, só que é lento, e não dá para fazer antes de você chegar. {cross}Esse é o **cross-encoder**, também chamado de **reranker**. Ele lê a pergunta e o documento juntos, e dá uma nota para cada par.
 
-O **cross-encoder** lê a pergunta e o documento **juntos**, no mesmo encoder, e devolve uma nota de relevância. Como ele vê os dois textos lado a lado, com atenção entre eles, é **mais preciso**. Mas não dá para pré-calcular nada: cada par precisa passar pelo modelo. Para milhões de documentos, seria lento demais.
+{dupla}Os dois trabalham em dupla. O bi-encoder escolhe cinquenta entre milhões. O cross-encoder relê esses cinquenta e põe os melhores no topo. Etiqueta primeiro, provador depois.
 
-Por isso a arquitetura clássica tem **duas etapas**:
+## E no trabalho
 
-| Etapa | Ferramenta | Papel |
-|---|---|---|
-| Recuperação | Bi-encoder, mais palavra-chave na busca híbrida | Pegar rapidamente os cinquenta candidatos mais prováveis entre milhões |
-| Reordenação | Cross-encoder, chamado de reranker | Ler cada candidato junto com a pergunta e escolher os cinco melhores |
+{banco}Um cliente pergunta: "atrasei uma parcela, perco o meu consórcio?". O sistema acha cinquenta trechos do regulamento sobre atraso e parcela. {banco2}O trecho que realmente responde está em sétimo lugar, e só os três primeiros são mostrados à IA. A resposta sai errada. {banco3}Entra o reranker, lê os cinquenta com calma, e coloca o trecho certo em primeiro.
 
-## No banco: o caso do consórcio
+{casa}E se a empresa usa palavras que só ela entende, como siglas e nomes de planos? Dá para continuar o treino do Bruno com pares da casa: perguntas reais de clientes e o trecho certo para cada uma. É o **fine-tuning do modelo de embeddings**.
 
-O assistente de consórcio busca em milhares de trechos de regulamentos. O bi-encoder traz os cinquenta trechos mais parecidos com a pergunta em milissegundos. O **reranker** relê esses cinquenta com a pergunta e escolhe os cinco que vão para o LLM. O resultado: respostas mais precisas, com um custo extra pequeno, porque o reranker só olha cinquenta trechos, e não milhares.
+{auto}
 
-E se o banco usa muitos termos próprios, como nomes de planos e siglas internas, pode valer **ajustar o modelo de embeddings** com pares de pergunta e trecho correto tirados do histórico de atendimento, usando aprendizado contrastivo.
+## Como isso cai na prova
 
-## Pegadinhas de prova
+**Pegadinha um.** Usar um cross-encoder para buscar entre milhões de documentos. É como experimentar os dez mil sapatos: preciso, mas impossível de lento.
 
-Primeira: usar um cross-encoder para buscar em milhões de documentos. Ele é preciso, mas não escala para a primeira etapa.
+**Pegadinha dois.** "O word2vec sabe a diferença entre a manga fruta e a manga da camisa." Falso. Ele dá um endereço só por palavra.
 
-Segunda: achar que word2vec diferencia os sentidos de "banco". Ele tem um vetor por palavra; quem diferencia são os embeddings contextuais.
+**Pegadinha três.** "Com um reranker, não preciso mais da busca." Falso. Ele só reordena o que a busca trouxe. Se o sapato certo não veio entre as cinquenta caixas, não adianta provar.
 
-Terceira: achar que o reranker substitui o banco vetorial. Ele complementa, reordenando poucos candidatos.
-
-## Cenário resolvido
-
-O RAG do assistente traz trechos relacionados ao assunto, mas o trecho que realmente responde aparece em sétimo ou oitavo lugar, e só os três primeiros vão para o LLM. Qual é a melhoria mais direta?
-
-Adicionar um reranker, um cross-encoder, que reordena os candidatos recuperados lendo cada um junto com a pergunta, colocando o trecho certo no topo. Aumentar a temperatura não tem relação, e trocar o LLM não resolve a ordem da recuperação.
-
-## Resumo em um minuto
-
-Word2vec dava um vetor por palavra, sem contexto. O BERT trouxe embeddings contextuais, e os embeddings de sentença juntam os tokens num vetor único com pooling, ajustados por aprendizado contrastivo, que aproxima pares que combinam e afasta os que não combinam, muitas vezes com negativos do próprio lote. O bi-encoder codifica separado, é rápido e serve para a recuperação. O cross-encoder lê junto, é preciso e serve para reordenar. A arquitetura clássica é recuperar com bi-encoder e reordenar com reranker.
+**Um cenário.** O sistema traz trechos do assunto certo, mas o melhor fica em sétimo lugar, e só três vão para o LLM. Qual é a melhoria mais direta? Colocar um reranker, um cross-encoder, para reordenar. Trocar o LLM não ajuda, porque o problema está na ordem do que ele recebe.
 
 ## Para memorizar
 
-- Aprendizado contrastivo: aproximar o que combina e afastar o que não combina.
-- Bi-encoder é rápido e busca entre milhões. Cross-encoder é preciso e reordena poucos.
-- Recuperar com bi-encoder, reordenar com reranker.
+- Aprendizado contrastivo: junta o que combina, afasta o que não combina.
+- Bi-encoder é olhar a etiqueta: rápido, entre milhões.
+- Cross-encoder é calçar o sapato: preciso, só para poucos.
 
 ## Termos-chave desta aula
 
-- **Word2vec**: embeddings de palavras sem contexto, aprendidos pelas palavras vizinhas.
-- **Embedding contextual**: o vetor da palavra depende da frase.
-- **Pooling**: juntar os vetores dos tokens num vetor único da frase, por exemplo pela média.
-- **Aprendizado contrastivo**: treino com pares positivos e negativos.
-- **In-batch negatives**: usar as respostas dos outros pares do lote como negativos.
-- **Bi-encoder**: codifica pergunta e documento separadamente; rápido.
-- **Cross-encoder ou reranker**: lê pergunta e documento juntos; preciso e mais lento.
+- **Word2vec**: um endereço fixo por palavra, sem olhar a frase.
+- **Embedding contextual**: o endereço da palavra depende da frase.
+- **Pooling**: a vitamina, que junta os endereços das palavras em um só para a frase.
+- **Aprendizado contrastivo**: treinar com pares que combinam e que não combinam.
+- **Perda contrastiva**: a nota do treino, que piora quando um par certo está longe ou um par errado está perto.
+- **In-batch negatives**: o truque das meias; as respostas dos outros servem de exemplo errado.
+- **Bi-encoder**: pergunta e documento separados; rápido. Também chamado de dual encoder.
+- **Cross-encoder ou reranker**: pergunta e documento juntos; preciso e lento.

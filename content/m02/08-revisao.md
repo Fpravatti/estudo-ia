@@ -1,71 +1,66 @@
 ---
 tipo: revisao
-titulo: O módulo 2 em três perguntas
-resumo: Revisão do módulo por problema, tecnologia e aplicação no banco, com o que dominar, entender e só reconhecer.
+titulo: Um passeio pelo bairro da Dona Cida
+resumo: O módulo 2 inteiro num passeio a pé por sete lugares. Cada lugar guarda uma ideia da prova.
 ---
-Esta é a pílula de revisão do módulo 2. Mais uma vez, o objetivo é olhar para um problema e saber qual peça do modelo explica o comportamento, e qual decisão tomar. Vamos às três perguntas: qual o problema, qual tecnologia, e como aplicamos no banco.
+Esta é a revisão do módulo 2. Vamos fazer um passeio a pé pelo bairro da Dona Cida. Cada parada guarda uma aula. Se na prova você esquecer um termo, volte ao lugar e lembre da cena.
 
-## Um: o caminho de um token
+## Parada um: a festa
 
-Lembre da linha de montagem. O texto vira peças, os tokens. Cada peça ganha uma ficha, o embedding, com um carimbo de posição, hoje muitas vezes o RoPE. As fichas passam por estações iguais, os blocos Transformer, cada uma com uma reunião, a atenção, e o trabalho na mesa, a feed-forward, com conexões residuais e normalização. No fim, a cabeça de linguagem dá uma nota para cada token possível.
+{festa}Na casa da Dona Cida, as palavras chegam para a festa. Na porta, são cortadas em **tokens**. Ganham uma carta de números, o **embedding**. Pegam uma senha, a **posição**. Fazem várias rodadas, os **blocos Transformer**: primeiro conversam, a **atenção**, depois pensam sozinhas, a **feed-forward**. E no fim alguém anuncia as apostas para a próxima palavra: a **cabeça de linguagem**.
 
-No banco: o assistente de consórcio demora a começar a responder quando o prompt é enorme, porque tudo precisa ser processado antes do primeiro token.
+{festa2}A lição da prova: mais convidados, muito mais cumprimentos. Dobrou o texto, quadruplicou o trabalho da atenção. E o caderninho, o **KV cache**, ocupa mais memória. Por isso, mande só o trecho necessário.
 
-Para memorizar: contexto não é de graça. O custo da atenção cresce com o quadrado do tamanho.
+## Parada dois: a cozinha da Júlia
 
-## Dois: atenção
+{julia}A Júlia procura uma receita no YouTube. O que ela digita é a **query**. O título do vídeo é a **key**. O conteúdo é o **value**. Ela mistura os vídeos, com mais peso para os que combinam mais.
 
-Lembre da biblioteca. A query é a pergunta que o token leva. A key é a etiqueta na lombada. O value é o conteúdo do livro. A pontuação é query com key, dividida pela raiz da dimensão, o softmax vira pesos, e o token sai com uma mistura dos values. No decoder, a máscara causal impede olhar o futuro. Várias cabeças aprendem relações diferentes. Na atenção cruzada, as queries vêm de uma sequência e as keys e values de outra.
+{julia2}Três lembretes. **Máscara causal** é a regra do sem spoiler. **Múltiplas cabeças** são a família vendo o mesmo jogo, cada um reparando numa coisa. **Atenção cruzada** é quem faz a legenda olhando para o filme.
 
-Para memorizar: query pergunta, key é comparada, value é entregue.
+## Parada três: a portaria do Seu Zé
 
-## Três: feed-forward e mistura de especialistas
+{ze}Oito moram no prédio, e só dois são chamados para cada problema. É o **Mixture of Experts**, e o Seu Zé é o **roteador**. {ze2}A lição da prova: o trabalho é de dois, mas o aluguel é de oito. MoE economiza computação, e não memória.
 
-A feed-forward é o trabalho de cada token na sua mesa, e concentra a maior parte dos parâmetros. Lembre do hospital: no MoE, o roteador manda cada token só para alguns especialistas. Parâmetros totais definem memória e conhecimento; parâmetros ativos definem a computação por token.
+## Parada quatro: o supermercado
 
-No banco: um MoE pode dar mais qualidade com a mesma velocidade, se houver memória de GPU para carregar todos os especialistas.
+{mercado}As frases parecidas ficam na mesma prateleira. O endereço é o **embedding**. A medida mais comum é o **cosseno**, que olha para que lado o braço aponta.
 
-Para memorizar: MoE economiza computação, não memória.
+{mercado2}Nome ou código exato, busca por palavra-chave, como o **BM25**. Sinônimo, busca **semântica**. Os dois, busca **híbrida**. E mudou de loja, arrume tudo de novo: trocou o modelo, **reindexe**.
 
-## Quatro: embeddings na prática
+## Parada cinco: a loja de sapatos
 
-O mapa de bairros. Buscar é achar vizinhos, agrupar é desenhar bairros, classificar é ver em que bairro o texto caiu, e anomalia é a casa isolada. Cosseno é a medida mais comum. Só compare vetores do mesmo modelo.
+{sapato}Primeiro o vendedor olha as etiquetas e traz cinquenta caixas: é o **bi-encoder**, rápido. Depois você calça: é o **cross-encoder**, ou **reranker**, preciso. {sapato2}E quem ensinou a arrumar tudo foi o jogo dos pares, o **aprendizado contrastivo**: juntar o que combina e afastar o que não combina.
 
-| Problema | Solução |
+## Parada seis: a mesa do churrasco
+
+{churrasco}Dois mais dois, de cabeça: modelo comum. Dividir a conta quando a Ana não bebe, no papel: **modelo de raciocínio**. {churrasco2}A lição da prova: o taxímetro roda durante o rascunho. Os tokens de raciocínio custam como saída e ocupam contexto. E não diga "pense passo a passo" para quem já pensa.
+
+## Parada sete: a bandeja de farinha
+
+{farinha}A Dona Cida limpa a farinha aos poucos, até aparecer um cachorro que nunca existiu. É a **difusão**. O que ela aprendeu foi **prever o ruído**; sujar não ensina nada. {farinha2}Passos são as passadas de pano. **Guidance** é o volume do pedido. E a **difusão latente** é trabalhar na miniatura.
+
+{auto}
+
+## Problema e solução, em uma frase
+
+| O que a prova descreve | O que responder |
 |---|---|
-| Sinônimos e paráfrases | Busca semântica |
-| Códigos e termos exatos | Busca por palavra-chave, como BM25 |
-| Os dois tipos de pergunta | Busca híbrida |
-| Trocou o modelo de embeddings | Reindexar todos os documentos |
-
-## Cinco: treinando embeddings
-
-O treinador de pares aproxima o que combina e afasta o que não combina: aprendizado contrastivo. Word2vec tinha um vetor por palavra; o BERT trouxe vetores contextuais; o pooling gera um vetor por frase. O bi-encoder é rápido e busca entre milhões. O cross-encoder é preciso e reordena poucos.
-
-No banco: o trecho certo do regulamento aparecia em sétimo lugar; com um reranker, sobe para o topo.
-
-Para memorizar: recuperar com bi-encoder, reordenar com reranker.
-
-## Seis: modelos de raciocínio
-
-Modelo comum responde de cabeça; modelo de raciocínio pega papel e caneta, gastando computação na inferência. São construídos com reforço e recompensas verificáveis, como o GRPO do DeepSeek R1, e destilados em modelos menores. Prompts simples e diretos, sem pedir passo a passo. Os tokens de raciocínio custam como saída e ocupam contexto.
-
-No banco: classificar mensagem, modelo comum. Simular o saldo de uma cota com várias regras, modelo de raciocínio, de preferência chamando uma ferramenta de cálculo.
-
-## Sete: difusão
-
-O restaurador remove a névoa aos poucos, guiado pelo pedido. A rede aprende a prever o ruído; o processo de adicionar ruído é fixo. Mais passos, mais qualidade e mais tempo. Guidance alto, mais fidelidade ao texto e menos variedade. A difusão latente trabalha comprimida pelo VAE. O texto entra por embeddings do CLIP, via atenção cruzada.
-
-No banco: imagens de campanha com revisão humana, sem pessoas reais, e atenção a deepfakes em fraudes.
+| Contexto enorme, demora para começar e falta memória | Mandar só os trechos relevantes, com RAG |
+| Mais qualidade sem perder velocidade, com memória sobrando | Mixture of Experts |
+| A busca falha com códigos exatos | Busca híbrida |
+| Trocou o modelo de embeddings e a busca piorou | Reindexar todos os documentos |
+| O trecho certo aparece em sétimo lugar | Reranker |
+| Tarefa simples ficou cara e lenta com modelo de raciocínio | Voltar ao modelo comum |
+| A imagem ignora parte do pedido | Aumentar a escala de guidance |
 
 ## Onde colocar sua energia
 
-Sugestão de prioridade, e não uma informação sobre a prova.
+É uma sugestão de prioridade. Ninguém conhece a prova ainda.
 
-**Dominar**: o caminho de um token; query, key e value; por que contexto longo custa caro; embeddings, similaridade e busca híbrida; bi-encoder versus reranker; quando usar modelo de raciocínio.
+**Dominar**: o caminho do token, query, key e value, por que texto comprido custa caro, busca híbrida, bi-encoder e reranker, e quando usar um modelo de raciocínio.
 
-**Entender**: máscara causal e atenção cruzada; múltiplas cabeças; MoE com parâmetros totais e ativos; aprendizado contrastivo; prompts para modelos de raciocínio; passos e guidance na difusão.
+**Entender**: máscara causal, atenção cruzada, múltiplas cabeças, parâmetros totais e ativos, aprendizado contrastivo, passos e guidance.
 
-**Reconhecer o nome**, em uma frase cada. RoPE é a forma moderna de codificar posição. FlashAttention acelera a atenção sem mudar o resultado. Grouped-query attention reduz o KV cache. Mixtral é o exemplo clássico de MoE. MTEB é o ranking de modelos de embeddings. Word2vec é o embedding de palavras sem contexto. CLIP aproxima imagens e textos. U-Net é a rede clássica da difusão. DDPM e DDIM são métodos de amostragem.
+**Só reconhecer o nome**: RoPE, a senha moderna. FlashAttention, a mesma conta com menos desperdício. Grouped-query attention, o caderninho dividido. Mixtral, o MoE famoso. MTEB, o ranking de embeddings. Word2vec, um endereço por palavra. GRPO, a turma fazendo a mesma prova. CLIP, foto e legenda. U-Net, DDPM e DDIM, os nomes da limpeza da farinha.
 
-Agora, faça o quiz do módulo 2.
+Agora, faça o quiz do módulo 2. As perguntas são no estilo da prova. Em cada uma, pergunte: em que lugar do bairro eu estou?

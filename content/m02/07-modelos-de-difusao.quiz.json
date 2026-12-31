@@ -8,7 +8,7 @@
    "A traduzir legendas"
   ],
   "certa": 1,
-  "explicacao": "O processo de adicionar ruído é fixo. A rede aprende a prever o ruído, e na geração remove um pouco a cada passo."
+  "explicacao": "Jogar farinha na foto é fixo, ninguém aprende nada com isso. O que a rede aprende é apontar o que é farinha, para depois tirar aos poucos."
  },
  {
   "pergunta": "O que controla a escala de guidance?",
@@ -19,7 +19,7 @@
    "O idioma do prompt"
   ],
   "certa": 0,
-  "explicacao": "Guidance alto segue o pedido mais à risca, com menos variedade; baixo dá mais liberdade e pode fugir do pedido."
+  "explicacao": "Guidance é o volume da voz de quem pede. Gritando, a imagem obedece à risca, com menos variedade. Cochichando, pode sair outra coisa."
  },
  {
   "pergunta": "Por que a difusão latente, como no Stable Diffusion, é mais eficiente?",
@@ -30,7 +30,7 @@
    "Porque usa GANs"
   ],
   "certa": 2,
-  "explicacao": "O VAE comprime a imagem num espaço latente menor; toda a difusão acontece ali, e no fim a imagem é descomprimida."
+  "explicacao": "É trabalhar na miniatura e ampliar no fim. O VAE encolhe a imagem, a limpeza acontece ali, e depois ele amplia. Fica mais rápido e barato."
  },
  {
   "pergunta": "Como o texto do pedido influencia a geração da imagem?",
@@ -41,6 +41,6 @@
    "Por embeddings do texto, como os do CLIP, consultados por atenção cruzada"
   ],
   "certa": 3,
-  "explicacao": "O texto vira embeddings, e a rede que remove o ruído os consulta por atenção cruzada, como o tradutor consultando o original."
+  "explicacao": "O CLIP liga palavras a imagens, como quem passou a vida vendo fotos com legenda. A cada passada, a rede consulta esse pedido por atenção cruzada."
  }
 ]
