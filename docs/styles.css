@@ -275,6 +275,12 @@ h2 { font-size: 1.1rem; margin: 0 0 0.6em; }
   position: relative; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius);
   container-type: inline-size; color: #22222c; user-select: none; -webkit-user-select: none; cursor: pointer;
 }
+.palco3d { background: #ffdcb8; }
+.palco3d canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+.v3-corte { position: absolute; inset: 0; background: #1d1838; opacity: 0; pointer-events: none; }
+.v3-tit { position: absolute; left: 0; right: 0; top: 3cqw; text-align: center; pointer-events: none; }
+.v3-tit span { display: inline-block; max-width: 92cqw; padding: 1.6cqw 4cqw; border-radius: 99px; background: #ffffffee; color: #4a3ed0; font-size: 5cqw; font-weight: 800; line-height: 1.2; box-shadow: 0 .8cqw 2.4cqw #1d183833; animation: v3-tit .4s ease-out; }
+@keyframes v3-tit { from { opacity: 0; transform: translateY(-3cqw); } }
 .bg-quente { background: #ffedd2; } .bg-azul { background: #ddebfd; } .bg-verde { background: #ddf3e2; }
 .bg-rosa { background: #fde3ea; } .bg-noite { background: #24243f; color: #f4f3ff; } .bg-auto { background: #ece9ff; }
 .v { position: absolute; transform: translate(-50%, -50%); text-align: center; line-height: 1.2; transition: left .7s ease, top .7s ease, opacity .4s, font-size .5s, width .5s; }

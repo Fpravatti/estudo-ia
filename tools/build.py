@@ -457,7 +457,7 @@ def build():
             times, marks = align(segs, words, l["duration"])
             cenas = l.pop("_cenas")
             if cenas:
-                l["video"] = sorted(({"t": marks[p["m"]], **{k: v for k, v in p.items() if k != "m"}} for p in cenas),
+                l["video"] = sorted(({"t": marks[p["m"]], **p} for p in cenas),
                                     key=lambda p: p["t"])
             l["segs"] = [{"k": s["k"], "b": s["b"], "t": t, "h": s["html"]} for s, t in zip(segs, times)]
         all_q = quiz + [q for l in lessons for q in l["quiz"]]

@@ -1,0 +1,12 @@
+{
+  "name": "estudo-ia-video3d",
+  "private": true,
+  "description": "Cenas 3D das aulas (Three.js). npm run build gera docs/video3d.js",
+  "scripts": {
+    "build": "esbuild src/index.js --bundle --minify --format=iife --target=es2020 --outfile=../docs/video3d.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}
