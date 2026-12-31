@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "A busca traz dez contratos, quase todos antigos, e o filtro por ano deixa só um. Qual é a correção?",
+  "opcoes": [
+   "Aumentar a temperatura",
+   "Filtrar pelo ano antes da busca, com os metadados",
+   "Comprimir os contratos antigos para caberem todos no prompt",
+   "Pedir uma resposta mais curta"
+  ],
+  "certa": 1,
+  "explicacao": "Nem abra a gaveta de inverno. Com o pré-filtro, os dez resultados já saem do ano certo."
+ },
+ {
+  "pergunta": "O que é a projeção numa consulta?",
+  "opcoes": [
+   "Traduzir o documento",
+   "Ordenar os resultados pela data mais recente primeiro",
+   "Aumentar o número de resultados",
+   "Trazer só os campos que a pergunta precisa"
+  ],
+  "certa": 3,
+  "explicacao": "É levar a cartela, e não a caixa de remédios. Fica mais leve e expõe menos dados."
+ },
+ {
+  "pergunta": "Para aproveitar bem o cache de prompt, como organizar o texto?",
+  "opcoes": [
+   "O que é fixo no começo e o que muda no final",
+   "A pergunta do cliente primeiro e as regras fixas depois",
+   "As regras em ordem aleatória",
+   "Tudo num único parágrafo"
+  ],
+  "certa": 0,
+  "explicacao": "O cache reaproveita o começo que se repete. Uma mudança no início estraga o resto."
+ },
+ {
+  "pergunta": "Qual é o risco da compressão de prompt?",
+  "opcoes": [
+   "Aumentar a conta de tokens",
+   "Impedir o uso de RAG",
+   "Tirar uma palavra importante, como um \"não\", e mudar a resposta",
+   "Trocar o modelo sem avisar"
+  ],
+  "certa": 2,
+  "explicacao": "O saco a vácuo aperta, mas pode amassar. Depois de comprimir, meça a qualidade de novo."
+ }
+]

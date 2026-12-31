@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "Usuários escrevem só \"não funciona\", e o assistente responde de forma genérica. Qual padrão ataca a causa?",
+  "opcoes": [
+   "Infinite generation",
+   "Flipped interaction",
+   "Meta language creation",
+   "Visualization generator"
+  ],
+  "certa": 1,
+  "explicacao": "A Renata pergunta antes de sugerir: quando, quanto, com quem. Na conversa invertida, o modelo pergunta até ter o que precisa."
+ },
+ {
+  "pergunta": "O que a fact check list entrega?",
+  "opcoes": [
+   "A garantia de que os fatos citados na resposta estão certos",
+   "Uma busca automática na internet",
+   "A lista de fatos que precisam ser conferidos",
+   "Uma versão mais curta da resposta"
+  ],
+  "certa": 2,
+  "explicacao": "Ela diz o que confirmar na véspera. Quem confere é uma pessoa ou uma fonte."
+ },
+ {
+  "pergunta": "Dividir uma pergunta grande em perguntas menores e juntar as respostas é qual padrão?",
+  "opcoes": [
+   "Cognitive verifier",
+   "Persona",
+   "Reflection",
+   "Refusal breaker"
+  ],
+  "certa": 0,
+  "explicacao": "É a Renata dizendo \"vamos por partes\": transporte, hotel, passeios e remédios."
+ },
+ {
+  "pergunta": "O que é indispensável para uma ferramenta como o APE escolher o melhor prompt?",
+  "opcoes": [
+   "Um modelo de imagem",
+   "Uma persona de especialista na área em que o prompt vai ser usado",
+   "Temperatura zero",
+   "Exemplos com a resposta certa, para medir cada versão"
+  ],
+  "certa": 3,
+  "explicacao": "Sem gabarito, não dá para saber qual versão do prompt é a melhor."
+ }
+]

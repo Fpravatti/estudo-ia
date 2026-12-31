@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "Qual é a diferença entre detecção e segmentação?",
+  "opcoes": [
+   "Nenhuma",
+   "A segmentação só funciona com texto, e a detecção só funciona com toques na tela",
+   "A detecção gera imagens novas",
+   "A detecção dá um retângulo, e a segmentação dá o contorno exato"
+  ],
+  "certa": 3,
+  "explicacao": "O retângulo pega um pedaço da parede. A tesoura da segmentação separa pontinho por pontinho."
+ },
+ {
+  "pergunta": "O recorte do sofá trouxe uma almofada junto. Como corrigir no SAM?",
+  "opcoes": [
+   "Escrever um prompt maior, descrevendo a almofada",
+   "Marcar um ponto negativo na almofada",
+   "Aumentar a escala de guidance",
+   "Fazer DreamBooth"
+  ],
+  "certa": 1,
+  "explicacao": "No SAM, o pedido pode ser um toque: isto sim, isto não."
+ },
+ {
+  "pergunta": "Você quer trocar só a cor do sofá, mantendo o resto do desenho dele. Como ajustar a força?",
+  "opcoes": [
+   "Baixa, para o resultado ficar perto do original",
+   "Máxima, para o modelo obedecer melhor ao pedido da cor nova",
+   "Tanto faz, ela só muda a velocidade",
+   "Zero, e aumentar os passos"
+  ],
+  "certa": 0,
+  "explicacao": "Força é a quantidade de farinha. Um punhado muda pouco, e cobrir tudo libera o modelo para inventar."
+ },
+ {
+  "pergunta": "Quando o DreamBooth é a escolha certa?",
+  "opcoes": [
+   "Para achar um objeto pelo nome",
+   "Para recortar com precisão",
+   "Para gerar um bicho, pessoa ou produto específico, que o modelo não conhece",
+   "Para reduzir o custo de tokens"
+  ],
+  "certa": 2,
+  "explicacao": "O modelo sabe desenhar gatos, mas não conhece o Pipoca. Com poucas fotos e um nome raro, ele aprende. É treino de verdade."
+ }
+]

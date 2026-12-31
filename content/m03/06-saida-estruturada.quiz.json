@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "Qual afirmação sobre saída estruturada é verdadeira?",
+  "opcoes": [
+   "Ela garante que os dados são verdadeiros, porque segue um esquema fixo",
+   "Ela substitui a revisão das regras de negócio",
+   "Ela garante o formato, mas o conteúdo ainda precisa ser conferido",
+   "Ela só funciona com temperatura zero"
+  ],
+  "certa": 2,
+  "explicacao": "A ficha pode estar perfeita e trazer o ano de nascimento da irmã."
+ },
+ {
+  "pergunta": "Como funciona a geração restrita?",
+  "opcoes": [
+   "Bloqueia, antes de cada token, as opções que quebrariam o formato",
+   "Deixa o modelo escrever à vontade e corrige o texto depois de pronto",
+   "Pede várias respostas e vota",
+   "Treina o modelo com fichas"
+  ],
+  "certa": 0,
+  "explicacao": "É o campo idade do site: você aperta uma letra e nada acontece."
+ },
+ {
+  "pergunta": "O telefone é um campo obrigatório, mas às vezes o texto não traz telefone. O que tende a acontecer, e como corrigir?",
+  "opcoes": [
+   "Nada, porque o modelo sempre deixa em branco o que não sabe",
+   "A resposta fica mais lenta; basta aumentar o contexto",
+   "O JSON quebra; basta subir a temperatura",
+   "O modelo inventa um número; permita o campo vazio"
+  ],
+  "certa": 3,
+  "explicacao": "Se a ficha obriga a preencher, ele preenche com qualquer coisa. Deixe um lugar para dizer \"não sei\"."
+ },
+ {
+  "pergunta": "Qual é a principal desvantagem de validar e pedir de novo?",
+  "opcoes": [
+   "Só funciona com um fornecedor",
+   "Cada nova tentativa soma espera e custo",
+   "Não percebe campos faltando",
+   "Muda os parâmetros do modelo"
+  ],
+  "certa": 1,
+  "explicacao": "É a atendente devolvendo a ficha: funciona com qualquer pessoa, mas você entra na fila outra vez."
+ }
+]

@@ -1,11 +1,11 @@
 /* Service worker: deixa o app e os áudios disponíveis offline. */
-const VERSION = '28fe60b812';
+const VERSION = '62b1c74952';
 const SHELL = `shell-${VERSION}`;
 const DATA = 'data-v1';
 const AUDIO = 'audio-v1'; // não muda entre versões: os nomes dos mp3 já têm hash
 
 const SHELL_FILES = [
-  './', 'index.html', 'styles.css', 'app.js', 'video.js', 'cenas-m02.js', 'manifest.webmanifest',
+  './', 'index.html', 'styles.css', 'app.js', 'video.js', 'cenas-m02.js', 'cenas-m03.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
 ];
 

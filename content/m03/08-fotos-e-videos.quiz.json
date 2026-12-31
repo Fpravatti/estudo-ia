@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "Um modelo recebe a foto de uma sala e responde só \"bonita\". Qual é a melhor correção?",
+  "opcoes": [
+   "Dizer para onde olhar, qual é o objetivo e quais são os limites",
+   "Aumentar a resolução ao máximo",
+   "Mandar a mesma foto três vezes, para o modelo olhar com mais atenção",
+   "Trocar a foto por um vídeo"
+  ],
+  "certa": 0,
+  "explicacao": "Foto não dispensa um bom bilhete: a parede do sofá, quinhentos reais, sem furar."
+ },
+ {
+  "pergunta": "Por que pedir o momento exato ao perguntar sobre um vídeo longo?",
+  "opcoes": [
+   "Porque o vídeo fica mais barato",
+   "Porque o modelo assiste só a esse trecho e responde mais rápido",
+   "Porque assim dá para conferir a resposta em segundos",
+   "Porque evita o uso de tokens"
+  ],
+  "certa": 2,
+  "explicacao": "Com uma hora, doze minutos e cinco segundos, você vai direto ao chapéu e confere."
+ },
+ {
+  "pergunta": "Um aplicativo lê notas fiscais por foto. Os itens saem certos, mas a soma falha. O que fazer?",
+  "opcoes": [
+   "Pedir para somar duas vezes",
+   "Extrair os itens com o modelo e somar com um programa",
+   "Usar uma foto maior",
+   "Aumentar a temperatura"
+  ],
+  "certa": 1,
+  "explicacao": "O modelo é bom de ler, e a máquina é boa de somar."
+ },
+ {
+  "pergunta": "Sobre o custo de enviar imagens a um modelo multimodal, o que é correto?",
+  "opcoes": [
+   "Imagens não contam",
+   "Só contam como tokens quando têm algum texto escrito nelas",
+   "Contam apenas na resposta",
+   "Imagens também viram tokens e ocupam a janela de contexto"
+  ],
+  "certa": 3,
+  "explicacao": "A foto é cortada em pedaços, e cada pedaço vira números. Vídeo comprido pesa ainda mais."
+ }
+]

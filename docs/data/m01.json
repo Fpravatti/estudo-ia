@@ -13,7 +13,7 @@
  "lessonCount": 10,
  "questionCount": 15,
  "totalDuration": 7099,
- "audioBytes": 57464352,
+ "audioBytes": 57464640,
  "lessons": [
   {
    "id": "m01-01-panorama-e-modelos-fundacionais",
@@ -3437,7 +3437,7 @@
    "label": "Aula 5",
    "title": "Fine-tuning com instruções e PEFT",
    "summary": "Ajuste fino com instruções, tarefa única e multitarefa, esquecimento catastrófico, LoRA, QLoRA, soft prompts e quando ajustar um modelo.",
-   "audio": "audio/m01/05-fine-tuning-e-peft-23bcd02ffc.mp3",
+   "audio": "audio/m01/05-fine-tuning-e-peft-64e56c1920.mp3",
    "quiz": [
     {
      "id": "m01-05-fine-tuning-e-peft-q29f5e483",
@@ -3716,529 +3716,529 @@
     {
      "k": "p",
      "b": 16,
-     "t": 185.66,
+     "t": 185.71,
      "h": "Depois, os dados são divididos em <strong>treino, validação e teste</strong>, como em qualquer projeto de machine learning."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 193.28,
+     "t": 193.32,
      "h": "Quanto de dados é preciso?"
     },
     {
      "k": "p",
      "b": 17,
-     "t": 195.65,
+     "t": 195.7,
      "h": "Bem menos que no pré-treinamento."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 198.36,
+     "t": 198.41,
      "h": "Para uma <strong>tarefa única</strong>, algumas centenas a alguns milhares de bons exemplos, algo na faixa de <strong>500 a 1000</strong>, já costumam trazer ganhos grandes."
     },
     {
      "k": "p",
      "b": 17,
-     "t": 207.54,
+     "t": 207.59,
      "h": "A <strong>qualidade</strong> dos exemplos importa mais do que a quantidade."
     },
     {
      "k": "h",
      "b": 18,
-     "t": 211.68,
+     "t": 211.72,
      "h": "Esquecimento catastrófico"
     },
     {
      "k": "p",
      "b": 19,
-     "t": 214.18,
+     "t": 214.22,
      "h": "Aqui está um conceito que cai muito."
     },
     {
      "k": "p",
      "b": 19,
-     "t": 217.04,
+     "t": 217.09,
      "h": "Quando você ajusta o modelo intensamente para uma única tarefa, ele pode ficar ótimo nela e <strong>piorar em outras</strong> que fazia bem antes."
     },
     {
      "k": "p",
      "b": 19,
-     "t": 225.12,
+     "t": 225.18,
      "h": "Isso se chama <strong>esquecimento catastrófico</strong>, em inglês <strong>catastrophic forgetting</strong>."
     },
     {
      "k": "p",
      "b": 20,
-     "t": 230.28,
+     "t": 230.32,
      "h": "Se você só precisa daquela tarefa, isso pode não ser um problema."
     },
     {
      "k": "p",
      "b": 20,
-     "t": 234.84,
+     "t": 234.89,
      "h": "Se precisa que o modelo continue bom em tudo, existem duas saídas."
     },
     {
      "k": "p",
      "b": 20,
-     "t": 239.9,
+     "t": 239.95,
      "h": "A primeira é o <strong>fine-tuning multitarefa</strong>: treinar com exemplos de várias tarefas ao mesmo tempo, o que exige mais dados, geralmente dezenas de milhares de exemplos."
     },
     {
      "k": "p",
      "b": 20,
-     "t": 250.24,
+     "t": 250.29,
      "h": "O exemplo famoso é a família <strong>FLAN</strong>, cujo FLAN-T5 foi ajustado com mais de mil e oitocentas tarefas."
     },
     {
      "k": "p",
      "b": 20,
-     "t": 257.21,
+     "t": 257.26,
      "h": "A segunda saída é usar <strong>PEFT</strong>, que preserva os pesos originais."
     },
     {
      "k": "h",
      "b": 21,
-     "t": 262.07,
+     "t": 262.12,
      "h": "PEFT: ajuste fino eficiente em parâmetros"
     },
     {
      "k": "p",
      "b": 22,
-     "t": 265.9,
+     "t": 265.95,
      "h": "No <strong>fine-tuning completo</strong>, todos os bilhões de parâmetros são atualizados."
     },
     {
      "k": "p",
      "b": 22,
-     "t": 271.18,
+     "t": 271.22,
      "h": "Isso exige a mesma memória pesada do treino, aquela de cerca de seis vezes os pesos, e gera uma cópia inteira do modelo para cada tarefa."
     },
     {
      "k": "p",
      "b": 23,
-     "t": 280.1,
+     "t": 280.15,
      "h": "O <strong>PEFT</strong>, sigla em inglês para <strong>ajuste fino eficiente em parâmetros</strong>, <strong>congela</strong> a maior parte do modelo original e treina só um número pequeno de parâmetros."
     },
     {
      "k": "p",
      "b": 23,
-     "t": 289.57,
+     "t": 289.62,
      "h": "As vantagens: muito menos memória, treino mais rápido, menos risco de esquecimento catastrófico, e arquivos pequenos para cada tarefa, que podem ser trocados sobre o mesmo modelo base."
     },
     {
      "k": "h",
      "b": 24,
-     "t": 301.64,
+     "t": 301.69,
      "h": "LoRA"
     },
     {
      "k": "p",
      "b": 25,
-     "t": 302.95,
+     "t": 303.0,
      "h": "A técnica de PEFT mais usada é o <strong>LoRA</strong>, sigla para <strong>Low-Rank Adaptation</strong>, adaptação de baixo posto."
     },
     {
      "k": "p",
      "b": 26,
-     "t": 309.77,
+     "t": 309.82,
      "h": "A ideia: em vez de alterar uma grande matriz de pesos do modelo, o LoRA mantém a matriz original congelada e treina <strong>duas matrizes pequenas</strong>, cujo produto tem o mesmo formato da original."
     },
     {
      "k": "p",
      "b": 26,
-     "t": 321.62,
+     "t": 321.67,
      "h": "O tamanho dessas matrizes é controlado por um número chamado <strong>posto</strong>, em inglês <strong>rank</strong>, normalmente entre 4 e 64."
     },
     {
      "k": "p",
      "b": 26,
-     "t": 329.52,
+     "t": 329.57,
      "h": "Como são pequenas, o número de parâmetros treináveis cai drasticamente, muitas vezes para <strong>menos de um por cento</strong> do total."
     },
     {
      "k": "p",
      "b": 26,
-     "t": 337.44,
+     "t": 337.49,
      "h": "E a qualidade costuma ficar próxima do fine-tuning completo."
     },
     {
      "k": "p",
      "b": 27,
-     "t": 341.71,
+     "t": 341.76,
      "h": "Duas propriedades importantes."
     },
     {
      "k": "p",
      "b": 27,
-     "t": 344.5,
+     "t": 344.55,
      "h": "Na inferência, as matrizes do LoRA podem ser <strong>somadas aos pesos originais</strong>, e aí não há latência extra."
     },
     {
      "k": "p",
      "b": 27,
-     "t": 351.57,
+     "t": 351.62,
      "h": "E como cada adaptador é pequeno, é possível manter <strong>um adaptador por tarefa</strong> e trocar conforme a necessidade, usando o mesmo modelo base na memória."
     },
     {
      "k": "h",
      "b": 28,
-     "t": 360.93,
+     "t": 360.97,
      "h": "QLoRA e soft prompts"
     },
     {
      "k": "p",
      "b": 29,
-     "t": 363.51,
+     "t": 363.56,
      "h": "O <strong>QLoRA</strong> combina <strong>quantização</strong> com LoRA."
     },
     {
      "k": "p",
      "b": 29,
-     "t": 366.79,
+     "t": 366.84,
      "h": "O modelo base é carregado <strong>quantizado em 4 bits</strong>, o que reduz muito a memória, e os adaptadores LoRA são treinados por cima."
     },
     {
      "k": "p",
      "b": 29,
-     "t": 375.38,
+     "t": 375.42,
      "h": "Isso permitiu ajustar modelos com dezenas de bilhões de parâmetros numa única GPU."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 381.26,
+     "t": 381.31,
      "h": "Outra família de PEFT são os <strong>soft prompts</strong>, ou <strong>prompt tuning</strong>."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 386.04,
+     "t": 386.09,
      "h": "Em vez de mexer nos pesos, treinam-se alguns <strong>vetores de embedding virtuais</strong> que são adicionados no início da entrada."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 393.21,
+     "t": 393.26,
      "h": "Eles funcionam como um prompt aprendido, que não corresponde a palavras reais."
     },
     {
      "k": "p",
      "b": 30,
-     "t": 398.55,
+     "t": 398.6,
      "h": "É uma técnica ainda mais leve, que funciona melhor em modelos grandes."
     },
     {
      "k": "h",
      "b": 31,
-     "t": 403.52,
+     "t": 403.57,
      "h": "Quando fazer fine-tuning"
     },
     {
      "k": "p",
      "b": 32,
-     "t": 405.76,
+     "t": 405.81,
      "h": "Faça fine-tuning quando o objetivo é <strong>mudar comportamento</strong>: seguir um formato com consistência, adotar o tom de voz da marca, dominar uma tarefa específica, ou permitir que um <strong>modelo menor e mais barato</strong> alcance a qualidade de um maior naquela tarefa."
     },
     {
      "k": "p",
      "b": 33,
-     "t": 420.81,
+     "t": 420.86,
      "h": "Não faça fine-tuning para <strong>ensinar conhecimento que muda</strong>, como preços, tarifas e regulamentos."
     },
     {
      "k": "p",
      "b": 33,
-     "t": 427.3,
+     "t": 427.35,
      "h": "Para isso, a resposta é <strong>RAG</strong>."
     },
     {
      "k": "p",
      "b": 33,
-     "t": 430.09,
+     "t": 430.14,
      "h": "O fine-tuning grava padrões nos pesos, e atualizar esse conhecimento exigiria treinar de novo a cada mudança."
     },
     {
      "k": "p",
      "b": 33,
-     "t": 437.15,
+     "t": 437.2,
      "h": "Além disso, o modelo ajustado não cita fontes, e pode continuar alucinando."
     },
     {
      "k": "h",
      "b": 34,
-     "t": 442.88,
+     "t": 442.92,
      "h": "No banco: o caso do consórcio"
     },
     {
      "k": "th",
      "b": 35,
-     "t": 446.0,
+     "t": 446.05,
      "h": "<th>Necessidade do assistente de consórcio</th><th>Solução</th>"
     },
     {
      "k": "tr",
      "b": 35,
-     "t": 446.0,
+     "t": 446.05,
      "h": "<td>Responder com as regras de lance, que mudam todo trimestre</td><td>RAG</td>"
     },
     {
      "k": "tr",
      "b": 35,
-     "t": 451.15,
+     "t": 451.2,
      "h": "<td>Citar o artigo do regulamento usado na resposta</td><td>RAG</td>"
     },
     {
      "k": "tr",
      "b": 35,
-     "t": 455.51,
+     "t": 455.56,
      "h": "<td>Responder sempre no formato padronizado do banco</td><td>Começar com prompt; se não bastar, fine-tuning com LoRA</td>"
     },
     {
      "k": "tr",
      "b": 35,
-     "t": 463.34,
+     "t": 463.39,
      "h": "<td>Falar no tom de voz da marca de forma consistente</td><td>Fine-tuning com LoRA, se o prompt não bastar</td>"
     },
     {
      "k": "tr",
      "b": 35,
-     "t": 470.0,
+     "t": 470.05,
      "h": "<td>Baixar o custo trocando um modelo grande por um menor</td><td>Fine-tuning do modelo menor com exemplos revisados</td>"
     },
     {
      "k": "p",
      "b": 36,
-     "t": 476.79,
+     "t": 476.84,
      "h": "Repare no padrão: tudo que é <strong>conhecimento que muda</strong> vai para o RAG."
     },
     {
      "k": "p",
      "b": 36,
-     "t": 481.26,
+     "t": 481.31,
      "h": "Tudo que é <strong>comportamento</strong> pode ir para o fine-tuning, mas só depois de tentar o prompt."
     },
     {
      "k": "h",
      "b": 37,
-     "t": 486.8,
+     "t": 486.85,
      "h": "Pegadinhas de prova"
     },
     {
      "k": "p",
      "b": 38,
-     "t": 488.85,
+     "t": 488.9,
      "h": "Primeira: usar fine-tuning para manter o modelo atualizado com documentos que mudam toda semana."
     },
     {
      "k": "p",
      "b": 38,
-     "t": 495.16,
+     "t": 495.21,
      "h": "A resposta é RAG."
     },
     {
      "k": "p",
      "b": 39,
-     "t": 497.2,
+     "t": 497.25,
      "h": "Segunda: achar que o LoRA adiciona latência obrigatória."
     },
     {
      "k": "p",
      "b": 39,
-     "t": 501.52,
+     "t": 501.57,
      "h": "As matrizes podem ser mescladas aos pesos."
     },
     {
      "k": "p",
      "b": 40,
-     "t": 504.9,
+     "t": 504.95,
      "h": "Terceira: confundir soft prompt com prompt engineering."
     },
     {
      "k": "p",
      "b": 40,
-     "t": 509.41,
+     "t": 509.46,
      "h": "Soft prompt é treinado, são vetores, e não texto escrito por uma pessoa."
     },
     {
      "k": "h",
      "b": 41,
-     "t": 514.94,
+     "t": 514.99,
      "h": "Cenário resolvido"
     },
     {
      "k": "p",
      "b": 42,
-     "t": 517.0,
+     "t": 517.05,
      "h": "Uma empresa usa um modelo grande e caro para extrair dez campos de formulários padronizados."
     },
     {
      "k": "p",
      "b": 42,
-     "t": 522.92,
+     "t": 522.97,
      "h": "A qualidade é boa, mas o custo por documento é alto e o volume vai triplicar."
     },
     {
      "k": "p",
      "b": 42,
-     "t": 528.38,
+     "t": 528.42,
      "h": "Ela tem oito mil formulários já extraídos e revisados por pessoas."
     },
     {
      "k": "p",
      "b": 42,
-     "t": 533.1,
+     "t": 533.15,
      "h": "Qual é a melhor estratégia?"
     },
     {
      "k": "p",
      "b": 43,
-     "t": 535.68,
+     "t": 535.73,
      "h": "Há dados rotulados de qualidade, a tarefa é estável e específica, e o problema é custo."
     },
     {
      "k": "p",
      "b": 43,
-     "t": 541.88,
+     "t": 541.93,
      "h": "Então: fazer fine-tuning de um modelo menor, de preferência com LoRA, usando os formulários revisados, e avaliar se ele alcança a qualidade do modelo grande."
     },
     {
      "k": "p",
      "b": 43,
-     "t": 552.11,
+     "t": 552.16,
      "h": "Se alcançar, o custo por documento cai bastante."
     },
     {
      "k": "p",
      "b": 43,
-     "t": 556.12,
+     "t": 556.17,
      "h": "RAG não ajudaria, porque o problema não é falta de conhecimento."
     },
     {
      "k": "p",
      "b": 43,
-     "t": 560.65,
+     "t": 560.69,
      "h": "E pré-treinar um modelo seria desproporcional."
     },
     {
      "k": "h",
      "b": 44,
-     "t": 564.03,
+     "t": 564.08,
      "h": "Resumo em um minuto"
     },
     {
      "k": "p",
      "b": 45,
-     "t": 566.16,
+     "t": 566.21,
      "h": "Aprendizado em contexto não muda parâmetros, e fine-tuning muda."
     },
     {
      "k": "p",
      "b": 45,
-     "t": 570.88,
+     "t": 570.93,
      "h": "O fine-tuning com instruções usa pares de instrução e resposta, e para uma tarefa única algumas centenas a mil exemplos já ajudam muito."
     },
     {
      "k": "p",
      "b": 45,
-     "t": 579.5,
+     "t": 579.54,
      "h": "Ajustar só uma tarefa pode causar esquecimento catastrófico, que se evita com fine-tuning multitarefa ou com PEFT."
     },
     {
      "k": "p",
      "b": 45,
-     "t": 587.13,
+     "t": 587.18,
      "h": "O LoRA congela o modelo e treina matrizes de baixo posto, com menos de um por cento dos parâmetros, e pode ser mesclado sem latência."
     },
     {
      "k": "p",
      "b": 45,
-     "t": 595.78,
+     "t": 595.83,
      "h": "O QLoRA soma quantização em 4 bits."
     },
     {
      "k": "p",
      "b": 45,
-     "t": 599.31,
+     "t": 599.36,
      "h": "Soft prompts treinam vetores virtuais."
     },
     {
      "k": "p",
      "b": 45,
-     "t": 602.78,
+     "t": 602.83,
      "h": "Fine-tuning muda comportamento, RAG traz conhecimento."
     },
     {
      "k": "h",
      "b": 46,
-     "t": 606.97,
+     "t": 607.02,
      "h": "Para memorizar"
     },
     {
      "k": "li",
      "b": 47,
-     "t": 608.72,
+     "t": 608.77,
      "h": "RAG fornece conhecimento externo. Fine-tuning adapta os parâmetros. LoRA faz essa adaptação treinando poucos parâmetros."
     },
     {
      "k": "li",
      "b": 47,
-     "t": 618.26,
+     "t": 618.31,
      "h": "Fine-tuning é mexer no motor. LoRA é o kit. RAG é o GPS. Prompt é a instrução ao motorista."
     },
     {
      "k": "li",
      "b": 47,
-     "t": 627.67,
+     "t": 627.72,
      "h": "Exemplo no prompt não muda o modelo. Fine-tuning muda."
     },
     {
      "k": "h",
      "b": 48,
-     "t": 632.62,
+     "t": 632.67,
      "h": "Termos-chave desta aula"
     },
     {
      "k": "li",
      "b": 49,
-     "t": 634.87,
+     "t": 634.92,
      "h": "<strong>Fine-tuning</strong>: treinar um modelo pronto com exemplos para mudar o comportamento dele."
     },
     {
      "k": "li",
      "b": 49,
-     "t": 640.15,
+     "t": 640.19,
      "h": "<strong>SFT</strong>: fine-tuning supervisionado, com pares de instrução e resposta."
     },
     {
      "k": "li",
      "b": 49,
-     "t": 645.58,
+     "t": 645.63,
      "h": "<strong>Esquecimento catastrófico</strong>: o modelo piora em tarefas antigas depois de ajustado numa só."
     },
     {
      "k": "li",
      "b": 49,
-     "t": 651.75,
+     "t": 651.79,
      "h": "<strong>PEFT</strong>: congela o modelo e treina poucos parâmetros."
     },
     {
      "k": "li",
      "b": 49,
-     "t": 655.85,
+     "t": 655.89,
      "h": "<strong>LoRA</strong>: treina duas matrizes pequenas por camada; pode ser mesclado sem deixar o modelo mais lento."
     },
     {
      "k": "li",
      "b": 49,
-     "t": 662.68,
+     "t": 662.73,
      "h": "<strong>QLoRA</strong>: LoRA em cima de um modelo base quantizado em 4 bits."
     },
     {
      "k": "li",
      "b": 49,
-     "t": 667.61,
+     "t": 667.66,
      "h": "<strong>Soft prompt</strong>: vetores treinados colocados no início da entrada, no lugar de palavras."
     }
    ]
@@ -8668,7 +8668,7 @@
   "audio/m01/02-tokens-e-parametros-de-inferencia-7c8f5b8493.mp3",
   "audio/m01/03-arquiteturas-transformer-c38261fc03.mp3",
   "audio/m01/04-pre-treinamento-e-escala-0a5e8b2621.mp3",
-  "audio/m01/05-fine-tuning-e-peft-23bcd02ffc.mp3",
+  "audio/m01/05-fine-tuning-e-peft-64e56c1920.mp3",
   "audio/m01/06-alinhamento-rlhf-1de1c5f42f.mp3",
   "audio/m01/07-avaliacao-de-llms-cfe2aa1b28.mp3",
   "audio/m01/08-limitacoes-e-otimizacao-7f600ff026.mp3",

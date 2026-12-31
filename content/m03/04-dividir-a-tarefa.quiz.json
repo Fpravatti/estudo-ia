@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "Um processo tem sempre as mesmas quatro etapas e precisa ser fácil de auditar. O que escolher?",
+  "opcoes": [
+   "Um agente com ReAct, que decide sozinho o próximo passo",
+   "Um único prompt gigante",
+   "Tree of thoughts",
+   "Prompt chaining, com conferência entre as etapas"
+  ],
+  "certa": 3,
+  "explicacao": "Etapas conhecidas pedem a cozinha em linha: previsível, e dá para saber em qual mesa foi o erro."
+ },
+ {
+  "pergunta": "Qual é a ordem do ciclo ReAct?",
+  "opcoes": [
+   "Pensamento, ação e observação",
+   "Pergunta, votação e resposta",
+   "Treino, teste e deploy",
+   "Rascunho, revisão e tradução final"
+  ],
+  "certa": 0,
+  "explicacao": "É o encanador: pensa no que pode ser, mexe, olha o resultado, e decide o próximo passo."
+ },
+ {
+  "pergunta": "No Reflexion, onde fica o que o modelo aprendeu com o erro?",
+  "opcoes": [
+   "Nos parâmetros do modelo, que são ajustados depois do erro",
+   "No tokenizador",
+   "Numa anotação em texto, lida na próxima tentativa",
+   "No banco de dados do fornecedor"
+  ],
+  "certa": 2,
+  "explicacao": "É o caderninho do encanador. Ninguém foi treinado de novo."
+ },
+ {
+  "pergunta": "Qual é um custo típico do prompt chaining?",
+  "opcoes": [
+   "Perder o controle das etapas",
+   "Mais tempo de espera, porque as chamadas acontecem uma depois da outra",
+   "Precisar treinar um modelo por etapa",
+   "Não poder usar modelos diferentes"
+  ],
+  "certa": 1,
+  "explicacao": "A fila dá controle, mas soma o tempo das mesas. Etapas independentes podem andar em paralelo."
+ }
+]

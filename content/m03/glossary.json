@@ -1,0 +1,198 @@
+[
+ [
+  "Prompt",
+  "O bilhete para o modelo: tudo o que ele recebe para responder. O que você não diz, ele adivinha."
+ ],
+ [
+  "System prompt",
+  "O cartaz na parede da cozinha: regras fixas do aplicativo, que valem para toda conversa."
+ ],
+ [
+  "Delimitadores",
+  "O envelope da carta: marcas que separam a ordem do texto a ser tratado."
+ ],
+ [
+  "Desenvolvimento iterativo de prompt",
+  "Provar o molho e ajustar: escrever, testar com vários casos, mudar uma coisa e testar de novo."
+ ],
+ [
+  "Zero-shot",
+  "Pedir sem mostrar nenhum exemplo. É o ponto de partida, por ser o mais barato."
+ ],
+ [
+  "Few-shot",
+  "Mostrar algumas etiquetas prontas no próprio prompt. Exemplos variados, equilibrados e no mesmo formato."
+ ],
+ [
+  "Aprendizado em contexto",
+  "Pegar o jeito só naquela chamada, sem mudar nenhum parâmetro."
+ ],
+ [
+  "Persona",
+  "O papel que o modelo assume. Muda a voz e o foco, e não o diploma."
+ ],
+ [
+  "Template",
+  "O molde com espaços para preencher, na resposta ou no próprio prompt."
+ ],
+ [
+  "Chain of thought",
+  "Mostrar a conta no papel antes da resposta. Ajuda modelos comuns; em modelos de raciocínio, é desnecessário pedir."
+ ],
+ [
+  "Self-consistency",
+  "Fazer a mesma pergunta várias vezes e ficar com a resposta mais votada. Custa mais."
+ ],
+ [
+  "Tree of thoughts",
+  "Testar os caminhos do sofá: propor vários passos, avaliar, seguir os melhores e voltar quando trava."
+ ],
+ [
+  "PAL",
+  "O modelo escreve o programa, e o computador faz a conta."
+ ],
+ [
+  "Prompt chaining",
+  "A cozinha em linha: a resposta de uma etapa vira a entrada da próxima, com conferência no meio."
+ ],
+ [
+  "Generate knowledge",
+  "Listar primeiro o que sabe sobre o assunto, e só depois responder."
+ ],
+ [
+  "ReAct",
+  "O encanador: pensa, age com uma ferramenta, observa e decide de novo. Precisa de um limite de voltas."
+ ],
+ [
+  "Reflexion",
+  "O caderninho do erro: anota em palavras o que deu errado e tenta de novo lendo a anotação."
+ ],
+ [
+  "ART",
+  "O modelo busca, numa coleção de exemplos, quais passos e ferramentas usar."
+ ],
+ [
+  "Flipped interaction",
+  "A conversa invertida: o modelo pergunta a você antes de responder."
+ ],
+ [
+  "Question refinement",
+  "O modelo sugere uma versão melhor da sua pergunta."
+ ],
+ [
+  "Cognitive verifier",
+  "Quebrar a pergunta em perguntas menores e juntar as respostas."
+ ],
+ [
+  "Alternative approaches",
+  "Pedir vários caminhos, com prós e contras."
+ ],
+ [
+  "Fact check list",
+  "A lista de fatos que precisam ser conferidos por uma pessoa ou fonte."
+ ],
+ [
+  "Reflection",
+  "Pedir ao modelo que releia a própria resposta e aponte falhas."
+ ],
+ [
+  "Meta prompting",
+  "Pedir ajuda para pedir: usar um prompt para criar ou melhorar outro."
+ ],
+ [
+  "APE",
+  "Um programa que cria, testa e escolhe prompts sozinho. Precisa de exemplos com gabarito."
+ ],
+ [
+  "Directional stimulus",
+  "Uma pista no prompt, como palavras-chave, para guiar a resposta."
+ ],
+ [
+  "Active-prompt",
+  "Escolher como exemplos as perguntas em que o modelo mais hesita."
+ ],
+ [
+  "JSON",
+  "A ficha dos computadores: nome do campo de um lado, valor do outro."
+ ],
+ [
+  "JSON Schema",
+  "A regra da ficha: quais campos existem e o que pode entrar em cada um."
+ ],
+ [
+  "Pydantic",
+  "Ferramenta em Python para escrever a regra da ficha e conferir se foi bem preenchida."
+ ],
+ [
+  "Validação com nova tentativa",
+  "A atendente devolve a ficha com o erro apontado, e o modelo tenta de novo. O Instructor faz isso."
+ ],
+ [
+  "Geração restrita",
+  "O campo que só aceita número: bloqueia, a cada token, o que quebraria o formato. O Outlines faz isso."
+ ],
+ [
+  "Expressão regular",
+  "A máscara de um texto, como a de um CEP: cinco números, traço, três números."
+ ],
+ [
+  "Metadados",
+  "As etiquetas de um documento, como data, assunto e produto."
+ ],
+ [
+  "Pré-filtro e pós-filtro",
+  "Escolher a gaveta antes de procurar, ou jogar fora depois. No pós-filtro, pode sobrar pouco."
+ ],
+ [
+  "Projeção",
+  "Levar a cartela, e não a caixa de remédios: trazer só os campos necessários."
+ ],
+ [
+  "Boosting",
+  "Subir na lista o que tem outros sinais bons, como nota dos clientes ou data recente."
+ ],
+ [
+  "Compressão de prompt",
+  "O saco a vácuo: tirar o que quase não faz falta. Testar depois, para não amassar. Exemplo: LLMLingua."
+ ],
+ [
+  "Cache de prompt",
+  "A necessaire sempre pronta: reaproveita o começo igual do prompt. O que muda vai no final."
+ ],
+ [
+  "Multimodal",
+  "Modelo que recebe mais de um tipo de entrada, como texto, imagem, som e vídeo."
+ ],
+ [
+  "Agulha no palheiro",
+  "Teste de achar um detalhe num material enorme, como um segundo em três horas de vídeo."
+ ],
+ [
+  "Bounding box",
+  "O retângulo em volta do objeto, resultado da detecção."
+ ],
+ [
+  "OWL-ViT",
+  "Modelo que acha objetos pelo nome, mesmo sem ter sido treinado para aquele objeto."
+ ],
+ [
+  "Segmentação e máscara",
+  "A tesoura: separar o objeto pontinho por pontinho. O recorte é a máscara."
+ ],
+ [
+  "SAM",
+  "Modelo que recorta a partir de um toque ou de um retângulo. O ponto negativo diz o que tirar."
+ ],
+ [
+  "Inpainting",
+  "Jogar farinha só dentro do recorte: gera imagem ali e deixa o resto igual."
+ ],
+ [
+  "Força (strength)",
+  "A quantidade de farinha: pouca muda pouco, muita deixa o modelo inventar."
+ ],
+ [
+  "DreamBooth",
+  "Ensinar a cara do gato Pipoca com poucas fotos e um nome raro. É fine-tuning."
+ ]
+]

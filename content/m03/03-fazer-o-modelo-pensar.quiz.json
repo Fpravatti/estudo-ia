@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "Num modelo comum, por que escrever os passos antes da resposta costuma ajudar?",
+  "opcoes": [
+   "Porque a resposta final se apoia nos passos já escritos",
+   "Porque o modelo passa a usar menos tokens",
+   "Porque os parâmetros são ajustados",
+   "Porque a temperatura cai para zero"
+  ],
+  "certa": 0,
+  "explicacao": "O modelo escreve uma palavra de cada vez, olhando o que já está no papel. O tio Marcos só acertou as viagens quando mostrou a conta."
+ },
+ {
+  "pergunta": "O que descreve a self-consistency?",
+  "opcoes": [
+   "Dividir a tarefa em etapas fixas",
+   "Pedir que o modelo revise a gramática",
+   "Gerar várias respostas para a mesma pergunta e ficar com a mais votada",
+   "Colocar vários modelos diferentes em debate até que um deles convença os outros"
+  ],
+  "certa": 2,
+  "explicacao": "É perguntar para cinco pessoas se cabe no caminhão, e ir com a maioria. Custa cinco vezes mais."
+ },
+ {
+  "pergunta": "Qual problema combina melhor com tree of thoughts?",
+  "opcoes": [
+   "Dizer se uma mensagem de cliente é elogio, reclamação ou dúvida sobre o contrato",
+   "Traduzir uma frase curta",
+   "Copiar um número de contrato",
+   "Montar um plano em que vários caminhos podem dar em beco sem saída"
+  ],
+  "certa": 3,
+  "explicacao": "É o sofá: tenta a porta, trava no corredor, volta e tenta a varanda. Vale quando é preciso explorar e voltar."
+ },
+ {
+  "pergunta": "Você usa um modelo de raciocínio. O que fazer com a frase \"pense passo a passo\"?",
+  "opcoes": [
+   "Repetir duas vezes",
+   "Deixar de fora, porque ele já raciocina por conta própria",
+   "Colocar no final do prompt, para ser a última coisa que ele lê",
+   "Trocar por temperatura alta"
+  ],
+  "certa": 1,
+  "explicacao": "Quem já usa papel não precisa ouvir \"pegue um papel\". Diga o objetivo, os limites e o formato."
+ }
+]

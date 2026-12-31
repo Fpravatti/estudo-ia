@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "Um assistente inventa respostas quando a informação não está no manual enviado. Qual é a correção mais simples e barata para testar primeiro?",
+  "opcoes": [
+   "Treinar o modelo de novo com o manual completo e com exemplos de perguntas",
+   "Aumentar a temperatura",
+   "Dizer no prompt para usar só o manual e avisar quando não encontrar",
+   "Pedir respostas mais longas"
+  ],
+  "certa": 2,
+  "explicacao": "É a quinta parte do bilhete: o que fazer quando der errado. Sem carne moída, me liga. Sem a informação no texto, diga que não encontrou."
+ },
+ {
+  "pergunta": "Para que servem os delimitadores num prompt?",
+  "opcoes": [
+   "Para separar a instrução do texto que deve ser tratado",
+   "Para deixar a resposta mais criativa",
+   "Para reduzir o número de parâmetros",
+   "Para guardar a conversa na memória do modelo entre uma sessão e outra"
+  ],
+  "certa": 0,
+  "explicacao": "São o envelope da carta: mostram o que é ordem da avó e o que é só texto para ler."
+ },
+ {
+  "pergunta": "Qual é a diferença entre o system prompt e a mensagem do usuário?",
+  "opcoes": [
+   "O system prompt é a resposta do modelo, e a mensagem do usuário é a pergunta",
+   "São a mesma coisa, com nomes diferentes",
+   "A mensagem do usuário ajusta os parâmetros do modelo, e o system prompt só define o idioma da resposta",
+   "O system prompt traz as regras fixas do aplicativo, e a mensagem do usuário traz o pedido do momento"
+  ],
+  "certa": 3,
+  "explicacao": "O cartaz na parede da cozinha vale todo dia. O bilhete da geladeira muda a cada dia."
+ },
+ {
+  "pergunta": "Por que um chatbot parece lembrar do que você disse antes?",
+  "opcoes": [
+   "Porque os parâmetros do modelo são atualizados a cada mensagem que você envia",
+   "Porque o aplicativo envia o histórico de novo a cada chamada",
+   "Porque a temperatura é zero",
+   "Porque os delimitadores guardam a conversa"
+  ],
+  "certa": 1,
+  "explicacao": "O modelo não guarda nada sozinho. A cada mensagem, o aplicativo manda de novo o cartaz e a conversa inteira."
+ }
+]

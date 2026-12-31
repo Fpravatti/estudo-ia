@@ -1,0 +1,46 @@
+[
+ {
+  "pergunta": "O que muda dentro do modelo quando você usa few-shot?",
+  "opcoes": [
+   "Os parâmetros são ajustados aos poucos, a cada exemplo que aparece no prompt",
+   "A janela de contexto aumenta",
+   "Nada: ele segue o padrão dos exemplos só naquela chamada",
+   "O vocabulário dele cresce"
+  ],
+  "certa": 2,
+  "explicacao": "A Júlia pegou o jeito olhando duas etiquetas. É aprendizado em contexto: na próxima chamada, os exemplos precisam estar lá outra vez."
+ },
+ {
+  "pergunta": "Um classificador com few-shot chama quase tudo de reclamação. No prompt há sete exemplos de reclamação e um de elogio. O que fazer primeiro?",
+  "opcoes": [
+   "Equilibrar os exemplos e variar a ordem",
+   "Trocar por um modelo maior",
+   "Fazer fine-tuning com todas as mensagens do último ano",
+   "Tirar as instruções e deixar só os exemplos"
+  ],
+  "certa": 0,
+  "explicacao": "Se a avó só mostra etiqueta de frango, a Júlia acha que tudo tem frango. O viés está na amostra."
+ },
+ {
+  "pergunta": "Qual é um limite de pedir \"aja como um médico\"?",
+  "opcoes": [
+   "O modelo passa a recusar perguntas",
+   "O custo dobra",
+   "Ele passa a responder só em termos técnicos, que o usuário comum não consegue entender",
+   "Muda o estilo e o foco, mas não acrescenta conhecimento nem garante acerto"
+  ],
+  "certa": 3,
+  "explicacao": "Persona muda a voz, e não o diploma."
+ },
+ {
+  "pergunta": "Quando faz sentido começar sem nenhum exemplo?",
+  "opcoes": [
+   "Nunca, sempre é preciso ter exemplos",
+   "Em tarefas comuns, porque é mais barato, e só depois acrescentar exemplos se errar",
+   "Quando o formato da resposta é muito específico e precisa sair sempre igual, sem variação",
+   "Quando os casos são confusos"
+  ],
+  "certa": 1,
+  "explicacao": "Zero-shot é o ponto de partida. Cada exemplo custa tokens em toda chamada, então só entra quando faz falta."
+ }
+]

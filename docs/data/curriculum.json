@@ -21,7 +21,7 @@
    "lessonCount": 10,
    "questionCount": 15,
    "totalDuration": 7099,
-   "audioBytes": 57464352
+   "audioBytes": 57464640
   },
   {
    "id": "m02",
@@ -58,7 +58,11 @@
     12,
     16
    ],
-   "available": false
+   "available": true,
+   "lessonCount": 10,
+   "questionCount": 15,
+   "totalDuration": 3999,
+   "audioBytes": 37045440
   },
   {
    "id": "m04",

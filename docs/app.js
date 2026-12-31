@@ -167,7 +167,7 @@ function markHeard(id) {
 const audio = new Audio();
 audio.preload = 'none'; // só baixa quando você der play
 const qa = new Audio(); // áudio do quiz
-const P = { id: null, queue: [], lastT: 0, lastSave: 0 };
+const P = { id: null, queue: [], ini: 0, lastT: 0, lastSave: 0 };
 
 function loadLesson(id, autoplay) {
   const L = D.byId[id];
@@ -179,11 +179,7 @@ function loadLesson(id, autoplay) {
     audio.defaultPlaybackRate = S.settings.speed;
     audio.src = L.audio;
     const pos = S.lessons[id]?.pos || 0;
-    audio.addEventListener('loadedmetadata', () => {
-      if (pos > 3 && pos < (audio.duration || L.duration) - 5) audio.currentTime = pos;
-      audio.playbackRate = S.settings.speed;
-    }, { once: true });
-    P.lastT = pos;
+    P.ini = P.lastT = pos;
     setMediaSession(L);
   }
   audio.playbackRate = S.settings.speed;
@@ -219,6 +215,14 @@ function setSpeed(v) {
   audio.defaultPlaybackRate = v; audio.playbackRate = v;
   updatePlayerUI(true);
 }
+
+/* Continua de onde a aula atual parou. Um só ouvinte, que usa P.ini (a posição da aula carregada):
+   com um por aula, trocar de aula antes do play levava a posição da anterior. */
+audio.addEventListener('loadedmetadata', () => {
+  if (!P.id) return;
+  if (P.ini > 3 && P.ini < audio.duration - 5) audio.currentTime = P.ini;
+  audio.playbackRate = S.settings.speed;
+});
 
 audio.addEventListener('timeupdate', () => {
   if (!P.id) return;
@@ -633,7 +637,7 @@ function seekSeg(arg) {
   const [id, t] = arg.split('|');
   const time = Number(t);
   if (P.id === id) {
-    audio.currentTime = time;
+    P.ini = time; audio.currentTime = time;
     if (audio.paused) loadLesson(id, true);
   } else {
     lst(id).pos = Math.max(time, 3.01);
@@ -1114,7 +1118,7 @@ document.addEventListener('input', (e) => {
   if (e.target.id === 'seek') {
     const v = Number(e.target.value);
     e.target.style.setProperty('--p', `${(v / (Number(e.target.max) || 1)) * 100}%`);
-    if (P.id) { audio.currentTime = v; updateVideo(); }
+    if (P.id) { P.ini = v; audio.currentTime = v; updateVideo(); }
   }
 });
 
@@ -1162,8 +1166,7 @@ if ('serviceWorker' in navigator) {
     audio.defaultPlaybackRate = S.settings.speed;
     audio.src = L.audio;
     const pos = S.lessons[P.id]?.pos || 0;
-    audio.addEventListener('loadedmetadata', () => { if (pos > 3 && pos < audio.duration - 5) audio.currentTime = pos; }, { once: true });
-    P.lastT = pos;
+    P.ini = P.lastT = pos;
     setMediaSession(L);
   }
   route();
