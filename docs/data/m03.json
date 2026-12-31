@@ -17,7 +17,7 @@
  "lessonCount": 10,
  "questionCount": 15,
  "totalDuration": 3999,
- "audioBytes": 37045440,
+ "audioBytes": 37089648,
  "lessons": [
   {
    "id": "m03-01-pedir-bem",
@@ -7911,22 +7911,24 @@
    "durE": 16
   },
   {
-   "id": "m03-qeb08d36a",
-   "q": "Um aplicativo recebe duas fotos, a sala atual e a sala desejada, e o modelo confunde as duas. Qual é a melhor correção?",
+   "id": "m03-q789070ce",
+   "q": "Um aplicativo recebe duas fotos, a sala atual e a sala desejada, e o modelo confunde as duas. Quais DUAS mudanças no pedido ajudam mais?",
    "options": [
-    "Reduzir as fotos ao mínimo",
-    "Pedir uma resposta mais criativa",
+    "Reduzir as fotos ao menor tamanho possível, para gastar menos tokens",
+    "Pedir uma resposta mais criativa, com mais detalhes",
     "Mandar as fotos em chamadas separadas e comparar as respostas sem contexto nenhum",
-    "Dar nome a cada foto e pedir que descreva cada uma antes de comparar"
+    "Pedir que descreva cada foto antes de comparar",
+    "Dar nome a cada foto, como foto um e foto dois"
    ],
    "answer": [
-    3
+    3,
+    4
    ],
    "explanation": "Foto um, a sala hoje. Foto dois, a sala que eu quero. E descrever antes de concluir mostra onde ele se enganou.",
-   "audioQ": "audio/m03/quiz-13-pergunta-186b71da04.mp3",
-   "audioE": "audio/m03/quiz-13-explicacao-7183d03986.mp3",
-   "durQ": 32,
-   "durE": 17
+   "audioQ": "audio/m03/quiz-13-pergunta-44f0a3268e.mp3",
+   "audioE": "audio/m03/quiz-13-explicacao-6e71a6ff79.mp3",
+   "durQ": 44,
+   "durE": 12
   },
   {
    "id": "m03-qdae9d219",
@@ -8198,8 +8200,8 @@
   "audio/m03/quiz-11-explicacao-63ed1d6fc1.mp3",
   "audio/m03/quiz-12-pergunta-7786a87cad.mp3",
   "audio/m03/quiz-12-explicacao-74bcaed652.mp3",
-  "audio/m03/quiz-13-pergunta-186b71da04.mp3",
-  "audio/m03/quiz-13-explicacao-7183d03986.mp3",
+  "audio/m03/quiz-13-pergunta-44f0a3268e.mp3",
+  "audio/m03/quiz-13-explicacao-6e71a6ff79.mp3",
   "audio/m03/quiz-14-pergunta-0ca5a6b5ff.mp3",
   "audio/m03/quiz-14-explicacao-2ce7da0488.mp3",
   "audio/m03/quiz-15-pergunta-c35e27b6e2.mp3",

@@ -140,14 +140,18 @@
   "explicacao": "Não se prova o molho com uma colher só. Sem gabarito, não há como dizer qual versão é melhor, nem à mão, nem com o APE."
  },
  {
-  "pergunta": "Um aplicativo recebe duas fotos, a sala atual e a sala desejada, e o modelo confunde as duas. Qual é a melhor correção?",
+  "pergunta": "Um aplicativo recebe duas fotos, a sala atual e a sala desejada, e o modelo confunde as duas. Quais DUAS mudanças no pedido ajudam mais?",
   "opcoes": [
+   "Dar nome a cada foto, como foto um e foto dois",
    "Mandar as fotos em chamadas separadas e comparar as respostas sem contexto nenhum",
-   "Pedir uma resposta mais criativa",
-   "Dar nome a cada foto e pedir que descreva cada uma antes de comparar",
-   "Reduzir as fotos ao mínimo"
+   "Pedir uma resposta mais criativa, com mais detalhes",
+   "Pedir que descreva cada foto antes de comparar",
+   "Reduzir as fotos ao menor tamanho possível, para gastar menos tokens"
   ],
-  "certa": 2,
+  "certa": [
+   0,
+   3
+  ],
   "explicacao": "Foto um, a sala hoje. Foto dois, a sala que eu quero. E descrever antes de concluir mostra onde ele se enganou."
  },
  {
