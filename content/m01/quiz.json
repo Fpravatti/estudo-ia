@@ -2,7 +2,7 @@
  {
   "pergunta": "Um banco quer prever quais clientes vão atrasar a fatura do cartão no próximo mês, usando o histórico de transações e dados cadastrais em tabelas. O regulador exige que a decisão seja explicável. Qual é a abordagem mais adequada?",
   "opcoes": [
-   "Um LLM de grande porte com um prompt few-shot descrevendo exemplos de clientes",
+   "Um LLM de grande porte com um prompt few-shot descrevendo exemplos de clientes que atrasaram e que pagaram em dia",
    "Um modelo de machine learning tradicional, como gradient boosting, treinado com o histórico rotulado",
    "Um modelo de difusão treinado com as tabelas de transações",
    "Pré-treinar um LLM próprio com os dados de transações do banco"
@@ -16,17 +16,20 @@
    "Reduzir a temperatura para perto de zero",
    "Aumentar o top-p para 1",
    "Ajustar o limite máximo de tokens de saída para comportar a resposta completa",
-   "Fazer fine-tuning de um modelo maior",
+   "Fazer fine-tuning de um modelo maior com milhares de notas fiscais já preenchidas",
    "Aumentar a penalidade de presença"
   ],
-  "certa": [0, 2],
+  "certa": [
+   0,
+   2
+  ],
   "explicacao": "Variação para a mesma entrada vem da amostragem, e temperatura baixa a reduz. Resposta cortada no meio indica limite de tokens de saída baixo demais. Aumentar o top-p aumentaria a variação, e fine-tuning não ataca nenhuma das duas causas."
  },
  {
   "pergunta": "Uma equipe precisa classificar milhões de mensagens curtas por dia em dez categorias, com o menor custo possível e baixa latência. Ela tem cinquenta mil mensagens já rotuladas. Qual arquitetura é a mais eficiente?",
   "opcoes": [
    "Um modelo encoder-only, como o BERT, ajustado para classificação",
-   "Um LLM decoder-only de grande porte com prompt zero-shot",
+   "Um LLM decoder-only de grande porte com prompt zero-shot para cada mensagem",
    "Um modelo encoder-decoder treinado para tradução",
    "Um modelo de difusão de texto"
   ],
@@ -38,7 +41,7 @@
   "opcoes": [
    "É um modelo decoder-only treinado para prever o próximo token",
    "É um modelo encoder-only usado principalmente para gerar embeddings",
-   "É um modelo encoder-decoder, pré-treinado com corrupção de trechos, natural para tradução e sumarização",
+   "É um modelo encoder-decoder, natural para tradução e sumarização",
    "É um modelo de difusão usado para gerar imagens a partir de texto"
   ],
   "certa": 2,
@@ -61,7 +64,7 @@
    "O melhor resultado vem sempre do maior modelo possível, mesmo com poucos dados",
    "A quantidade de dados não influencia o desempenho, só o número de parâmetros",
    "Só a qualidade da GPU influencia o resultado",
-   "Muitos modelos eram grandes demais para os dados usados, e a proporção ótima é de cerca de 20 tokens por parâmetro"
+   "Muitos modelos eram grandes demais para a quantidade de dados usada no treino"
   ],
   "certa": 3,
   "explicacao": "O Chinchilla mostrou que, com computação fixa, é melhor equilibrar parâmetros e dados, em torno de 20 tokens por parâmetro. Um modelo de 70 bilhões bem treinado superou modelos quatro vezes maiores."
@@ -70,8 +73,8 @@
   "pergunta": "Um assistente precisa responder com base nas tabelas de tarifas e nos regulamentos internos de um banco, que são atualizados toda semana. As respostas devem citar a fonte. Qual é a abordagem mais adequada?",
   "opcoes": [
    "Fine-tuning semanal do modelo com os documentos atualizados",
-   "Pré-treinar um modelo próprio com todos os documentos do banco",
-   "RAG, recuperando os trechos relevantes dos documentos e instruindo o modelo a responder só com base neles",
+   "Pré-treinar um modelo próprio com todos os documentos do banco e repetir isso a cada trimestre",
+   "RAG, recuperando trechos dos documentos e respondendo só com base neles",
    "Aumentar a temperatura para o modelo explorar mais possibilidades"
   ],
   "certa": 2,
@@ -81,19 +84,22 @@
   "pergunta": "Uma empresa fez fine-tuning completo de um modelo só para classificar contratos. Ele ficou excelente nessa tarefa, mas passou a ir muito mal em resumos, que fazia bem antes. Quais DUAS abordagens reduzem esse problema?",
   "opcoes": [
    "Usar PEFT, como LoRA, que mantém os pesos originais congelados",
-   "Aumentar o número de épocas do fine-tuning de tarefa única",
+   "Aumentar o número de épocas do fine-tuning de tarefa única, para o modelo fixar melhor o que aprendeu",
    "Fazer fine-tuning multitarefa, incluindo exemplos de classificação e de resumo",
    "Reduzir a temperatura na inferência",
    "Trocar o tokenizador do modelo"
   ],
-  "certa": [0, 2],
+  "certa": [
+   0,
+   2
+  ],
   "explicacao": "O problema é o esquecimento catastrófico. Ele se reduz treinando com várias tarefas ao mesmo tempo, o fine-tuning multitarefa, ou com PEFT, que preserva os pesos originais e treina só poucos parâmetros. Mais épocas de tarefa única pioram o quadro."
  },
  {
   "pergunta": "Sobre o LoRA, qual afirmação está correta?",
   "opcoes": [
    "Atualiza todos os parâmetros do modelo, mas com uma taxa de aprendizado menor",
-   "Congela os pesos originais e treina pares de matrizes de baixo posto, que podem ser mescladas aos pesos sem latência extra na inferência",
+   "Congela os pesos originais e treina pares de matrizes de baixo posto",
    "Adiciona sempre uma camada extra que aumenta a latência na inferência",
    "Funciona apenas em modelos encoder-only"
   ],
@@ -103,8 +109,8 @@
  {
   "pergunta": "Durante o RLHF, a nota do modelo de recompensa sobe sem parar, mas as respostas ficaram longas, repetitivas e cheias de elogios, e os avaliadores humanos acham que a qualidade piorou. Qual é a causa e a correção mais adequada?",
   "opcoes": [
-   "Reward hacking; reforçar a penalidade de divergência KL em relação ao modelo de referência e revisar o modelo de recompensa",
-   "Esquecimento catastrófico; aumentar o número de passos de treino",
+   "Reward hacking; reforçar a penalidade KL e revisar o modelo de recompensa",
+   "Esquecimento catastrófico; aumentar o número de passos de treino e a quantidade de elogios nos exemplos",
    "Contaminação de dados; trocar o benchmark de avaliação",
    "Alucinação; aumentar a temperatura durante o treino"
   ],
@@ -115,8 +121,8 @@
   "pergunta": "Qual é a principal diferença do DPO em relação ao RLHF clássico com PPO?",
   "opcoes": [
    "O DPO não usa dados de preferência humana",
-   "O DPO treina o modelo de recompensa com mais dados",
-   "O DPO otimiza o modelo diretamente sobre pares de resposta preferida e rejeitada, sem modelo de recompensa separado nem laço de reforço",
+   "O DPO treina o modelo de recompensa com mais dados e mantém o laço de aprendizado por reforço",
+   "O DPO treina direto nos pares de preferência, sem modelo de recompensa separado",
    "O DPO só funciona em modelos de imagem"
   ],
   "certa": 2,
@@ -142,15 +148,18 @@
    "Usar o mesmo modelo que gerou as respostas como juiz, sem critérios definidos",
    "Aumentar a temperatura do juiz"
   ],
-  "certa": [0, 2],
+  "certa": [
+   0,
+   2
+  ],
   "explicacao": "LLMs como juiz têm viés de posição e de tamanho, e podem favorecer o próprio modelo. Alternar a ordem combate o viés de posição, e calibrar com notas humanas verifica se o juiz concorda com especialistas. Critérios claros também ajudam."
  },
  {
   "pergunta": "Um assistente financeiro precisa calcular o rendimento de uma aplicação com a taxa vigente do dia. Hoje ele usa taxas desatualizadas e erra as contas. Qual combinação resolve os dois problemas?",
   "opcoes": [
    "Fine-tuning com as taxas históricas e temperatura mais alta",
-   "Uma ferramenta, via function calling, para consultar a taxa atual, e a geração do cálculo como código executado por um interpretador",
-   "Aumentar a janela de contexto e colar todas as taxas dos últimos dez anos no prompt",
+   "Function calling para consultar a taxa atual, e código executado para fazer o cálculo",
+   "Aumentar a janela de contexto e colar todas as taxas dos últimos dez anos no prompt, sempre atualizadas à mão",
    "Trocar para um modelo encoder-only"
   ],
   "certa": 1,
@@ -163,9 +172,12 @@
    "Pré-treinar um modelo próprio com as normas de crédito",
    "Começar com prompt e RAG, com um conjunto de avaliação montado a partir de perguntas reais dos gerentes",
    "Fazer fine-tuning mensal com as normas atualizadas",
-   "Escolher o modelo líder do benchmark mais famoso, sem testes próprios"
+   "Escolher o modelo líder do benchmark mais famoso, acessado por API externa, sem gastar tempo com testes próprios"
   ],
-  "certa": [0, 2],
+  "certa": [
+   0,
+   2
+  ],
   "explicacao": "A restrição de dados exige um modelo hospedado no ambiente controlado. Normas que mudam todo mês e uma equipe pouco experiente pedem começar pelo mais simples: prompt e RAG, com avaliação própria. Pré-treino e fine-tuning mensal são caros e não resolvem o problema de atualização."
  }
 ]

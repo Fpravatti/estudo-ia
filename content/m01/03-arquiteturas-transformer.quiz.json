@@ -2,7 +2,7 @@
  {
   "pergunta": "Qual é o objetivo de pré-treinamento de um modelo encoder-only como o BERT?",
   "opcoes": [
-   "Prever o próximo token olhando só para trás",
+   "Prever o próximo token olhando só para trás, como fazem os modelos que conversam",
    "Adivinhar tokens escondidos usando o contexto dos dois lados",
    "Remover ruído de imagens",
    "Traduzir frases"
@@ -25,7 +25,7 @@
   "pergunta": "Para que servem os embeddings na busca semântica?",
   "opcoes": [
    "Para comprimir arquivos de áudio",
-   "Para traduzir textos automaticamente",
+   "Para traduzir os textos para um único idioma antes da busca, de modo que todas as palavras coincidam",
    "Para representar o significado como vetores, de modo que textos parecidos fiquem próximos",
    "Para contar tokens"
   ],

@@ -14,7 +14,7 @@
   "pergunta": "Por que a busca por palavra-chave, como o BM25, ainda é útil ao lado da busca semântica?",
   "opcoes": [
    "Porque acerta termos exatos e raros, como códigos de produto",
-   "Porque entende sinônimos melhor",
+   "Porque entende sinônimos melhor e acha textos de mesmo significado",
    "Porque gera texto",
    "Porque substitui o banco vetorial"
   ],
@@ -24,7 +24,7 @@
  {
   "pergunta": "O que é preciso fazer ao trocar o modelo de embeddings de um sistema de busca?",
   "opcoes": [
-   "Nada, os vetores são compatíveis",
+   "Nada, porque os vetores de todos os modelos são compatíveis entre si",
    "Só mudar a temperatura",
    "Gerar de novo os embeddings de todos os documentos",
    "Apagar o LLM"

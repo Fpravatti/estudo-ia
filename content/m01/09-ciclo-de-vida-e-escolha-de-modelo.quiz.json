@@ -2,7 +2,7 @@
  {
   "pergunta": "Qual é a ordem recomendada na escada de adaptação de um modelo?",
   "opcoes": [
-   "Pré-treino, fine-tuning, RAG, prompt",
+   "Pré-treino, depois fine-tuning, depois RAG, e prompt só quando nada mais funcionar",
    "Prompt, depois RAG, depois fine-tuning, e pré-treino só em último caso",
    "Fine-tuning primeiro, sempre",
    "RAG e pré-treino ao mesmo tempo"
@@ -15,7 +15,7 @@
   "opcoes": [
    "Usar modelos pequenos e baratos nos casos simples e modelos grandes só nos difíceis",
    "Treinar vários modelos do zero",
-   "Enviar a mesma pergunta para todos os modelos e escolher a mais longa",
+   "Enviar a mesma pergunta para todos os modelos ao mesmo tempo e ficar sempre com a resposta mais longa",
    "Trocar de fornecedor todo mês"
   ],
   "certa": 0,
@@ -24,7 +24,7 @@
  {
   "pergunta": "Qual destas é uma alavanca para reduzir o custo de uma aplicação com LLM?",
   "opcoes": [
-   "Enviar sempre o histórico completo da conversa",
+   "Enviar sempre o histórico completo da conversa, para o modelo não perder nada",
    "Pedir respostas mais longas",
    "Usar cache de prompt e enviar só os trechos relevantes",
    "Usar sempre o maior modelo"
@@ -37,7 +37,7 @@
   "opcoes": [
    "Só depois do lançamento",
    "Só na escolha do modelo",
-   "Só quando houver uma reclamação",
+   "Só quando houver uma reclamação de cliente ou do regulador",
    "Em todas as fases, do escopo ao monitoramento"
   ],
   "certa": 3,

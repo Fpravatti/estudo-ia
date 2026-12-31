@@ -16,7 +16,7 @@
  "lessonCount": 8,
  "questionCount": 15,
  "totalDuration": 3489,
- "audioBytes": 32850432,
+ "audioBytes": 33307344,
  "lessons": [
   {
    "id": "m02-01-o-caminho-de-um-token",
@@ -49,7 +49,7 @@
      "q": "Para que serve a informação de posição, como o RoPE?",
      "options": [
       "Para que o modelo saiba a ordem dos tokens, já que a atenção sozinha não a enxerga",
-      "Para reduzir o número de parâmetros",
+      "Para reduzir o número de parâmetros, já que cada posição guarda um pedaço diferente do modelo",
       "Para traduzir o texto",
       "Para escolher a temperatura"
      ],
@@ -57,9 +57,9 @@
       0
      ],
      "explanation": "É a senha da padaria. Sem ela, o cachorro mordeu o homem e o homem mordeu o cachorro seriam iguais para o modelo. O RoPE é a versão moderna mais comum.",
-     "audioQ": "audio/m02/01-aula-02-pergunta-fe37446c3f.mp3",
+     "audioQ": "audio/m02/01-aula-02-pergunta-7c25adc655.mp3",
      "audioE": "audio/m02/01-aula-02-explicacao-7970d2dca1.mp3",
-     "durQ": 25,
+     "durQ": 28,
      "durE": 19
     },
     {
@@ -67,7 +67,7 @@
      "q": "Como o custo da atenção padrão cresce com o tamanho do contexto?",
      "options": [
       "Não cresce",
-      "Diminui com contextos maiores",
+      "Diminui com contextos maiores, porque o trabalho é dividido",
       "Com o quadrado do tamanho do contexto",
       "Em linha reta"
      ],
@@ -75,9 +75,9 @@
       2
      ],
      "explanation": "Lembre dos cumprimentos da festa: cada token se compara com os outros. Dobrar o texto quadruplica as comparações, e por isso texto comprido é caro.",
-     "audioQ": "audio/m02/01-aula-03-pergunta-88a401f75a.mp3",
+     "audioQ": "audio/m02/01-aula-03-pergunta-93a7458642.mp3",
      "audioE": "audio/m02/01-aula-03-explicacao-26260e6e88.mp3",
-     "durQ": 21,
+     "durQ": 23,
      "durE": 16
     },
     {
@@ -937,23 +937,23 @@
      "options": [
       "O título de cada vídeo, que é comparado com a busca",
       "O número de curtidas do vídeo",
-      "O que ela digitou na busca",
+      "O que ela digitou na busca, com todas as palavras do pedido",
       "O conteúdo do vídeo"
      ],
      "answer": [
       0
      ],
      "explanation": "A key é o título, a etiqueta que cada palavra mostra. O que ela digitou é a query, e o conteúdo do vídeo é o value.",
-     "audioQ": "audio/m02/02-aula-01-pergunta-cbd09cc85f.mp3",
+     "audioQ": "audio/m02/02-aula-01-pergunta-195850e355.mp3",
      "audioE": "audio/m02/02-aula-01-explicacao-a1079fd2b0.mp3",
-     "durQ": 27,
+     "durQ": 29,
      "durE": 15
     },
     {
      "id": "m02-02-atencao-query-key-value-q7574dd29",
      "q": "Por que as pontuações de atenção são divididas pela raiz quadrada da dimensão das keys?",
      "options": [
-      "Para economizar memória da GPU",
+      "Para economizar memória da GPU, guardando números menores em cada camada",
       "Para estabilizar o softmax e o treino, evitando pontuações enormes",
       "Para reduzir o vocabulário",
       "Para aplicar a máscara causal"
@@ -962,9 +962,9 @@
       1
      ],
      "explanation": "É baixar o volume da sala para ouvir todo mundo. Sem isso, as notas ficam enormes, uma palavra grita mais alto que todas, e o treino fica instável.",
-     "audioQ": "audio/m02/02-aula-02-pergunta-b7a6d2dfb2.mp3",
+     "audioQ": "audio/m02/02-aula-02-pergunta-24b283a09f.mp3",
      "audioE": "audio/m02/02-aula-02-explicacao-9d081960af.mp3",
-     "durQ": 25,
+     "durQ": 29,
      "durE": 18
     },
     {
@@ -973,16 +973,16 @@
      "options": [
       "Junta as cabeças de atenção",
       "Remove palavras ofensivas",
-      "Esconde tokens do usuário",
+      "Esconde do usuário os tokens que o modelo ainda não terminou de revisar",
       "Impede que cada token olhe para os tokens posteriores"
      ],
      "answer": [
       3
      ],
      "explanation": "É a regra do sem spoiler: no capítulo dez, você não sabe o que acontece no onze. Cada token só olha para os que vieram antes.",
-     "audioQ": "audio/m02/02-aula-03-pergunta-e40bdd9e99.mp3",
+     "audioQ": "audio/m02/02-aula-03-pergunta-f011e71413.mp3",
      "audioE": "audio/m02/02-aula-03-explicacao-3514015802.mp3",
-     "durQ": 23,
+     "durQ": 25,
      "durE": 16
     },
     {
@@ -1802,23 +1802,23 @@
      "options": [
       "No KV cache",
       "Na atenção",
-      "No tokenizador",
+      "No tokenizador, que guarda o vocabulário",
       "Nas camadas feed-forward"
      ],
      "answer": [
       3
      ],
      "explanation": "É a bancada da cozinha: a feed-forward espalha os números, transforma e guarda de volta. Essa bancada enorme se repete em todos os blocos e concentra a maior parte dos parâmetros.",
-     "audioQ": "audio/m02/03-aula-01-pergunta-a0a4166be7.mp3",
+     "audioQ": "audio/m02/03-aula-01-pergunta-b142e7b8d1.mp3",
      "audioE": "audio/m02/03-aula-01-explicacao-1cff343951.mp3",
-     "durQ": 20,
+     "durQ": 21,
      "durE": 17
     },
     {
      "id": "m02-03-feed-forward-e-mixture-of-experts-qc90c90f9",
      "q": "Qual é o papel do roteador num modelo Mixture of Experts?",
      "options": [
-      "Comprimir o modelo",
+      "Comprimir o modelo para que todos os especialistas caibam na memória",
       "Escolher para quais especialistas cada token vai",
       "Traduzir os tokens",
       "Gerar os embeddings de posição"
@@ -1827,9 +1827,9 @@
       1
      ],
      "explanation": "O roteador é o Seu Zé da portaria: olha o problema e chama só alguns moradores, muitas vezes dois.",
-     "audioQ": "audio/m02/03-aula-02-pergunta-694bbbbbee.mp3",
+     "audioQ": "audio/m02/03-aula-02-pergunta-0710f87a3c.mp3",
      "audioE": "audio/m02/03-aula-02-explicacao-f9ff55f5dd.mp3",
-     "durQ": 22,
+     "durQ": 25,
      "durE": 13
     },
     {
@@ -1837,7 +1837,7 @@
      "q": "Um MoE com 47 bilhões de parâmetros totais e 13 bilhões ativos precisa de memória para quantos parâmetros?",
      "options": [
       "Nenhum, porque roda na nuvem",
-      "Só os 13 bilhões ativos",
+      "Só os 13 bilhões ativos, porque os outros ficam guardados no disco até serem chamados",
       "Os 47 bilhões, porque todos os especialistas ficam carregados",
       "Metade, 23 bilhões"
      ],
@@ -1845,9 +1845,9 @@
       2
      ],
      "explanation": "Só alguns trabalham, mas todos moram no prédio, porque o próximo problema pode ser de qualquer um. MoE economiza trabalho, e não aluguel: economiza computação, e não memória.",
-     "audioQ": "audio/m02/03-aula-03-pergunta-a9c6941d53.mp3",
+     "audioQ": "audio/m02/03-aula-03-pergunta-e7aa8fd304.mp3",
      "audioE": "audio/m02/03-aula-03-explicacao-f5aaf9d266.mp3",
-     "durQ": 29,
+     "durQ": 32,
      "durE": 21
     },
     {
@@ -2561,7 +2561,7 @@
      "id": "m02-04-embeddings-de-texto-na-pratica-q24ea3b09",
      "q": "Por que a busca por palavra-chave, como o BM25, ainda é útil ao lado da busca semântica?",
      "options": [
-      "Porque entende sinônimos melhor",
+      "Porque entende sinônimos melhor e acha textos de mesmo significado",
       "Porque gera texto",
       "Porque acerta termos exatos e raros, como códigos de produto",
       "Porque substitui o banco vetorial"
@@ -2570,9 +2570,9 @@
       2
      ],
      "explanation": "É como procurar João na agenda do celular: as letras exatas funcionam. Um código não tem significado, então a busca semântica se atrapalha com ele. A híbrida junta as duas.",
-     "audioQ": "audio/m02/04-aula-02-pergunta-000037a7d9.mp3",
+     "audioQ": "audio/m02/04-aula-02-pergunta-1a6e4ffde3.mp3",
      "audioE": "audio/m02/04-aula-02-explicacao-03f19462a6.mp3",
-     "durQ": 27,
+     "durQ": 29,
      "durE": 20
     },
     {
@@ -2582,15 +2582,15 @@
       "Gerar de novo os embeddings de todos os documentos",
       "Só mudar a temperatura",
       "Apagar o LLM",
-      "Nada, os vetores são compatíveis"
+      "Nada, porque os vetores de todos os modelos são compatíveis entre si"
      ],
      "answer": [
       0
      ],
      "explanation": "Trocar de modelo é mudar de supermercado: os endereços antigos não valem na loja nova. É preciso guardar tudo de novo, ou seja, reindexar.",
-     "audioQ": "audio/m02/04-aula-03-pergunta-b5abe029aa.mp3",
+     "audioQ": "audio/m02/04-aula-03-pergunta-99142f6892.mp3",
      "audioE": "audio/m02/04-aula-03-explicacao-6cc931cdaa.mp3",
-     "durQ": 24,
+     "durQ": 26,
      "durE": 16
     },
     {
@@ -3345,15 +3345,15 @@
       "Remover ruído de imagens",
       "Aproximar pares que combinam e afastar os que não combinam",
       "Gerar o próximo token",
-      "Comprimir o modelo"
+      "Comprimir o modelo grande num pequeno, que imita as respostas dele"
      ],
      "answer": [
       1
      ],
      "explanation": "É o treino do Bruno no supermercado: pão e manteiga juntos, sabonete e carne longe. Depois de muitos pares, o mapa fica arrumado.",
-     "audioQ": "audio/m02/05-aula-01-pergunta-5c28ce754a.mp3",
+     "audioQ": "audio/m02/05-aula-01-pergunta-6993bb59f2.mp3",
      "audioE": "audio/m02/05-aula-01-explicacao-d4aea61c9f.mp3",
-     "durQ": 22,
+     "durQ": 24,
      "durE": 16
     },
     {
@@ -3363,15 +3363,15 @@
       "Ele gera respostas",
       "Ele não precisa de treino",
       "Os vetores dos documentos podem ser calculados antes, tornando a busca rápida entre milhões",
-      "Ele lê pergunta e documento juntos com mais precisão"
+      "Ele lê a pergunta e o documento juntos, palavra por palavra, e por isso acerta mais que os outros modelos"
      ],
      "answer": [
       2
      ],
      "explanation": "É olhar a etiqueta da caixa de sapato, que já estava pronta antes de o cliente chegar. Por isso a busca é rápida, mesmo entre milhões.",
-     "audioQ": "audio/m02/05-aula-02-pergunta-d28b5c4749.mp3",
+     "audioQ": "audio/m02/05-aula-02-pergunta-645550f1e4.mp3",
      "audioE": "audio/m02/05-aula-02-explicacao-7b5d53e2df.mp3",
-     "durQ": 26,
+     "durQ": 29,
      "durE": 18
     },
     {
@@ -3397,7 +3397,7 @@
      "q": "Qual limitação o word2vec tinha que os embeddings contextuais resolveram?",
      "options": [
       "Não funcionava em inglês",
-      "Era lento demais",
+      "Era lento demais, porque precisava ler a frase inteira antes de gerar cada um dos vetores",
       "Precisava de GPU",
       "Dava o mesmo vetor para a palavra em qualquer frase, sem diferenciar sentidos"
      ],
@@ -3405,9 +3405,9 @@
       3
      ],
      "explanation": "É o problema da manga: a fruta e a da camisa ficavam no mesmo endereço. Modelos como o BERT leem a frase inteira e separam os sentidos.",
-     "audioQ": "audio/m02/05-aula-04-pergunta-54101b8a15.mp3",
+     "audioQ": "audio/m02/05-aula-04-pergunta-f04b91c0b6.mp3",
      "audioE": "audio/m02/05-aula-04-explicacao-6b9ad047a0.mp3",
-     "durQ": 24,
+     "durQ": 28,
      "durE": 17
     }
    ],
@@ -4092,15 +4092,15 @@
       "A medida de latência da rede",
       "O tempo de treino do modelo",
       "Gastar mais computação na hora de responder para melhorar a qualidade",
-      "O teste automatizado de uma aplicação"
+      "Testar automaticamente uma aplicação várias vezes antes de colocá-la no ar"
      ],
      "answer": [
       2
      ],
      "explanation": "É pegar papel e caneta para dividir a conta do churrasco, em vez de responder de cabeça. O modelo gasta mais trabalho na hora de responder.",
-     "audioQ": "audio/m02/06-aula-01-pergunta-2e6f7acfda.mp3",
+     "audioQ": "audio/m02/06-aula-01-pergunta-7aa0448d28.mp3",
      "audioE": "audio/m02/06-aula-01-explicacao-40df0ba684.mp3",
-     "durQ": 23,
+     "durQ": 24,
      "durE": 17
     },
     {
@@ -4108,7 +4108,7 @@
      "q": "Qual recomendação vale para prompts de modelos de raciocínio?",
      "options": [
       "Mandar o máximo de contexto possível",
-      "Pedir sempre para pensar passo a passo",
+      "Pedir sempre para pensar passo a passo, com exemplos longos de raciocínio",
       "Ser simples e direto, sem pedir para pensar passo a passo",
       "Usar temperatura alta"
      ],
@@ -4116,9 +4116,9 @@
       2
      ],
      "explanation": "Ninguém ensina uma cozinheira experiente a segurar a faca. Diga o que você quer, os limites e o formato. Ele já pensa passo a passo sozinho.",
-     "audioQ": "audio/m02/06-aula-02-pergunta-ec36ad202e.mp3",
+     "audioQ": "audio/m02/06-aula-02-pergunta-efc855291e.mp3",
      "audioE": "audio/m02/06-aula-02-explicacao-6e2beedb21.mp3",
-     "durQ": 25,
+     "durQ": 27,
      "durE": 17
     },
     {
@@ -4127,16 +4127,16 @@
      "options": [
       "Recompensas calculadas por regra, como a resposta estar certa ou o código passar nos testes",
       "Pagamentos aos anotadores",
-      "Notas dadas por avaliadores humanos",
+      "Notas dadas por avaliadores humanos, que leem cada resposta e conferem se o raciocínio faz sentido",
       "Avaliações de clientes"
      ],
      "answer": [
       0
      ],
      "explanation": "É o livro com gabarito no final: acertou, ganha ponto, sem precisar de uma pessoa corrigindo. O DeepSeek R1 foi treinado assim, com o método GRPO.",
-     "audioQ": "audio/m02/06-aula-03-pergunta-98ee714290.mp3",
+     "audioQ": "audio/m02/06-aula-03-pergunta-42c570ab3a.mp3",
      "audioE": "audio/m02/06-aula-03-explicacao-8081802c71.mp3",
-     "durQ": 27,
+     "durQ": 30,
      "durE": 21
     },
     {
@@ -4913,22 +4913,22 @@
       "A classificar imagens",
       "A traduzir legendas",
       "A prever o ruído presente numa imagem, para depois removê-lo",
-      "A adicionar ruído às imagens"
+      "A adicionar ruído às imagens, até que elas virem só chuvisco colorido"
      ],
      "answer": [
       2
      ],
      "explanation": "Jogar farinha na foto é fixo, ninguém aprende nada com isso. O que a rede aprende é apontar o que é farinha, para depois tirar aos poucos.",
-     "audioQ": "audio/m02/07-aula-01-pergunta-f4c540ccfe.mp3",
+     "audioQ": "audio/m02/07-aula-01-pergunta-379b9e5c18.mp3",
      "audioE": "audio/m02/07-aula-01-explicacao-72d86acdf9.mp3",
-     "durQ": 24,
+     "durQ": 26,
      "durE": 16
     },
     {
      "id": "m02-07-modelos-de-difusao-q93eac322",
      "q": "O que controla a escala de guidance?",
      "options": [
-      "O tamanho da imagem",
+      "O tamanho da imagem e o número de pixels gerados",
       "O quanto a imagem segue o texto do pedido",
       "O idioma do prompt",
       "O número de cores"
@@ -4937,9 +4937,9 @@
       1
      ],
      "explanation": "Guidance é o volume da voz de quem pede. Gritando, a imagem obedece à risca, com menos variedade. Cochichando, pode sair outra coisa.",
-     "audioQ": "audio/m02/07-aula-02-pergunta-1ebed7d804.mp3",
+     "audioQ": "audio/m02/07-aula-02-pergunta-79eab35c25.mp3",
      "audioE": "audio/m02/07-aula-02-explicacao-b903838fa1.mp3",
-     "durQ": 20,
+     "durQ": 22,
      "durE": 17
     },
     {
@@ -4948,23 +4948,23 @@
      "options": [
       "Porque faz a difusão num espaço comprimido por um VAE, e não pixel por pixel",
       "Porque dispensa o texto",
-      "Porque usa menos passos obrigatoriamente",
+      "Porque usa obrigatoriamente menos passos de limpeza do que a difusão que trabalha nos pixels",
       "Porque usa GANs"
      ],
      "answer": [
       0
      ],
      "explanation": "É trabalhar na miniatura e ampliar no fim. O VAE encolhe a imagem, a limpeza acontece ali, e depois ele amplia. Fica mais rápido e barato.",
-     "audioQ": "audio/m02/07-aula-03-pergunta-480198b1bd.mp3",
+     "audioQ": "audio/m02/07-aula-03-pergunta-8d8d71b1db.mp3",
      "audioE": "audio/m02/07-aula-03-explicacao-7fc61c90ff.mp3",
-     "durQ": 26,
+     "durQ": 29,
      "durE": 19
     },
     {
      "id": "m02-07-modelos-de-difusao-qbf28a466",
      "q": "Como o texto do pedido influencia a geração da imagem?",
      "options": [
-      "Pelo prompt negativo apenas",
+      "Só pelo prompt negativo, que diz ao modelo tudo o que não deve aparecer na imagem final",
       "Pelo número da semente",
       "Pelo tamanho do arquivo",
       "Por embeddings do texto, como os do CLIP, consultados por atenção cruzada"
@@ -4973,9 +4973,9 @@
       3
      ],
      "explanation": "O CLIP liga palavras a imagens, como quem passou a vida vendo fotos com legenda. A cada passada, a rede consulta esse pedido por atenção cruzada.",
-     "audioQ": "audio/m02/07-aula-04-pergunta-2a8a83aca9.mp3",
+     "audioQ": "audio/m02/07-aula-04-pergunta-2a2fa375cd.mp3",
      "audioE": "audio/m02/07-aula-04-explicacao-3963c5cff5.mp3",
-     "durQ": 24,
+     "durQ": 28,
      "durE": 18
     }
    ],
@@ -6255,16 +6255,16 @@
    "options": [
     "Voltar a enviar só os trechos relevantes, recuperados com RAG",
     "Aumentar a temperatura",
-    "Trocar por um modelo com mais parâmetros",
+    "Trocar por um modelo com mais parâmetros, capaz de ler textos mais longos",
     "Desligar o streaming"
    ],
    "answer": [
     0
    ],
    "explanation": "É como a prova com texto de quarenta páginas: o modelo lê tudo antes de começar, e o caderninho de cada usuário, o KV cache, fica enorme. Mandar só o trecho necessário ataca a causa.",
-   "audioQ": "audio/m02/quiz-01-pergunta-1e8430475a.mp3",
+   "audioQ": "audio/m02/quiz-01-pergunta-1e21be837f.mp3",
    "audioE": "audio/m02/quiz-01-explicacao-aab7266a5e.mp3",
-   "durQ": 37,
+   "durQ": 39,
    "durE": 20
   },
   {
@@ -6273,23 +6273,23 @@
    "options": [
     "O value define a posição do token",
     "A key é comparada com os values, e a query é descartada",
-    "Query, key e value são o mesmo vetor, sem matrizes aprendidas",
+    "Query, key e value são o mesmo vetor, copiado três vezes, sem nenhuma matriz aprendida durante o treino do modelo",
     "A query é comparada com as keys para gerar pesos, e o resultado é uma soma ponderada dos values"
    ],
    "answer": [
     3
    ],
    "explanation": "Pense no YouTube: a busca, query, é comparada com os títulos, keys. O que se leva é uma mistura dos conteúdos, values, com mais peso para os que combinaram mais. As três vêm de matrizes aprendidas no treino.",
-   "audioQ": "audio/m02/quiz-02-pergunta-fcabc61c4c.mp3",
+   "audioQ": "audio/m02/quiz-02-pergunta-bea9a72ecf.mp3",
    "audioE": "audio/m02/quiz-02-explicacao-ea904c4b99.mp3",
-   "durQ": 32,
+   "durQ": 35,
    "durE": 24
   },
   {
    "id": "m02-qe4caf557",
    "q": "Um banco precisa de mais qualidade sem aumentar a latência por token e tem bastante memória de GPU sobrando. Qual escolha atende melhor?",
    "options": [
-    "Um modelo denso muito maior",
+    "Um modelo denso muito maior, em que todos os parâmetros trabalham em cada token gerado pela resposta",
     "Um modelo encoder-only",
     "Um modelo Mixture of Experts, com muitos parâmetros totais e poucos ativos por token",
     "Um modelo de difusão"
@@ -6298,16 +6298,16 @@
     2
    ],
    "explanation": "É o prédio com porteiro: mais moradores, mas só dois chamados por vez. A qualidade sobe, a velocidade se mantém, e a memória sobrando paga o aluguel de todos os especialistas.",
-   "audioQ": "audio/m02/quiz-03-pergunta-47decf4ec9.mp3",
+   "audioQ": "audio/m02/quiz-03-pergunta-2af14ede14.mp3",
    "audioE": "audio/m02/quiz-03-explicacao-0a5957865f.mp3",
-   "durQ": 30,
+   "durQ": 34,
    "durE": 22
   },
   {
    "id": "m02-q25454e3c",
    "q": "Sobre modelos Mixture of Experts, quais DUAS afirmações estão corretas?",
    "options": [
-    "MoE reduz a memória necessária para o tamanho dos parâmetros ativos",
+    "MoE reduz a memória necessária, que passa a depender só dos parâmetros ativos",
     "MoE elimina a necessidade de atenção",
     "Todos os especialistas processam todos os tokens",
     "Cada token é processado só pelos especialistas escolhidos pelo roteador",
@@ -6318,7 +6318,7 @@
     4
    ],
    "explanation": "No prédio do Seu Zé, só dois trabalham em cada problema, mas os oito precisam morar lá. Por isso MoE economiza computação, e não memória.",
-   "audioQ": "audio/m02/quiz-04-pergunta-c6d629d993.mp3",
+   "audioQ": "audio/m02/quiz-04-pergunta-15f58d215e.mp3",
    "audioE": "audio/m02/quiz-04-explicacao-93232a094a.mp3",
    "durQ": 39,
    "durE": 14
@@ -6328,7 +6328,7 @@
    "q": "A busca do assistente acerta perguntas em linguagem natural, mas falha quando o gerente digita o código exato de um plano, como PLN-4521. Qual solução é a mais adequada?",
    "options": [
     "Usar um modelo de raciocínio",
-    "Trocar o LLM por um maior",
+    "Trocar o LLM por um maior, que conheça de memória os códigos de todos os planos vendidos pelo banco",
     "Busca híbrida, combinando a busca semântica com uma busca por palavra-chave como BM25",
     "Aumentar a dimensão dos embeddings"
    ],
@@ -6336,17 +6336,17 @@
     2
    ],
    "explanation": "Um código não tem significado, só letras e números. A palavra-chave acerta o código, a semântica acerta as frases normais, e a busca híbrida usa as duas. Um modelo maior não daria significado ao código.",
-   "audioQ": "audio/m02/quiz-05-pergunta-6e08cfbdb1.mp3",
+   "audioQ": "audio/m02/quiz-05-pergunta-c2e4114726.mp3",
    "audioE": "audio/m02/quiz-05-explicacao-d1d39f535c.mp3",
-   "durQ": 36,
+   "durQ": 40,
    "durE": 24
   },
   {
    "id": "m02-qc0b38edd",
    "q": "Uma equipe trocou o modelo de embeddings do sistema de busca por um novo, mais preciso, mas manteve os vetores dos documentos já indexados. As buscas pioraram muito. Qual é a causa?",
    "options": [
-    "Os vetores dos documentos foram gerados pelo modelo antigo e não são comparáveis aos da pergunta, gerados pelo novo",
-    "O banco vetorial precisa de mais memória",
+    "Os vetores antigos, do modelo anterior, não são comparáveis aos do modelo novo",
+    "O banco vetorial precisa de mais memória para guardar os vetores do novo modelo, que é mais preciso",
     "O novo modelo tem temperatura alta",
     "Faltou um reranker"
    ],
@@ -6354,17 +6354,17 @@
     0
    ],
    "explanation": "São dois supermercados diferentes: o corredor cinco de um não é o corredor cinco do outro. Trocou o modelo, é obrigatório reindexar todos os documentos.",
-   "audioQ": "audio/m02/quiz-06-pergunta-877a406d83.mp3",
-   "audioE": "audio/m02/quiz-06-explicacao-d3d72fa7d3.mp3",
-   "durQ": 36,
-   "durE": 21
+   "audioQ": "audio/m02/quiz-06-pergunta-88aa4ad612.mp3",
+   "audioE": "audio/m02/quiz-06-explicacao-5032775cbb.mp3",
+   "durQ": 38,
+   "durE": 20
   },
   {
    "id": "m02-qef8cbbf0",
    "q": "O RAG traz trechos do assunto certo, mas o trecho que realmente responde fica em sétimo lugar, e só os três primeiros vão para o LLM. Qual é a melhoria mais direta?",
    "options": [
     "Adicionar um reranker do tipo cross-encoder para reordenar os candidatos",
-    "Fazer fine-tuning do LLM com os regulamentos",
+    "Fazer fine-tuning do LLM com os regulamentos, para ele não depender da ordem dos trechos",
     "Trocar o banco vetorial por busca por palavra-chave apenas",
     "Aumentar a temperatura do LLM"
    ],
@@ -6372,9 +6372,9 @@
     0
    ],
    "explanation": "É a loja de sapatos. As etiquetas trouxeram as caixas certas, mas falta calçar para saber qual serve melhor. O reranker lê a pergunta e cada trecho juntos e põe o melhor em primeiro. Custa pouco, porque só olha alguns.",
-   "audioQ": "audio/m02/quiz-07-pergunta-2d9b4edcd4.mp3",
+   "audioQ": "audio/m02/quiz-07-pergunta-5459754064.mp3",
    "audioE": "audio/m02/quiz-07-explicacao-cb13a31eea.mp3",
-   "durQ": 36,
+   "durQ": 38,
    "durE": 24
   },
   {
@@ -6384,7 +6384,7 @@
     "O cross-encoder lê pergunta e documento juntos e é mais preciso, mas lento para muitos documentos",
     "O bi-encoder permite pré-calcular os vetores dos documentos, tornando a busca rápida entre milhões",
     "O cross-encoder gera respostas em linguagem natural",
-    "O bi-encoder é mais preciso que o cross-encoder",
+    "O bi-encoder é mais preciso que o cross-encoder, porque calcula os vetores da pergunta e do documento separadamente",
     "O cross-encoder dispensa o banco vetorial"
    ],
    "answer": [
@@ -6392,9 +6392,9 @@
     1
    ],
    "explanation": "Primeiro as etiquetas, que já estavam prontas e são rápidas de olhar. Depois calçar, que é preciso, mas só dá para fazer com poucos pares.",
-   "audioQ": "audio/m02/quiz-08-pergunta-df122c8873.mp3",
+   "audioQ": "audio/m02/quiz-08-pergunta-8dfb489fd4.mp3",
    "audioE": "audio/m02/quiz-08-explicacao-8920c7898f.mp3",
-   "durQ": 44,
+   "durQ": 48,
    "durE": 13
   },
   {
@@ -6419,19 +6419,19 @@
    "id": "m02-q12ec2427",
    "q": "Uma equipe trocou um classificador de mensagens por um modelo de raciocínio. O custo multiplicou e a latência subiu para vários segundos, sem ganho de acurácia. O que fazer?",
    "options": [
-    "Voltar a um modelo comum ou pequeno para a classificação e reservar o modelo de raciocínio para tarefas de várias etapas",
+    "Voltar a um modelo comum ou pequeno e reservar o de raciocínio para tarefas de várias etapas",
     "Pedir para o modelo pensar passo a passo",
     "Aumentar o contexto enviado",
-    "Manter o modelo de raciocínio e aumentar a temperatura"
+    "Manter o modelo de raciocínio e aumentar a temperatura, para ele responder mais rápido e gastar menos tokens"
    ],
    "answer": [
     0
    ],
    "explanation": "Separar mensagens é conta de cabeça, não precisa de papel. O rascunho é cobrado como saída, e o taxímetro roda à toa. Cada tipo de tarefa deve ir para o modelo adequado.",
-   "audioQ": "audio/m02/quiz-10-pergunta-fecad70045.mp3",
-   "audioE": "audio/m02/quiz-10-explicacao-89a5bd403e.mp3",
-   "durQ": 37,
-   "durE": 23
+   "audioQ": "audio/m02/quiz-10-pergunta-8082439f33.mp3",
+   "audioE": "audio/m02/quiz-10-explicacao-e41b7fb7e9.mp3",
+   "durQ": 38,
+   "durE": 22
   },
   {
    "id": "m02-q789192bb",
@@ -6440,7 +6440,7 @@
     "Usar delimitadores para separar instruções, dados e exemplos",
     "Ser simples e direto, com objetivo, restrições e formato claros",
     "Incluir sempre a instrução pense passo a passo",
-    "Enviar o máximo de documentos possível no contexto",
+    "Enviar o máximo de documentos possível no contexto, mesmo os que não têm relação direta",
     "Usar temperatura alta para estimular o raciocínio"
    ],
    "answer": [
@@ -6448,9 +6448,9 @@
     1
    ],
    "explanation": "É como pedir um almoço a uma cozinheira experiente: diga o que quer e organize bem o pedido. Explicar como cortar a cebola atrapalha, e papel demais na mesa também.",
-   "audioQ": "audio/m02/quiz-11-pergunta-7ab4998bf8.mp3",
+   "audioQ": "audio/m02/quiz-11-pergunta-2db2a5a2e6.mp3",
    "audioE": "audio/m02/quiz-11-explicacao-2cec7e69ef.mp3",
-   "durQ": 38,
+   "durQ": 40,
    "durE": 15
   },
   {
@@ -6458,18 +6458,18 @@
    "q": "Como o DeepSeek R1 Zero desenvolveu comportamento de raciocínio?",
    "options": [
     "Com fine-tuning em textos jurídicos",
-    "Com aprendizado por reforço usando recompensas verificáveis, como a resposta correta, sem precisar de um modelo crítico separado no GRPO",
+    "Com aprendizado por reforço e recompensas verificáveis, como a resposta correta",
     "Com um modelo de difusão",
-    "Apenas com mais dados de pré-treinamento"
+    "Apenas com mais dados de pré-treinamento, escolhidos entre textos de matemática e programação"
    ],
    "answer": [
     1
    ],
    "explanation": "É o aluno com o gabarito no fim do livro: tenta, confere e ganha ponto quando acerta. O GRPO compara várias tentativas da mesma questão. O R1 final somou a isso bons exemplos resolvidos.",
-   "audioQ": "audio/m02/quiz-12-pergunta-a9562db27f.mp3",
-   "audioE": "audio/m02/quiz-12-explicacao-4ddd4f1476.mp3",
-   "durQ": 29,
-   "durE": 26
+   "audioQ": "audio/m02/quiz-12-pergunta-1101b5b253.mp3",
+   "audioE": "audio/m02/quiz-12-explicacao-56375a6003.mp3",
+   "durQ": 30,
+   "durE": 22
   },
   {
    "id": "m02-qf2fcfc8c",
@@ -6477,23 +6477,23 @@
    "options": [
     "Trocar a difusão latente por difusão em pixels",
     "Aumentar a escala de guidance e deixar o pedido mais claro, inclusive com prompt negativo",
-    "Reduzir o número de passos de amostragem",
+    "Reduzir o número de passos de amostragem, para o modelo não ter tempo de se afastar do que foi pedido",
     "Mudar a semente a cada geração"
    ],
    "answer": [
     1
    ],
    "explanation": "Guidance é o volume da voz de quem pede. Se a imagem ignora parte do pedido, fale mais alto e mais claro. Mais passos melhoram o acabamento, mas não garantem a obediência.",
-   "audioQ": "audio/m02/quiz-13-pergunta-46b7f137ad.mp3",
+   "audioQ": "audio/m02/quiz-13-pergunta-d9966acc4f.mp3",
    "audioE": "audio/m02/quiz-13-explicacao-6a841e684b.mp3",
-   "durQ": 33,
+   "durQ": 37,
    "durE": 21
   },
   {
    "id": "m02-qefdda1a4",
    "q": "Sobre modelos de difusão, qual afirmação está correta?",
    "options": [
-    "A difusão latente trabalha diretamente nos pixels em alta resolução",
+    "A difusão latente trabalha diretamente nos pixels em alta resolução, e por isso é mais precisa",
     "Na geração, parte-se de ruído puro e a rede remove um pouco de ruído a cada passo",
     "A rede aprende o processo de adicionar ruído",
     "O texto do pedido entra pelo número da semente"
@@ -6502,16 +6502,16 @@
     1
    ],
    "explanation": "A bandeja começa só com farinha, e a cada passada sai um pouco, até surgir a imagem. Sujar é um processo fixo; o que a rede aprende é prever o que é sujeira.",
-   "audioQ": "audio/m02/quiz-14-pergunta-6fabd0f2b0.mp3",
+   "audioQ": "audio/m02/quiz-14-pergunta-3da576d9c3.mp3",
    "audioE": "audio/m02/quiz-14-explicacao-c7d0ae25ec.mp3",
-   "durQ": 29,
+   "durQ": 31,
    "durE": 20
   },
   {
    "id": "m02-qcf53fd41",
    "q": "O banco quer usar um modelo de difusão para gerar imagens de campanha de consórcio. Quais DUAS medidas são cuidados de IA responsável adequados?",
    "options": [
-    "Gerar rostos de pessoas reais conhecidas para chamar atenção",
+    "Gerar rostos de pessoas reais conhecidas, sem pedir autorização, para chamar atenção",
     "Usar guidance máximo para evitar qualquer risco",
     "Evitar marcas e rostos de terceiros e respeitar direitos autorais",
     "Publicar automaticamente sem revisão para ganhar tempo",
@@ -6522,9 +6522,9 @@
     4
    ],
    "explanation": "Uma pessoa revisando e o respeito a direitos, marcas e rostos são cuidados básicos. Guidance é o volume do pedido: mexe na obediência da imagem, e não na responsabilidade.",
-   "audioQ": "audio/m02/quiz-15-pergunta-5a09bb8402.mp3",
+   "audioQ": "audio/m02/quiz-15-pergunta-d89233a6a7.mp3",
    "audioE": "audio/m02/quiz-15-explicacao-69259d3fa4.mp3",
-   "durQ": 41,
+   "durQ": 43,
    "durE": 16
   }
  ],
@@ -6699,91 +6699,91 @@
   "audio/m02/06-modelos-de-raciocinio-72b44d4457.mp3",
   "audio/m02/07-modelos-de-difusao-ce9036ad0c.mp3",
   "audio/m02/08-revisao-75a24c5cef.mp3",
-  "audio/m02/quiz-01-pergunta-1e8430475a.mp3",
+  "audio/m02/quiz-01-pergunta-1e21be837f.mp3",
   "audio/m02/quiz-01-explicacao-aab7266a5e.mp3",
-  "audio/m02/quiz-02-pergunta-fcabc61c4c.mp3",
+  "audio/m02/quiz-02-pergunta-bea9a72ecf.mp3",
   "audio/m02/quiz-02-explicacao-ea904c4b99.mp3",
-  "audio/m02/quiz-03-pergunta-47decf4ec9.mp3",
+  "audio/m02/quiz-03-pergunta-2af14ede14.mp3",
   "audio/m02/quiz-03-explicacao-0a5957865f.mp3",
-  "audio/m02/quiz-04-pergunta-c6d629d993.mp3",
+  "audio/m02/quiz-04-pergunta-15f58d215e.mp3",
   "audio/m02/quiz-04-explicacao-93232a094a.mp3",
-  "audio/m02/quiz-05-pergunta-6e08cfbdb1.mp3",
+  "audio/m02/quiz-05-pergunta-c2e4114726.mp3",
   "audio/m02/quiz-05-explicacao-d1d39f535c.mp3",
-  "audio/m02/quiz-06-pergunta-877a406d83.mp3",
-  "audio/m02/quiz-06-explicacao-d3d72fa7d3.mp3",
-  "audio/m02/quiz-07-pergunta-2d9b4edcd4.mp3",
+  "audio/m02/quiz-06-pergunta-88aa4ad612.mp3",
+  "audio/m02/quiz-06-explicacao-5032775cbb.mp3",
+  "audio/m02/quiz-07-pergunta-5459754064.mp3",
   "audio/m02/quiz-07-explicacao-cb13a31eea.mp3",
-  "audio/m02/quiz-08-pergunta-df122c8873.mp3",
+  "audio/m02/quiz-08-pergunta-8dfb489fd4.mp3",
   "audio/m02/quiz-08-explicacao-8920c7898f.mp3",
   "audio/m02/quiz-09-pergunta-37af2685c0.mp3",
   "audio/m02/quiz-09-explicacao-42b2ee2eed.mp3",
-  "audio/m02/quiz-10-pergunta-fecad70045.mp3",
-  "audio/m02/quiz-10-explicacao-89a5bd403e.mp3",
-  "audio/m02/quiz-11-pergunta-7ab4998bf8.mp3",
+  "audio/m02/quiz-10-pergunta-8082439f33.mp3",
+  "audio/m02/quiz-10-explicacao-e41b7fb7e9.mp3",
+  "audio/m02/quiz-11-pergunta-2db2a5a2e6.mp3",
   "audio/m02/quiz-11-explicacao-2cec7e69ef.mp3",
-  "audio/m02/quiz-12-pergunta-a9562db27f.mp3",
-  "audio/m02/quiz-12-explicacao-4ddd4f1476.mp3",
-  "audio/m02/quiz-13-pergunta-46b7f137ad.mp3",
+  "audio/m02/quiz-12-pergunta-1101b5b253.mp3",
+  "audio/m02/quiz-12-explicacao-56375a6003.mp3",
+  "audio/m02/quiz-13-pergunta-d9966acc4f.mp3",
   "audio/m02/quiz-13-explicacao-6a841e684b.mp3",
-  "audio/m02/quiz-14-pergunta-6fabd0f2b0.mp3",
+  "audio/m02/quiz-14-pergunta-3da576d9c3.mp3",
   "audio/m02/quiz-14-explicacao-c7d0ae25ec.mp3",
-  "audio/m02/quiz-15-pergunta-5a09bb8402.mp3",
+  "audio/m02/quiz-15-pergunta-d89233a6a7.mp3",
   "audio/m02/quiz-15-explicacao-69259d3fa4.mp3",
   "audio/m02/01-aula-01-pergunta-fc38afa57e.mp3",
   "audio/m02/01-aula-01-explicacao-63ff055b9f.mp3",
-  "audio/m02/01-aula-02-pergunta-fe37446c3f.mp3",
+  "audio/m02/01-aula-02-pergunta-7c25adc655.mp3",
   "audio/m02/01-aula-02-explicacao-7970d2dca1.mp3",
-  "audio/m02/01-aula-03-pergunta-88a401f75a.mp3",
+  "audio/m02/01-aula-03-pergunta-93a7458642.mp3",
   "audio/m02/01-aula-03-explicacao-26260e6e88.mp3",
   "audio/m02/01-aula-04-pergunta-715d4d11b0.mp3",
   "audio/m02/01-aula-04-explicacao-127497b920.mp3",
-  "audio/m02/02-aula-01-pergunta-cbd09cc85f.mp3",
+  "audio/m02/02-aula-01-pergunta-195850e355.mp3",
   "audio/m02/02-aula-01-explicacao-a1079fd2b0.mp3",
-  "audio/m02/02-aula-02-pergunta-b7a6d2dfb2.mp3",
+  "audio/m02/02-aula-02-pergunta-24b283a09f.mp3",
   "audio/m02/02-aula-02-explicacao-9d081960af.mp3",
-  "audio/m02/02-aula-03-pergunta-e40bdd9e99.mp3",
+  "audio/m02/02-aula-03-pergunta-f011e71413.mp3",
   "audio/m02/02-aula-03-explicacao-3514015802.mp3",
   "audio/m02/02-aula-04-pergunta-bfd25ae254.mp3",
   "audio/m02/02-aula-04-explicacao-88a8d30c75.mp3",
-  "audio/m02/03-aula-01-pergunta-a0a4166be7.mp3",
+  "audio/m02/03-aula-01-pergunta-b142e7b8d1.mp3",
   "audio/m02/03-aula-01-explicacao-1cff343951.mp3",
-  "audio/m02/03-aula-02-pergunta-694bbbbbee.mp3",
+  "audio/m02/03-aula-02-pergunta-0710f87a3c.mp3",
   "audio/m02/03-aula-02-explicacao-f9ff55f5dd.mp3",
-  "audio/m02/03-aula-03-pergunta-a9c6941d53.mp3",
+  "audio/m02/03-aula-03-pergunta-e7aa8fd304.mp3",
   "audio/m02/03-aula-03-explicacao-f5aaf9d266.mp3",
   "audio/m02/03-aula-04-pergunta-b74f7cc87e.mp3",
   "audio/m02/03-aula-04-explicacao-caf53b81cf.mp3",
   "audio/m02/04-aula-01-pergunta-70f93da5a4.mp3",
   "audio/m02/04-aula-01-explicacao-4138253422.mp3",
-  "audio/m02/04-aula-02-pergunta-000037a7d9.mp3",
+  "audio/m02/04-aula-02-pergunta-1a6e4ffde3.mp3",
   "audio/m02/04-aula-02-explicacao-03f19462a6.mp3",
-  "audio/m02/04-aula-03-pergunta-b5abe029aa.mp3",
+  "audio/m02/04-aula-03-pergunta-99142f6892.mp3",
   "audio/m02/04-aula-03-explicacao-6cc931cdaa.mp3",
   "audio/m02/04-aula-04-pergunta-cf2e3d4c4e.mp3",
   "audio/m02/04-aula-04-explicacao-a90401ecc9.mp3",
-  "audio/m02/05-aula-01-pergunta-5c28ce754a.mp3",
+  "audio/m02/05-aula-01-pergunta-6993bb59f2.mp3",
   "audio/m02/05-aula-01-explicacao-d4aea61c9f.mp3",
-  "audio/m02/05-aula-02-pergunta-d28b5c4749.mp3",
+  "audio/m02/05-aula-02-pergunta-645550f1e4.mp3",
   "audio/m02/05-aula-02-explicacao-7b5d53e2df.mp3",
   "audio/m02/05-aula-03-pergunta-8c05dbb8bb.mp3",
   "audio/m02/05-aula-03-explicacao-9379b8d318.mp3",
-  "audio/m02/05-aula-04-pergunta-54101b8a15.mp3",
+  "audio/m02/05-aula-04-pergunta-f04b91c0b6.mp3",
   "audio/m02/05-aula-04-explicacao-6b9ad047a0.mp3",
-  "audio/m02/06-aula-01-pergunta-2e6f7acfda.mp3",
+  "audio/m02/06-aula-01-pergunta-7aa0448d28.mp3",
   "audio/m02/06-aula-01-explicacao-40df0ba684.mp3",
-  "audio/m02/06-aula-02-pergunta-ec36ad202e.mp3",
+  "audio/m02/06-aula-02-pergunta-efc855291e.mp3",
   "audio/m02/06-aula-02-explicacao-6e2beedb21.mp3",
-  "audio/m02/06-aula-03-pergunta-98ee714290.mp3",
+  "audio/m02/06-aula-03-pergunta-42c570ab3a.mp3",
   "audio/m02/06-aula-03-explicacao-8081802c71.mp3",
   "audio/m02/06-aula-04-pergunta-87d63ef2ca.mp3",
   "audio/m02/06-aula-04-explicacao-5e8acfedfa.mp3",
-  "audio/m02/07-aula-01-pergunta-f4c540ccfe.mp3",
+  "audio/m02/07-aula-01-pergunta-379b9e5c18.mp3",
   "audio/m02/07-aula-01-explicacao-72d86acdf9.mp3",
-  "audio/m02/07-aula-02-pergunta-1ebed7d804.mp3",
+  "audio/m02/07-aula-02-pergunta-79eab35c25.mp3",
   "audio/m02/07-aula-02-explicacao-b903838fa1.mp3",
-  "audio/m02/07-aula-03-pergunta-480198b1bd.mp3",
+  "audio/m02/07-aula-03-pergunta-8d8d71b1db.mp3",
   "audio/m02/07-aula-03-explicacao-7fc61c90ff.mp3",
-  "audio/m02/07-aula-04-pergunta-2a8a83aca9.mp3",
+  "audio/m02/07-aula-04-pergunta-2a2fa375cd.mp3",
   "audio/m02/07-aula-04-explicacao-3963c5cff5.mp3"
  ]
 }

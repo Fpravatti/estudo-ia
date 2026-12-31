@@ -14,7 +14,7 @@
   "pergunta": "Para que serve a informação de posição, como o RoPE?",
   "opcoes": [
    "Para que o modelo saiba a ordem dos tokens, já que a atenção sozinha não a enxerga",
-   "Para reduzir o número de parâmetros",
+   "Para reduzir o número de parâmetros, já que cada posição guarda um pedaço diferente do modelo",
    "Para traduzir o texto",
    "Para escolher a temperatura"
   ],
@@ -27,7 +27,7 @@
    "Não cresce",
    "Em linha reta",
    "Com o quadrado do tamanho do contexto",
-   "Diminui com contextos maiores"
+   "Diminui com contextos maiores, porque o trabalho é dividido"
   ],
   "certa": 2,
   "explicacao": "Lembre dos cumprimentos da festa: cada token se compara com os outros. Dobrar o texto quadruplica as comparações, e por isso texto comprido é caro."

@@ -2,7 +2,7 @@
  {
   "pergunta": "O que a rede neural de um modelo de difusão aprende durante o treino?",
   "opcoes": [
-   "A adicionar ruído às imagens",
+   "A adicionar ruído às imagens, até que elas virem só chuvisco colorido",
    "A prever o ruído presente numa imagem, para depois removê-lo",
    "A classificar imagens",
    "A traduzir legendas"
@@ -14,7 +14,7 @@
   "pergunta": "O que controla a escala de guidance?",
   "opcoes": [
    "O quanto a imagem segue o texto do pedido",
-   "O tamanho da imagem",
+   "O tamanho da imagem e o número de pixels gerados",
    "O número de cores",
    "O idioma do prompt"
   ],
@@ -24,7 +24,7 @@
  {
   "pergunta": "Por que a difusão latente, como no Stable Diffusion, é mais eficiente?",
   "opcoes": [
-   "Porque usa menos passos obrigatoriamente",
+   "Porque usa obrigatoriamente menos passos de limpeza do que a difusão que trabalha nos pixels",
    "Porque dispensa o texto",
    "Porque faz a difusão num espaço comprimido por um VAE, e não pixel por pixel",
    "Porque usa GANs"
@@ -37,7 +37,7 @@
   "opcoes": [
    "Pelo número da semente",
    "Pelo tamanho do arquivo",
-   "Pelo prompt negativo apenas",
+   "Só pelo prompt negativo, que diz ao modelo tudo o que não deve aparecer na imagem final",
    "Por embeddings do texto, como os do CLIP, consultados por atenção cruzada"
   ],
   "certa": 3,

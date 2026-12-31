@@ -4,7 +4,7 @@
   "opcoes": [
    "Aumentar a temperatura",
    "Voltar a enviar só os trechos relevantes, recuperados com RAG",
-   "Trocar por um modelo com mais parâmetros",
+   "Trocar por um modelo com mais parâmetros, capaz de ler textos mais longos",
    "Desligar o streaming"
   ],
   "certa": 1,
@@ -16,7 +16,7 @@
    "A query é comparada com as keys para gerar pesos, e o resultado é uma soma ponderada dos values",
    "A key é comparada com os values, e a query é descartada",
    "O value define a posição do token",
-   "Query, key e value são o mesmo vetor, sem matrizes aprendidas"
+   "Query, key e value são o mesmo vetor, copiado três vezes, sem nenhuma matriz aprendida durante o treino do modelo"
   ],
   "certa": 0,
   "explicacao": "Pense no YouTube: a busca, query, é comparada com os títulos, keys. O que se leva é uma mistura dos conteúdos, values, com mais peso para os que combinaram mais. As três vêm de matrizes aprendidas no treino."
@@ -24,7 +24,7 @@
  {
   "pergunta": "Um banco precisa de mais qualidade sem aumentar a latência por token e tem bastante memória de GPU sobrando. Qual escolha atende melhor?",
   "opcoes": [
-   "Um modelo denso muito maior",
+   "Um modelo denso muito maior, em que todos os parâmetros trabalham em cada token gerado pela resposta",
    "Um modelo de difusão",
    "Um modelo Mixture of Experts, com muitos parâmetros totais e poucos ativos por token",
    "Um modelo encoder-only"
@@ -38,7 +38,7 @@
    "Cada token é processado só pelos especialistas escolhidos pelo roteador",
    "Todos os especialistas precisam estar carregados na memória",
    "Todos os especialistas processam todos os tokens",
-   "MoE reduz a memória necessária para o tamanho dos parâmetros ativos",
+   "MoE reduz a memória necessária, que passa a depender só dos parâmetros ativos",
    "MoE elimina a necessidade de atenção"
   ],
   "certa": [
@@ -50,7 +50,7 @@
  {
   "pergunta": "A busca do assistente acerta perguntas em linguagem natural, mas falha quando o gerente digita o código exato de um plano, como PLN-4521. Qual solução é a mais adequada?",
   "opcoes": [
-   "Trocar o LLM por um maior",
+   "Trocar o LLM por um maior, que conheça de memória os códigos de todos os planos vendidos pelo banco",
    "Aumentar a dimensão dos embeddings",
    "Usar um modelo de raciocínio",
    "Busca híbrida, combinando a busca semântica com uma busca por palavra-chave como BM25"
@@ -61,10 +61,10 @@
  {
   "pergunta": "Uma equipe trocou o modelo de embeddings do sistema de busca por um novo, mais preciso, mas manteve os vetores dos documentos já indexados. As buscas pioraram muito. Qual é a causa?",
   "opcoes": [
-   "Os vetores dos documentos foram gerados pelo modelo antigo e não são comparáveis aos da pergunta, gerados pelo novo",
+   "Os vetores antigos, do modelo anterior, não são comparáveis aos do modelo novo",
    "O novo modelo tem temperatura alta",
    "Faltou um reranker",
-   "O banco vetorial precisa de mais memória"
+   "O banco vetorial precisa de mais memória para guardar os vetores do novo modelo, que é mais preciso"
   ],
   "certa": 0,
   "explicacao": "São dois supermercados diferentes: o corredor cinco de um não é o corredor cinco do outro. Trocou o modelo, é obrigatório reindexar todos os documentos."
@@ -75,7 +75,7 @@
    "Aumentar a temperatura do LLM",
    "Adicionar um reranker do tipo cross-encoder para reordenar os candidatos",
    "Trocar o banco vetorial por busca por palavra-chave apenas",
-   "Fazer fine-tuning do LLM com os regulamentos"
+   "Fazer fine-tuning do LLM com os regulamentos, para ele não depender da ordem dos trechos"
   ],
   "certa": 1,
   "explicacao": "É a loja de sapatos. As etiquetas trouxeram as caixas certas, mas falta calçar para saber qual serve melhor. O reranker lê a pergunta e cada trecho juntos e põe o melhor em primeiro. Custa pouco, porque só olha alguns."
@@ -86,7 +86,7 @@
    "O bi-encoder permite pré-calcular os vetores dos documentos, tornando a busca rápida entre milhões",
    "O cross-encoder lê pergunta e documento juntos e é mais preciso, mas lento para muitos documentos",
    "O cross-encoder gera respostas em linguagem natural",
-   "O bi-encoder é mais preciso que o cross-encoder",
+   "O bi-encoder é mais preciso que o cross-encoder, porque calcula os vetores da pergunta e do documento separadamente",
    "O cross-encoder dispensa o banco vetorial"
   ],
   "certa": [
@@ -111,8 +111,8 @@
   "opcoes": [
    "Pedir para o modelo pensar passo a passo",
    "Aumentar o contexto enviado",
-   "Manter o modelo de raciocínio e aumentar a temperatura",
-   "Voltar a um modelo comum ou pequeno para a classificação e reservar o modelo de raciocínio para tarefas de várias etapas"
+   "Manter o modelo de raciocínio e aumentar a temperatura, para ele responder mais rápido e gastar menos tokens",
+   "Voltar a um modelo comum ou pequeno e reservar o de raciocínio para tarefas de várias etapas"
   ],
   "certa": 3,
   "explicacao": "Separar mensagens é conta de cabeça, não precisa de papel. O rascunho é cobrado como saída, e o taxímetro roda à toa. Cada tipo de tarefa deve ir para o modelo adequado."
@@ -123,7 +123,7 @@
    "Ser simples e direto, com objetivo, restrições e formato claros",
    "Incluir sempre a instrução pense passo a passo",
    "Usar delimitadores para separar instruções, dados e exemplos",
-   "Enviar o máximo de documentos possível no contexto",
+   "Enviar o máximo de documentos possível no contexto, mesmo os que não têm relação direta",
    "Usar temperatura alta para estimular o raciocínio"
   ],
   "certa": [
@@ -135,8 +135,8 @@
  {
   "pergunta": "Como o DeepSeek R1 Zero desenvolveu comportamento de raciocínio?",
   "opcoes": [
-   "Com aprendizado por reforço usando recompensas verificáveis, como a resposta correta, sem precisar de um modelo crítico separado no GRPO",
-   "Apenas com mais dados de pré-treinamento",
+   "Com aprendizado por reforço e recompensas verificáveis, como a resposta correta",
+   "Apenas com mais dados de pré-treinamento, escolhidos entre textos de matemática e programação",
    "Com um modelo de difusão",
    "Com fine-tuning em textos jurídicos"
   ],
@@ -146,7 +146,7 @@
  {
   "pergunta": "As imagens de uma campanha estão bonitas, mas frequentemente ignoram partes do pedido, como o fundo azul. Qual ajuste ataca diretamente o problema?",
   "opcoes": [
-   "Reduzir o número de passos de amostragem",
+   "Reduzir o número de passos de amostragem, para o modelo não ter tempo de se afastar do que foi pedido",
    "Mudar a semente a cada geração",
    "Aumentar a escala de guidance e deixar o pedido mais claro, inclusive com prompt negativo",
    "Trocar a difusão latente por difusão em pixels"
@@ -158,7 +158,7 @@
   "pergunta": "Sobre modelos de difusão, qual afirmação está correta?",
   "opcoes": [
    "A rede aprende o processo de adicionar ruído",
-   "A difusão latente trabalha diretamente nos pixels em alta resolução",
+   "A difusão latente trabalha diretamente nos pixels em alta resolução, e por isso é mais precisa",
    "O texto do pedido entra pelo número da semente",
    "Na geração, parte-se de ruído puro e a rede remove um pouco de ruído a cada passo"
   ],
@@ -169,7 +169,7 @@
   "pergunta": "O banco quer usar um modelo de difusão para gerar imagens de campanha de consórcio. Quais DUAS medidas são cuidados de IA responsável adequados?",
   "opcoes": [
    "Revisão humana antes de publicar",
-   "Gerar rostos de pessoas reais conhecidas para chamar atenção",
+   "Gerar rostos de pessoas reais conhecidas, sem pedir autorização, para chamar atenção",
    "Evitar marcas e rostos de terceiros e respeitar direitos autorais",
    "Publicar automaticamente sem revisão para ganhar tempo",
    "Usar guidance máximo para evitar qualquer risco"

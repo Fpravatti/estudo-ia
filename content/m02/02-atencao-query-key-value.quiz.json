@@ -2,7 +2,7 @@
  {
   "pergunta": "A Júlia digita bolo de cenoura no YouTube, compara os títulos e assiste ao conteúdo. O que é a key nessa história?",
   "opcoes": [
-   "O que ela digitou na busca",
+   "O que ela digitou na busca, com todas as palavras do pedido",
    "O título de cada vídeo, que é comparado com a busca",
    "O conteúdo do vídeo",
    "O número de curtidas do vídeo"
@@ -16,7 +16,7 @@
    "Para estabilizar o softmax e o treino, evitando pontuações enormes",
    "Para reduzir o vocabulário",
    "Para aplicar a máscara causal",
-   "Para economizar memória da GPU"
+   "Para economizar memória da GPU, guardando números menores em cada camada"
   ],
   "certa": 0,
   "explicacao": "É baixar o volume da sala para ouvir todo mundo. Sem isso, as notas ficam enormes, uma palavra grita mais alto que todas, e o treino fica instável."
@@ -24,7 +24,7 @@
  {
   "pergunta": "O que a máscara causal faz num modelo decoder?",
   "opcoes": [
-   "Esconde tokens do usuário",
+   "Esconde do usuário os tokens que o modelo ainda não terminou de revisar",
    "Remove palavras ofensivas",
    "Impede que cada token olhe para os tokens posteriores",
    "Junta as cabeças de atenção"

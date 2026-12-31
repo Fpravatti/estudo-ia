@@ -27,7 +27,7 @@
    "Para aumentar a temperatura",
    "Para acelerar a tokenização",
    "Para impedir que o modelo se afaste demais do modelo de referência",
-   "Para substituir os avaliadores humanos"
+   "Para substituir os avaliadores humanos por uma nota calculada automaticamente"
   ],
   "certa": 2,
   "explicacao": "A penalidade KL mede o quanto o modelo em treino se afasta do original e desconta isso da recompensa, evitando que ele vire algo estranho só para agradar o avaliador."
@@ -36,9 +36,9 @@
   "pergunta": "Qual é a ideia central da IA constitucional?",
   "opcoes": [
    "Proibir o uso de IA em governos",
-   "Treinar só com textos de leis",
+   "Treinar o modelo só com textos de leis e constituições, para ele responder dentro da lei",
    "Usar apenas avaliadores humanos",
-   "Usar princípios escritos para o próprio modelo criticar e revisar respostas, gerando feedback de IA"
+   "Usar princípios escritos para o próprio modelo criticar e revisar respostas"
   ],
   "certa": 3,
   "explicacao": "Na IA constitucional, uma constituição de princípios guia a crítica e a revisão das respostas e a geração de preferências por IA, o RLAIF."

@@ -14,7 +14,7 @@
   "pergunta": "O que o ROUGE-L mede?",
   "opcoes": [
    "A maior subsequência comum entre o texto gerado e a referência",
-   "A quantidade de letras L no texto",
+   "A proporção de pares de palavras vizinhas que aparecem nos dois textos",
    "Só palavras isoladas",
    "O tempo de resposta"
   ],
@@ -25,7 +25,7 @@
   "pergunta": "O que é contaminação de dados em benchmarks?",
   "opcoes": [
    "Quando o benchmark tem erros de digitação",
-   "Quando o modelo é treinado com dados tóxicos",
+   "Quando o modelo é treinado com textos tóxicos ou falsos e passa a repetir esse conteúdo",
    "Quando as perguntas do benchmark vazaram para os dados de treino do modelo",
    "Quando o benchmark é pago"
   ],

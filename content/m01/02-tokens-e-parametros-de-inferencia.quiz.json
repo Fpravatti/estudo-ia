@@ -5,7 +5,7 @@
    "Só o prompt do usuário",
    "A soma dos tokens de entrada e de saída",
    "Só a resposta gerada",
-   "Só o system prompt"
+   "Só o system prompt e as mensagens do usuário, sem contar a resposta"
   ],
   "certa": 1,
   "explicacao": "A janela de contexto soma tudo: system prompt, histórico, documentos e a resposta. Um prompt enorme deixa pouco espaço para a saída."
@@ -16,7 +16,7 @@
    "Decodificação gulosa: escolher sempre o token mais provável",
    "Sorteio totalmente aleatório",
    "Top-k com k muito alto",
-   "Nucleus sampling com p igual a 1"
+   "Nucleus sampling com p igual a 1: sortear entre todos os tokens do vocabulário"
   ],
   "certa": 0,
   "explicacao": "Temperatura zero concentra toda a chance no token mais provável, o que equivale na prática à decodificação gulosa."
@@ -24,7 +24,7 @@
  {
   "pergunta": "Como funciona o top-p, também chamado de nucleus sampling?",
   "opcoes": [
-   "Sorteia sempre entre exatamente 10 tokens",
+   "Sorteia sempre entre exatamente 10 tokens, não importa a probabilidade que cada um deles tenha",
    "Escolhe o token menos provável",
    "Sorteia só entre o menor grupo de tokens cuja probabilidade somada atinge p",
    "Desliga a temperatura"
@@ -36,7 +36,7 @@
   "pergunta": "Por que um mesmo texto pode custar mais tokens em português do que em inglês?",
   "opcoes": [
    "Porque o português tem mais letras no alfabeto",
-   "Porque as APIs cobram mais caro de quem está no Brasil",
+   "Porque as APIs cobram mais caro por token de quem faz a chamada a partir do Brasil",
    "Porque o português não usa subpalavras",
    "Porque os tokenizadores são otimizados principalmente para o inglês"
   ],

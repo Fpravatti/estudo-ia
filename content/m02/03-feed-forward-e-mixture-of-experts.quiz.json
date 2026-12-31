@@ -4,7 +4,7 @@
   "opcoes": [
    "Na atenção",
    "Nas camadas feed-forward",
-   "No tokenizador",
+   "No tokenizador, que guarda o vocabulário",
    "No KV cache"
   ],
   "certa": 1,
@@ -15,7 +15,7 @@
   "opcoes": [
    "Escolher para quais especialistas cada token vai",
    "Traduzir os tokens",
-   "Comprimir o modelo",
+   "Comprimir o modelo para que todos os especialistas caibam na memória",
    "Gerar os embeddings de posição"
   ],
   "certa": 0,
@@ -24,7 +24,7 @@
  {
   "pergunta": "Um MoE com 47 bilhões de parâmetros totais e 13 bilhões ativos precisa de memória para quantos parâmetros?",
   "opcoes": [
-   "Só os 13 bilhões ativos",
+   "Só os 13 bilhões ativos, porque os outros ficam guardados no disco até serem chamados",
    "Nenhum, porque roda na nuvem",
    "Os 47 bilhões, porque todos os especialistas ficam carregados",
    "Metade, 23 bilhões"

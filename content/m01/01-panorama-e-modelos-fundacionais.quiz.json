@@ -2,7 +2,7 @@
  {
   "pergunta": "Qual é a diferença central entre um modelo generativo e um modelo discriminativo?",
   "opcoes": [
-   "O generativo é sempre maior que o discriminativo",
+   "O generativo é sempre maior; o discriminativo é uma versão reduzida dele, feita para o celular",
    "O generativo cria conteúdo novo; o discriminativo classifica ou prevê um valor",
    "O discriminativo só funciona com imagens",
    "Não há diferença, são nomes diferentes para a mesma coisa"
@@ -24,7 +24,7 @@
  {
   "pergunta": "O que define um modelo fundacional?",
   "opcoes": [
-   "Ter o código-fonte aberto",
+   "Ter o código-fonte aberto e poder ser baixado e usado de graça por qualquer pessoa ou empresa",
    "Ter sido criado por uma única empresa",
    "Ser treinado com dados amplos e poder ser adaptado para muitas tarefas",
    "Funcionar só com texto em inglês"
@@ -36,7 +36,7 @@
   "pergunta": "Qual é uma vantagem típica de um modelo de pesos abertos em relação a um proprietário acessado por API?",
   "opcoes": [
    "Nunca exige GPU",
-   "Sempre tem a melhor qualidade do mercado",
+   "Garante sempre a melhor qualidade do mercado, sem precisar de infraestrutura nem de licença",
    "Não tem nenhuma licença",
    "Permite rodar na própria infraestrutura, com mais controle sobre os dados"
   ],

@@ -5,7 +5,7 @@
    "São a mesma coisa",
    "No aprendizado em contexto os parâmetros não mudam; no fine-tuning, mudam",
    "O fine-tuning não usa exemplos",
-   "O aprendizado em contexto exige GPU para treinar"
+   "No aprendizado em contexto é preciso treinar com GPU; no fine-tuning, basta escrever o prompt"
   ],
   "certa": 1,
   "explicacao": "Exemplos no prompt ensinam o padrão naquela chamada, sem mexer nos pesos. O fine-tuning altera os parâmetros de forma permanente."
@@ -14,7 +14,7 @@
   "pergunta": "O que é esquecimento catastrófico?",
   "opcoes": [
    "Quando o modelo piora em tarefas antigas depois de ser ajustado intensamente para uma única tarefa",
-   "Quando o modelo esquece o histórico da conversa",
+   "Quando o modelo esquece o começo da conversa porque o histórico ficou maior que a janela de contexto dele",
    "Quando a janela de contexto estoura",
    "Quando o modelo é apagado do servidor"
   ],
@@ -24,9 +24,9 @@
  {
   "pergunta": "Por que o LoRA é chamado de ajuste eficiente em parâmetros?",
   "opcoes": [
-   "Porque treina todos os parâmetros, só que mais rápido",
+   "Porque treina todos os parâmetros, só que em menos tempo e com menos dados",
    "Porque não usa dados",
-   "Porque congela o modelo e treina só matrizes pequenas, muitas vezes menos de um por cento dos parâmetros",
+   "Porque congela o modelo e treina só matrizes pequenas",
    "Porque só funciona em modelos pequenos"
   ],
   "certa": 2,
@@ -37,7 +37,7 @@
   "opcoes": [
    "Manter informações da semana atualizadas",
    "Fazer o modelo citar a fonte das respostas",
-   "Dar acesso a documentos que mudam todo dia",
+   "Dar acesso a documentos internos que mudam todo dia, sem precisar retreinar",
    "Fazer o modelo seguir um formato ou estilo de forma consistente"
   ],
   "certa": 3,

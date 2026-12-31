@@ -38,7 +38,7 @@
    "Aumentar a janela de contexto",
    "Separar o e-mail com delimitadores e instruir que é só conteúdo a resumir",
    "Usar temperatura alta",
-   "Colocar o e-mail no system prompt",
+   "Colocar o e-mail dentro do system prompt, para o modelo dar mais atenção ao conteúdo dele",
    "Limitar o que o assistente pode acessar e exigir aprovação para ações sensíveis"
   ],
   "certa": [
@@ -105,7 +105,7 @@
  {
   "pergunta": "Quais DUAS afirmações sobre saída estruturada estão corretas?",
   "opcoes": [
-   "Ela elimina alucinações",
+   "Ela elimina alucinações, porque o modelo só pode escrever o que está previsto no esquema",
    "Um campo obrigatório sem informação no texto pode levar o modelo a inventar",
    "Ela dispensa regras de negócio",
    "Colocar a explicação antes da decisão pode ajudar a qualidade",

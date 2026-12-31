@@ -2,8 +2,8 @@
  {
   "pergunta": "O que é o Adam no treinamento de redes neurais?",
   "opcoes": [
-   "Um benchmark de avaliação",
-   "Um otimizador que adapta o tamanho do passo de cada parâmetro com base no histórico dos gradientes",
+   "Um benchmark que mede a qualidade das respostas depois do treino",
+   "Um otimizador que adapta o tamanho do passo de cada parâmetro",
    "Um tipo de tokenizador",
    "O nome do primeiro LLM"
   ],
@@ -24,7 +24,7 @@
  {
   "pergunta": "Por que o BF16 costuma ser preferido ao FP16 para treinar?",
   "opcoes": [
-   "Porque ocupa menos memória que o FP16",
+   "Porque ocupa a metade da memória do FP16, o que permite treinar modelos duas vezes maiores",
    "Porque é um formato de 8 bits",
    "Porque mantém a mesma faixa de valores do FP32, o que deixa o treino mais estável",
    "Porque não precisa de GPU"
@@ -35,7 +35,7 @@
  {
   "pergunta": "Em que situação faz sentido pré-treinar um modelo do zero?",
   "opcoes": [
-   "Sempre que a empresa tem documentos internos",
+   "Sempre que a empresa tem documentos internos que o modelo público nunca viu durante o treino",
    "Quando se quer mudar o tom de voz das respostas",
    "Quando a resposta precisa citar fontes",
    "Quase nunca: só em domínios com linguagem muito própria, muitos dados e orçamento enorme"

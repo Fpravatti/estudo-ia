@@ -5,7 +5,7 @@
    "Gerar o próximo token",
    "Aproximar pares que combinam e afastar os que não combinam",
    "Remover ruído de imagens",
-   "Comprimir o modelo"
+   "Comprimir o modelo grande num pequeno, que imita as respostas dele"
   ],
   "certa": 1,
   "explicacao": "É o treino do Bruno no supermercado: pão e manteiga juntos, sabonete e carne longe. Depois de muitos pares, o mapa fica arrumado."
@@ -14,7 +14,7 @@
   "pergunta": "Qual é a principal vantagem do bi-encoder?",
   "opcoes": [
    "Os vetores dos documentos podem ser calculados antes, tornando a busca rápida entre milhões",
-   "Ele lê pergunta e documento juntos com mais precisão",
+   "Ele lê a pergunta e o documento juntos, palavra por palavra, e por isso acerta mais que os outros modelos",
    "Ele gera respostas",
    "Ele não precisa de treino"
   ],
@@ -36,7 +36,7 @@
   "pergunta": "Qual limitação o word2vec tinha que os embeddings contextuais resolveram?",
   "opcoes": [
    "Não funcionava em inglês",
-   "Era lento demais",
+   "Era lento demais, porque precisava ler a frase inteira antes de gerar cada um dos vetores",
    "Precisava de GPU",
    "Dava o mesmo vetor para a palavra em qualquer frase, sem diferenciar sentidos"
   ],

@@ -4,7 +4,7 @@
   "opcoes": [
    "O modelo perde a conexão com a internet",
    "O modelo usa pior a informação que está no meio de contextos longos",
-   "O modelo esquece o system prompt",
+   "O modelo esquece o system prompt quando a conversa passa de um certo tamanho",
    "O modelo responde só pela metade"
   ],
   "certa": 1,
@@ -24,7 +24,7 @@
  {
   "pergunta": "No function calling, quem executa a ferramenta?",
   "opcoes": [
-   "O próprio LLM, dentro dos seus parâmetros",
+   "O próprio LLM, que acessa o sistema externo dentro dos seus parâmetros",
    "O usuário, manualmente",
    "A aplicação, a partir do pedido estruturado que o modelo gerou",
    "O tokenizador"
@@ -35,7 +35,7 @@
  {
   "pergunta": "O que caracteriza um prompt injection indireto?",
   "opcoes": [
-   "O usuário digita a instrução maliciosa no chat",
+   "O próprio usuário digita no chat uma instrução maliciosa, pedindo que o modelo ignore as regras",
    "O modelo é treinado com dados errados",
    "O modelo recebe um prompt muito longo",
    "As instruções maliciosas estão escondidas num documento, e-mail ou página que o modelo lê"
